@@ -1,3 +1,4 @@
+import { Github, Linkedin } from "@/components/icons/BrandIcons";
 "use client";
 
 import React, { useState } from "react";
@@ -5,8 +6,6 @@ import { motion } from "framer-motion";
 import {
   User,
   Mail,
-  Github,
-  Linkedin,
   Copy,
   Send,
   Lightbulb,

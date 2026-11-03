@@ -1,0 +1,142 @@
+[
+  {
+    "file": "public/assets/avatar/hi.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/avatar/hi.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/profile.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/profile.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/portrait-smile.webp",
+    "prompt": "Edit this existing 3D illustrated portrait avatar for a professional portfolio hover state. Preserve EXACT same person, face identity, hair, beard, white shirt, camera view, torso crop, positioning and scale as reference. Only change facial expression: a warm subtle closed-mouth smile with slightly raised cheeks and friendly eyes, not a huge grin. Looking straight at camera. No hand, no props, no text. Transparent alpha background. This must align visually with the neutral source on a website for a seamless expression crossfade. High-quality clean edges, natural 3D illustration.",
+    "source": "public/assets/profile.webp",
+    "method": "ImageGen transparent expression variant, resized to 768px and encoded as WebP with Sharp."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/calificaciones.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/calificaciones.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/horario.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/horario.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/pensum.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/pensum.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/projects/agualily-app.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/projects/agualily-app.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/projects/erp-clean-architecture-api.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/projects/erp-clean-architecture-api.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/avatar/greet.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/avatar/greet.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/login.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/login.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/inventory.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/inventory.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/projects/agualily-gestion.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/projects/agualily-gestion.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/projects/agualily-web.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/projects/agualily-web.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/projects/campus-unapec.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/assets/projects/campus-unapec.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/asistencia.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/asistencia.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/desglose-calificacion.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/desglose-calificacion.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/notificaciones.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/notificaciones.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/calendario.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/calendario.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/directorio.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/directorio.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/campus-unapec/screens/matriculacion.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/campus-unapec/screens/matriculacion.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/erp-clean-architecture-api/flow-architecture.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/erp-clean-architecture-api/flow-architecture.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/new-material.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/new-material.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/inventory-out.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/inventory-out.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/adjust.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/adjust.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/generate-report.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/generate-report.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/generated-report.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/generated-report.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/images/projects/agualily-app/screenshots/generating-report.webp",
+    "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/generating-report.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
+  },
+  {
+    "file": "public/assets/portrait/left.webp",
+    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only turn the HEAD about 18 degrees toward the LEFT EDGE OF THE IMAGE (the viewer's left), and have BOTH EYES clearly look toward that same left edge. The shoulders and torso remain perfectly forward-facing and stationary. Subtle realistic neck rotation; do not mirror the avatar or shift the body.",
+    "source": "public/assets/portrait-smile.webp",
+    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
+  },
+  {
+    "file": "public/assets/portrait/right.webp",
+    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only turn the HEAD about 18 degrees toward the RIGHT EDGE OF THE IMAGE (the viewer's right), and have BOTH EYES clearly look toward that same right edge. The shoulders and torso remain perfectly forward-facing and stationary. Subtle realistic neck rotation; do not mirror the avatar or shift the body.",
+    "source": "public/assets/portrait-smile.webp",
+    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
+  },
+  {
+    "file": "public/assets/portrait/up.webp",
+    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only tilt the HEAD upward about 12 degrees and have BOTH EYES clearly look upward above the camera. Shoulders and torso remain perfectly forward-facing and stationary. Keep the friendly subtle smile. Do not move the body upward or change head size.",
+    "source": "public/assets/portrait-smile.webp",
+    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
+  },
+  {
+    "file": "public/assets/portrait/down.webp",
+    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only tilt the HEAD downward about 12 degrees and have BOTH EYES clearly look downward below the camera. Shoulders and torso remain perfectly forward-facing and stationary. Keep the friendly subtle smile. Do not move the body downward or change head size.",
+    "source": "public/assets/portrait-smile.webp",
+    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
+  },
+  {
+    "file": "public/assets/portrait/wave.webp",
+    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Keep the face smiling and looking directly at the viewer. Raise the avatar's LEFT hand (on the RIGHT SIDE OF THE IMAGE) beside his cheek, palm toward the viewer, five anatomically correct fingers relaxed and open, in a warm hello pose. This is the final held frame of a wave. Keep face size, hair position and torso crop exactly registered to the reference; arm may change naturally for this pose. No waving motion lines, no text.",
+    "source": "public/assets/portrait-smile.webp",
+    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
+  }
+]

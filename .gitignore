@@ -28,3 +28,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local design inspection artifacts (the design-system sidecar remains tracked)
+.impeccable/review/
+.impeccable/questions/
+.impeccable/hook.cache.json
+.taste-skill/

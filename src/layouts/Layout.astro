@@ -1,174 +1,29 @@
 ---
-interface Props {
-  title: string;
-  description?: string;
-  image?: string;
-  type?: string;
-  showHeader?: boolean;
-}
-import "../../styles/global.css";
-import Header from "@/components/Header.astro";
-import { ClientRouter } from "astro:transitions";
-import DevFloatingAlert from "@/components/DevFloatingAlert.astro";
-import Footer from "@/components/core/Footer.astro";
-
-const {
-  title,
-  description = "Jose Armando de los Santos - Desarrollador Full-Stack especializado en React, Node.js y TypeScript. Creo aplicaciones web modernas y APIs escalables.",
-  image = "/assets/profile.webp",
-  type = "website",
-  showHeader = true,
-} = Astro.props;
-
-const siteUrl = "https://jdlsantos.com";
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const imageUrl = new URL(image, siteUrl).href;
-
-// Schema.org JSON-LD for Person
-const schemaData = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Jose Armando de los Santos Amadis",
-  alternateName: "JDLSantos",
-  url: siteUrl,
-  image: imageUrl,
-  jobTitle: "Desarrollador Full-Stack",
-  description:
-    "Desarrollador de software especializado en React, Node.js y TypeScript",
-  sameAs: [
-    "https://github.com/JDLSantos21",
-    "https://linkedin.com/in/jose-armando-de-los-santos-amadis-689b091b7",
-  ],
-  knowsAbout: [
-    "React",
-    "Node.js",
-    "TypeScript",
-    "Express",
-    "PostgreSQL",
-    "Docker",
-    "React Native",
-  ],
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "Universidad APEC",
-  },
-};
+import '@fontsource-variable/archivo/standard.css';
+import '@/styles/base.css';
+import SiteHeader from '@/components/system/SiteHeader.astro';
+import SiteFooter from '@/components/system/SiteFooter.astro';
+import { ClientRouter } from 'astro:transitions';
+interface Props { title: string; description?: string; image?: string; type?: string; showHeader?: boolean; }
+const { title, description = 'Soy Jose Armando de los Santos. Desarrollo productos web, aplicaciones móviles y sistemas backend con atención al detalle.', image = '/assets/profile.webp', type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site || 'https://jdlsantos.com');
+const socialImage = new URL(image, Astro.site || 'https://jdlsantos.com');
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Jose Armando de los Santos Amadis', alternateName: 'JDLSantos', url: 'https://jdlsantos.com', jobTitle: 'Desarrollador de software', sameAs: ['https://github.com/JDLSantos21', 'https://linkedin.com/in/jose-armando-de-los-santos-amadis-689b091b7'] };
 ---
-
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-
-    <!-- Primary Meta Tags -->
-    <title>{title}</title>
-    <meta name="title" content={title} />
-    <meta name="description" content={description} />
-    <meta name="author" content="Jose Armando de los Santos Amadis" />
-    <meta
-      name="keywords"
-      content="Jose Armando de los Santos, JDLSantos, Desarrollador Full-Stack, React, Node.js, TypeScript, Express, PostgreSQL, Desarrollador Web, Santo Domingo, República Dominicana"
-    />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalUrl} />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content={type} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:site_name" content="JDLSantos - Portfolio" />
-    <meta property="og:locale" content="es_DO" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalUrl} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={imageUrl} />
-
-    <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
-
-    <!-- Theme script -->
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="generator" content={Astro.generator} /><meta name="theme-color" content="#f5f5f0" />
+    <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} /><link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:type" content={type} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={socialImage} /><meta property="og:locale" content="es_DO" /><meta property="twitter:card" content="summary_large_image" /><meta property="twitter:title" content={title} /><meta property="twitter:description" content={description} /><meta property="twitter:image" content={socialImage} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
     <script is:inline>
-      const theme = (() => {
-        if (
-          typeof localStorage !== "undefined" &&
-          localStorage.getItem("theme")
-        ) {
-          return localStorage.getItem("theme");
-        }
-        return "light";
-      })();
-
-      if (theme === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-
-      document.documentElement.style.colorScheme = theme || "light";
+      (() => { let theme; try { theme = localStorage.getItem('theme'); } catch {} const dark = theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.classList.toggle('dark', dark); })();
     </script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Numans&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Modak&family=Numans&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Modak&family=Numans&display=swap"
-      rel="stylesheet"
-    />
+    <ClientRouter />
   </head>
-
-  <ClientRouter />
-
   <body>
-    <DevFloatingAlert />
-    {showHeader && <Header />}
-    <slot />
-    <Footer />
+    <a href="#main" class="skip-link">Saltar al contenido</a><SiteHeader /><noscript><nav class="wrap noscript-nav" aria-label="Navegación sin JavaScript"><a href="/projects">Proyectos</a><a href="/about">Sobre mí</a><a href="/contact">Contacto</a></nav></noscript><slot /><SiteFooter />
+    <script>import { setupSite } from '@/scripts/site'; document.addEventListener('astro:page-load', setupSite);</script>
   </body>
-
-  <script>
-    document.addEventListener("astro:after-swap", () => {
-      const theme = localStorage.getItem("theme");
-      if (theme === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    });
-  </script>
-
-  <style is:global>
-    code {
-      font-family:
-        Menlo,
-        Monaco,
-        Lucida Console,
-        Liberation Mono,
-        DejaVu Sans Mono,
-        Bitstream Vera Sans Mono,
-        Courier New,
-        monospace;
-    }
-  </style>
-
 </html>

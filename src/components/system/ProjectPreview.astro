@@ -1,0 +1,16 @@
+---
+import Arrow from './Arrow.astro';
+import { caseNotes, projectImage, projectType, type Project } from '@/lib/projects';
+interface Props { project: Project; featured?: boolean; eager?: boolean; }
+const { project, featured = false, eager = false } = Astro.props;
+const note = caseNotes[project.id];
+---
+<article class:list={['project-preview', { 'project-preview--featured': featured }]} data-project-item data-project-type={project.data.type === 'app' ? 'desktop' : project.data.type}>
+  <a href={`/projects/${project.id}`} class="project-visual-link" aria-label={`Ver proyecto ${note?.name || project.data.title}`}>
+    <div class:list={['project-visual', `project-visual--${note?.tone || 'web'}`]} transition:name={`project-${project.id}`}>
+      {project.id === 'campus-unapec' ? <div class="phone-composition"><img src="/images/projects/campus-unapec/screens/calificaciones.webp" width="400" height="860" alt="Calificaciones en Campus UNAPEC" loading={eager ? 'eager' : 'lazy'} /><img src="/images/projects/campus-unapec/screens/horario.webp" width="400" height="860" alt="Horario de clases en Campus UNAPEC" loading={eager ? 'eager' : 'lazy'} /><img src="/images/projects/campus-unapec/screens/pensum.webp" width="400" height="860" alt="Progreso académico en Campus UNAPEC" loading="lazy" /></div> : <img class="project-cover" src={projectImage(project)} alt={project.data.title} width="1250" height="850" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+      <span class="project-open" aria-hidden="true"><Arrow /></span>
+    </div>
+  </a>
+  <div class="project-caption"><div><h3><a href={`/projects/${project.id}`}>{note?.name || project.data.title}</a></h3><p>{note?.summary || project.data.shortDescription}</p></div><span>{projectType[project.data.type]}</span></div>
+</article>

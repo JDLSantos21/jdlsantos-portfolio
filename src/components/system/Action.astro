@@ -1,0 +1,8 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { href: string; variant?: 'primary' | 'secondary' | 'text'; external?: boolean; class?: string; }
+const { href, variant = 'primary', external = false, class: className } = Astro.props;
+---
+<a class:list={['action', `action--${variant}`, className]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <slot /><Arrow />{external && <span class="sr-only"> (nueva pestaña)</span>}
+</a>

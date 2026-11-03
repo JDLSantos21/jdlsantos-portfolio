@@ -58,9 +58,9 @@ La pantalla principal se centra en lo más importante: el horario del cuatrimest
 - **Puntaje acumulado:** Visualización rápida del progreso en cada materia.
 - **Botón flotante de Asistencia:** Acceso directo para consultar el récord de asistencia del cuatrimestre en curso.
 
-<div class="grid grid-cols-1 gap-8 my-10 md:grid-cols-2">
-  <img src="/images/projects/campus-unapec/screens/horario.webp" alt="Pantalla de Horario" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
-  <img src="/images/projects/campus-unapec/screens/asistencia.webp" alt="Pantalla de Asistencia" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
+<div class="case-gallery">
+  <img src="/images/projects/campus-unapec/screens/horario.webp" alt="Pantalla de Horario" width="1080" height="2340" loading="lazy" decoding="async" />
+  <img src="/images/projects/campus-unapec/screens/asistencia.webp" alt="Pantalla de Asistencia" width="1080" height="2340" loading="lazy" decoding="async" />
 </div>
 
 ### Calificaciones Detalladas
@@ -69,9 +69,9 @@ Consulta histórica de calificaciones por cuatrimestre con cálculo de índice a
 
 - **Desglose completo:** Al tocar una asignatura, se abre un panel (bottomsheet) con el detalle: Primer parcial, Segundo parcial, Acumulado, Examen final, etc.
 
-<div class="grid grid-cols-1 gap-8 my-10 md:grid-cols-2">
-  <img src="/images/projects/campus-unapec/screens/calificaciones.webp" alt="Lista de Calificaciones" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
-  <img src="/images/projects/campus-unapec/screens/desglose-calificacion.webp" alt="Desglose de Calificación" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
+<div class="case-gallery">
+  <img src="/images/projects/campus-unapec/screens/calificaciones.webp" alt="Lista de Calificaciones" width="1080" height="2340" loading="lazy" decoding="async" />
+  <img src="/images/projects/campus-unapec/screens/desglose-calificacion.webp" alt="Desglose de Calificación" width="1080" height="2340" loading="lazy" decoding="async" />
 </div>
 
 ### Pensum Interactivo
@@ -81,9 +81,9 @@ Herramienta potente para el seguimiento de la carrera:
 - **Resumen académico:** Créditos faltantes/completados, índice general y conteo de asignaturas (pendientes, en curso y completadas).
 - **Control de prerrequisitos:** El sistema valida lógicamente el pensum; no permite marcar una materia como "en curso" si sus prerrequisitos no están completados.
 
-<div class="flex justify-center my-10">
-  <div class="w-full md:w-2/3">
-    <img src="/images/projects/campus-unapec/screens/pensum.webp" alt="Pensum Interactivo" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
+<div >
+  <div >
+    <img src="/images/projects/campus-unapec/screens/pensum.webp" alt="Pensum Interactivo" width="1080" height="2340" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -94,9 +94,9 @@ Sistema inteligente de alertas sincronizado con el horario académico.
 - **Sincronización automática:** Crea recordatorios basados en tu horario de clases.
 - **Anticipación personalizable:** El usuario decide cuándo recibir la alerta (15 min, 30 min, 1 hora antes, etc.).
 
-<div class="flex justify-center my-10">
-  <div class="w-full md:w-2/3">
-    <img src="/images/projects/campus-unapec/screens/notificaciones.webp" alt="Configuración de Notificaciones" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
+<div >
+  <div >
+    <img src="/images/projects/campus-unapec/screens/notificaciones.webp" alt="Configuración de Notificaciones" width="1080" height="2340" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -109,10 +109,10 @@ En la sección de perfil se centralizan utilidades extra:
 - **Matriculación:** Consulta de fechas y horas específicas para la selección de materias del próximo periodo.
 - **Temas:** Soporte completo para modo Claro, Oscuro y Automático (Sistema).
 
-<div class="grid grid-cols-1 gap-6 my-10 md:grid-cols-3">
-  <img src="/images/projects/campus-unapec/screens/calendario.webp" alt="Calendario Académico" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
-  <img src="/images/projects/campus-unapec/screens/directorio.webp" alt="Directorio Telefónico" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
-  <img src="/images/projects/campus-unapec/screens/matriculacion.webp" alt="Consulta de Matriculación" class="w-full h-auto rounded-3xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] dark:shadow-[0_20px_50px_rgba(0,_0,_0,_0.5)] border-[6px] border-white dark:border-gray-800" />
+<div class="case-gallery">
+  <img src="/images/projects/campus-unapec/screens/calendario.webp" alt="Calendario Académico" width="1080" height="2340" loading="lazy" decoding="async" />
+  <img src="/images/projects/campus-unapec/screens/directorio.webp" alt="Directorio Telefónico" width="1080" height="2340" loading="lazy" decoding="async" />
+  <img src="/images/projects/campus-unapec/screens/matriculacion.webp" alt="Consulta de Matriculación" width="1080" height="2340" loading="lazy" decoding="async" />
 </div>
 
 ---

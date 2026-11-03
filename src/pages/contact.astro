@@ -1,66 +1,10 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import ContactForm from "@/components/contact/ContactForm";
-import ContactSocial from "@/components/contact/ContactSocial.astro";
-import ContactInfo from "@/components/contact/ContactInfo.astro";
-import SectionTitle from "@/components/SectionTitle.astro";
-import Container from "@/components/core/Container.astro";
+import Layout from '@/layouts/Layout.astro';
+import ContactForm from '@/components/contact/ContactForm';
+import Arrow from '@/components/system/Arrow.astro';
 ---
-
-<Layout
-  title="Contacto | Jose Armando de los Santos - Desarrollador Full-Stack"
-  description="Contacta a Jose Armando de los Santos para proyectos de desarrollo web, aplicaciones móviles o APIs empresariales. Disponible para freelance y colaboraciones."
->
-  <main
-    class="container mx-auto px-4 sm:px-6 py-12 mt-5 lg:mt-20 max-w-5xl"
-    transition:name="page-main-container"
-  >
-    <Container>
-      <!-- Sección de cabecera -->
-      <div id="contact-header" class="mb-12 md:mb-16 opacity-0">
-        <SectionTitle
-          title="Contacto"
-          subtitle="¡Hablemos sobre tu próximo proyecto!"
-          icon="mdi:phone-outline"
-        />
-      </div>
-
-      <!-- Grid de contenido: Formulario y tarjetas de info -->
-      <div class="grid md:grid-cols-3 gap-6 md:gap-8 items-start">
-        <!-- Columna 1: Formulario de contacto -->
-        <div
-          id="contact-form-container"
-          class="bg-white dark:bg-gray-800/40 p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 backdrop-blur-sm order-2 md:order-1 md:col-span-2 h-full opacity-0"
-        >
-          <ContactForm client:load />
-        </div>
-
-        <!-- Columna 2: Información de contacto y redes sociales -->
-        <div class="space-y-6">
-          <!-- Tarjeta de redes sociales -->
-          <div
-            id="contact-social-card"
-            class="bg-white dark:bg-gray-800/40 p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 backdrop-blur-sm opacity-0"
-          >
-            <ContactSocial />
-          </div>
-
-          <!-- Tarjeta de información personal -->
-          <div
-            id="contact-info-card"
-            class="bg-white dark:bg-gray-800/40 p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 backdrop-blur-sm opacity-0"
-          >
-            <ContactInfo />
-          </div>
-        </div>
-      </div>
-    </Container>
+<Layout title="Hablemos — Jose de los Santos" description="¿Una oportunidad, un proyecto o una idea? Contacta con Jose de los Santos.">
+  <main id="main" class="wrap page-main" tabindex="-1"><div class="page-intro"><h1>Todo empieza<br />con una charla.</h1><p>Una oportunidad, una idea o un proyecto.<br />Me gustará conocerlo.</p></div>
+    <div class="contact-layout"><section class="contact-details" aria-labelledby="contact-direct"><h2 id="contact-direct">De persona<br />a persona.</h2><p>Cuéntame qué estás construyendo, qué necesitas resolver o cómo podría aportar a tu equipo.</p><a class="contact-email" href="mailto:JDLSantos21@hotmail.com">JDLSantos21@hotmail.com<Arrow /></a><div class="contact-socials"><a class="text-link" href="https://github.com/JDLSantos21" target="_blank" rel="noopener noreferrer">GitHub<Arrow /><span class="sr-only"> (nueva pestaña)</span></a><a class="text-link" href="https://linkedin.com/in/jose-armando-de-los-santos-amadis-689b091b7" target="_blank" rel="noopener noreferrer">LinkedIn<Arrow /><span class="sr-only"> (nueva pestaña)</span></a><a class="text-link" href="/CV.pdf" target="_blank" rel="noopener noreferrer">Currículum<Arrow /><span class="sr-only"> (nueva pestaña)</span></a></div><p class="contact-location">Santo Domingo, República Dominicana.<br />Disponible para conversar en español.</p></section><ContactForm client:load /></div>
   </main>
-
-  <script>
-    import { setupContactAnimations } from "@/utils/animations/contactAnimations.ts";
-
-    // Inicializar y volver a ejecutar después de cada carga/transición de página en Astro
-    document.addEventListener("astro:page-load", setupContactAnimations);
-  </script>
 </Layout>

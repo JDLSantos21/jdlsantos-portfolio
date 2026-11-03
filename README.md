@@ -1,54 +1,59 @@
-# Astro Starter Kit: Basics
+# JDLSantos — portfolio
+
+Portfolio de Jose Armando de los Santos. Astro 7, React 19 para el formulario, Archivo Variable alojada localmente y GSAP para interacciones acotadas. Genera páginas estáticas.
+
+## Desarrollo
+
+Node >=22.23.4 y pnpm 11.5.2.
 
 ```sh
-npm create astro@latest -- --template basics
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Verificación
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.ico
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+pnpm test
+pnpm build
+pnpm check:output
+pnpm preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Las pruebas del formulario simulan el servicio y nunca envían correos. La comprobación del output valida las páginas generadas, sus destinos locales y las dimensiones y alternativas de las imágenes.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Organización
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `src/pages`: inicio, galería, cinco casos de estudio, sobre mí, contacto, 404 y `/design-system`.
+- `src/components/system`: acciones, flechas, navegación, pie, retrato y vistas previas de proyectos.
+- `src/styles/tokens.css`: roles de color para ambos temas, tipografía, espaciado y movimiento.
+- `src/styles/base.css`: composiciones, componentes, estados y adaptación responsive.
+- `src/scripts/site.ts`: tema, menú, filtros en URL, retrato y ciclo de montaje/desmontaje.
+- `src/lib/projects.ts`: selección y orden de proyectos publicados, resolución de portadas y resúmenes editoriales.
+- `src/content/projects`: documentación Markdown de los proyectos. Los borradores no generan rutas ni se muestran en las listas.
+- `src/lib/contact.ts`: contrato de entrega a Web3Forms, separado de la interfaz para poder probar los errores.
 
-## 🧞 Commands
+## Editar proyectos
 
-All commands are run from the root of the project, from a terminal:
+Los proyectos mantienen sus identificadores y URLs anteriores. `featured` y `priority` determinan el orden del índice; `draft: true` excluye un proyecto. Portada y enlaces se definen en el frontmatter. Los resúmenes de inicio y decisiones del caso están centralizados en `src/lib/projects.ts`; deben mantenerse alineados con evidencia del proyecto.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+El contenido Markdown usa HTML semántico y `.case-gallery` para galerías, sin clases utilitarias específicas de cada página. Al añadir imágenes, especificar `alt`, `width`, `height`, `loading="lazy"` y `decoding="async"`.
 
-## 👀 Want to learn more?
+## Retrato
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+La versión actual conserva el retrato ilustrado del propietario y añade una variante sonriente derivada mediante generación de imagen. El botón de saludo funciona con toque o teclado; los enlaces de contacto provocan la misma respuesta. El movimiento de puntero se limita a dispositivos adecuados y se pausa fuera de pantalla. Las fotografías pueden sustituir estos dos archivos conservando encuadre y proporción.
+
+Procedencia y prompt en `docs/assets/provenance.json` y sidecars de los medios. No se presenta la ilustración como fotografía.
+
+## Documentación y despliegue
+
+- [Sistema implementado](DESIGN.md).
+- [Producto y decisiones pendientes](PRODUCT.md).
+- [Resultado de implementación y verificación](docs/implementation.md).
+- [Investigación previa](docs/portfolio-analysis.md).
+- [Compatibilidad de dependencias](docs/dependency-upgrade.md).
+- [Hosting y sustitución del antiguo pipeline](docs/hosting.md).
+
+La compilación se genera en `dist/`. CI valida pruebas y build; no publica automáticamente. Deno Deploy Classic fue retirado y la publicación requiere identificar la aplicación migrada. No se necesitan variables privadas para compilar. Web3Forms conserva su clave pública de acceso del formulario anterior.
+
+Las implementaciones anteriores de componentes y estilos permanecen fuera del árbol de imports de las nuevas páginas, incluyendo BentoSection con los cambios previos del propietario. No se entregan en los bundles de estas páginas; retirarlas es una limpieza posterior que no condiciona el funcionamiento del nuevo sistema.

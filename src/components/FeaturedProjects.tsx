@@ -1,3 +1,4 @@
+import { Github } from "@/components/icons/BrandIcons";
 import React, { useEffect, useRef } from "react";
 import {
   Carousel,
@@ -6,7 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { ExternalLink, Github, ChevronRight, Code } from "lucide-react";
+import { ExternalLink, ChevronRight, Code } from "lucide-react";
 import { projects } from "@/mocks/topProjects";
 import { gsap } from "gsap";
 

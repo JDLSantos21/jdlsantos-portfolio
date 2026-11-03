@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-03T03:42:55.470Z",
+  "title": "Design System: JDLSantos",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.00661 106.52)",
+          "oklch(26% 0.00661 106.52)",
+          "oklch(38% 0.00661 106.52)",
+          "oklch(49% 0.00661 106.52)",
+          "oklch(61% 0.00661 106.52)",
+          "oklch(72% 0.00661 106.52)",
+          "oklch(84% 0.00661 106.52)",
+          "oklch(95% 0.00661 106.52)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Quiet Surface",
+        "tonalRamp": [
+          "oklch(15% 0.00826 121.63)",
+          "oklch(26% 0.00826 121.63)",
+          "oklch(38% 0.00826 121.63)",
+          "oklch(49% 0.00826 121.63)",
+          "oklch(61% 0.00826 121.63)",
+          "oklch(72% 0.00826 121.63)",
+          "oklch(84% 0.00826 121.63)",
+          "oklch(95% 0.00826 121.63)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Surface",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26% 0.00000 89.88)",
+          "oklch(38% 0.00000 89.88)",
+          "oklch(49% 0.00000 89.88)",
+          "oklch(61% 0.00000 89.88)",
+          "oklch(72% 0.00000 89.88)",
+          "oklch(84% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "tonalRamp": [
+          "oklch(15% 0.01091 139.43)",
+          "oklch(26% 0.01091 139.43)",
+          "oklch(38% 0.01091 139.43)",
+          "oklch(49% 0.01091 139.43)",
+          "oklch(61% 0.01091 139.43)",
+          "oklch(72% 0.01091 139.43)",
+          "oklch(84% 0.01091 139.43)",
+          "oklch(95% 0.01091 139.43)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.01722 142.16)",
+          "oklch(26% 0.01722 142.16)",
+          "oklch(38% 0.01722 142.16)",
+          "oklch(49% 0.01722 142.16)",
+          "oklch(61% 0.01722 142.16)",
+          "oklch(72% 0.01722 142.16)",
+          "oklch(84% 0.01722 142.16)",
+          "oklch(95% 0.01722 142.16)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "tonalRamp": [
+          "oklch(15% 0.23130 265.12)",
+          "oklch(26% 0.23130 265.12)",
+          "oklch(38% 0.23130 265.12)",
+          "oklch(49% 0.23130 265.12)",
+          "oklch(61% 0.23130 265.12)",
+          "oklch(72% 0.23130 265.12)",
+          "oklch(84% 0.23130 265.12)",
+          "oklch(95% 0.23130 265.12)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Cobalt",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26% 0.00000 89.88)",
+          "oklch(38% 0.00000 89.88)",
+          "oklch(49% 0.00000 89.88)",
+          "oklch(61% 0.00000 89.88)",
+          "oklch(72% 0.00000 89.88)",
+          "oklch(84% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Soft Blue",
+        "tonalRamp": [
+          "oklch(15% 0.02519 271.14)",
+          "oklch(26% 0.02519 271.14)",
+          "oklch(38% 0.02519 271.14)",
+          "oklch(49% 0.02519 271.14)",
+          "oklch(61% 0.02519 271.14)",
+          "oklch(72% 0.02519 271.14)",
+          "oklch(84% 0.02519 271.14)",
+          "oklch(95% 0.02519 271.14)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Blue",
+        "tonalRamp": [
+          "oklch(15% 0.23130 265.12)",
+          "oklch(26% 0.23130 265.12)",
+          "oklch(38% 0.23130 265.12)",
+          "oklch(49% 0.23130 265.12)",
+          "oklch(61% 0.23130 265.12)",
+          "oklch(72% 0.23130 265.12)",
+          "oklch(84% 0.23130 265.12)",
+          "oklch(95% 0.23130 265.12)"
+        ]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Success Green",
+        "tonalRamp": [
+          "oklch(15% 0.08684 157.45)",
+          "oklch(26% 0.08684 157.45)",
+          "oklch(38% 0.08684 157.45)",
+          "oklch(49% 0.08684 157.45)",
+          "oklch(61% 0.08684 157.45)",
+          "oklch(72% 0.08684 157.45)",
+          "oklch(84% 0.08684 157.45)",
+          "oklch(95% 0.08684 157.45)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Error Red",
+        "tonalRamp": [
+          "oklch(15% 0.17232 20.47)",
+          "oklch(26% 0.17232 20.47)",
+          "oklch(38% 0.17232 20.47)",
+          "oklch(49% 0.17232 20.47)",
+          "oklch(61% 0.17232 20.47)",
+          "oklch(72% 0.17232 20.47)",
+          "oklch(84% 0.17232 20.47)",
+          "oklch(95% 0.17232 20.47)"
+        ]
+      },
+      "media-campus": {
+        "role": "secondary",
+        "displayName": "Campus Ground",
+        "tonalRamp": [
+          "oklch(15% 0.02211 263.19)",
+          "oklch(26% 0.02211 263.19)",
+          "oklch(38% 0.02211 263.19)",
+          "oklch(49% 0.02211 263.19)",
+          "oklch(61% 0.02211 263.19)",
+          "oklch(72% 0.02211 263.19)",
+          "oklch(84% 0.02211 263.19)",
+          "oklch(95% 0.02211 263.19)"
+        ]
+      },
+      "media-lily": {
+        "role": "secondary",
+        "displayName": "Lily Ground",
+        "tonalRamp": [
+          "oklch(15% 0.01301 141.81)",
+          "oklch(26% 0.01301 141.81)",
+          "oklch(38% 0.01301 141.81)",
+          "oklch(49% 0.01301 141.81)",
+          "oklch(61% 0.01301 141.81)",
+          "oklch(72% 0.01301 141.81)",
+          "oklch(84% 0.01301 141.81)",
+          "oklch(95% 0.01301 141.81)"
+        ]
+      },
+      "media-api": {
+        "role": "secondary",
+        "displayName": "API Ground",
+        "tonalRamp": [
+          "oklch(15% 0.04164 253.43)",
+          "oklch(26% 0.04164 253.43)",
+          "oklch(38% 0.04164 253.43)",
+          "oklch(49% 0.04164 253.43)",
+          "oklch(61% 0.04164 253.43)",
+          "oklch(72% 0.04164 253.43)",
+          "oklch(84% 0.04164 253.43)",
+          "oklch(95% 0.04164 253.43)"
+        ]
+      },
+      "media-web": {
+        "role": "secondary",
+        "displayName": "Web Ground",
+        "tonalRamp": [
+          "oklch(15% 0.01263 236.63)",
+          "oklch(26% 0.01263 236.63)",
+          "oklch(38% 0.01263 236.63)",
+          "oklch(49% 0.01263 236.63)",
+          "oklch(61% 0.01263 236.63)",
+          "oklch(72% 0.01263 236.63)",
+          "oklch(84% 0.01263 236.63)",
+          "oklch(95% 0.01263 236.63)"
+        ]
+      },
+      "footer": {
+        "role": "neutral",
+        "displayName": "Sage Footer",
+        "tonalRamp": [
+          "oklch(15% 0.01650 133.83)",
+          "oklch(26% 0.01650 133.83)",
+          "oklch(38% 0.01650 133.83)",
+          "oklch(49% 0.01650 133.83)",
+          "oklch(61% 0.01650 133.83)",
+          "oklch(72% 0.01650 133.83)",
+          "oklch(84% 0.01650 133.83)",
+          "oklch(95% 0.01650 133.83)"
+        ]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Green Charcoal Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.01070 151.27)",
+          "oklch(26% 0.01070 151.27)",
+          "oklch(38% 0.01070 151.27)",
+          "oklch(49% 0.01070 151.27)",
+          "oklch(61% 0.01070 151.27)",
+          "oklch(72% 0.01070 151.27)",
+          "oklch(84% 0.01070 151.27)",
+          "oklch(95% 0.01070 151.27)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Quiet Surface",
+        "tonalRamp": [
+          "oklch(15% 0.01684 148.67)",
+          "oklch(26% 0.01684 148.67)",
+          "oklch(38% 0.01684 148.67)",
+          "oklch(49% 0.01684 148.67)",
+          "oklch(61% 0.01684 148.67)",
+          "oklch(72% 0.01684 148.67)",
+          "oklch(84% 0.01684 148.67)",
+          "oklch(95% 0.01684 148.67)"
+        ]
+      },
+      "dark-surface-raised": {
+        "role": "neutral",
+        "displayName": "Dark Raised Surface",
+        "tonalRamp": [
+          "oklch(15% 0.02055 147.89)",
+          "oklch(26% 0.02055 147.89)",
+          "oklch(38% 0.02055 147.89)",
+          "oklch(49% 0.02055 147.89)",
+          "oklch(61% 0.02055 147.89)",
+          "oklch(72% 0.02055 147.89)",
+          "oklch(84% 0.02055 147.89)",
+          "oklch(95% 0.02055 147.89)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Light Ink",
+        "tonalRamp": [
+          "oklch(15% 0.01209 116.81)",
+          "oklch(26% 0.01209 116.81)",
+          "oklch(38% 0.01209 116.81)",
+          "oklch(49% 0.01209 116.81)",
+          "oklch(61% 0.01209 116.81)",
+          "oklch(72% 0.01209 116.81)",
+          "oklch(84% 0.01209 116.81)",
+          "oklch(95% 0.01209 116.81)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.02123 138.44)",
+          "oklch(26% 0.02123 138.44)",
+          "oklch(38% 0.02123 138.44)",
+          "oklch(49% 0.02123 138.44)",
+          "oklch(61% 0.02123 138.44)",
+          "oklch(72% 0.02123 138.44)",
+          "oklch(84% 0.02123 138.44)",
+          "oklch(95% 0.02123 138.44)"
+        ]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Periwinkle",
+        "tonalRamp": [
+          "oklch(15% 0.09730 269.33)",
+          "oklch(26% 0.09730 269.33)",
+          "oklch(38% 0.09730 269.33)",
+          "oklch(49% 0.09730 269.33)",
+          "oklch(61% 0.09730 269.33)",
+          "oklch(72% 0.09730 269.33)",
+          "oklch(84% 0.09730 269.33)",
+          "oklch(95% 0.09730 269.33)"
+        ]
+      },
+      "dark-on-accent": {
+        "role": "primary",
+        "displayName": "On Periwinkle",
+        "tonalRamp": [
+          "oklch(15% 0.07129 265.42)",
+          "oklch(26% 0.07129 265.42)",
+          "oklch(38% 0.07129 265.42)",
+          "oklch(49% 0.07129 265.42)",
+          "oklch(61% 0.07129 265.42)",
+          "oklch(72% 0.07129 265.42)",
+          "oklch(84% 0.07129 265.42)",
+          "oklch(95% 0.07129 265.42)"
+        ]
+      },
+      "dark-accent-soft": {
+        "role": "primary",
+        "displayName": "Dark Soft Blue",
+        "tonalRamp": [
+          "oklch(15% 0.05882 265.53)",
+          "oklch(26% 0.05882 265.53)",
+          "oklch(38% 0.05882 265.53)",
+          "oklch(49% 0.05882 265.53)",
+          "oklch(61% 0.05882 265.53)",
+          "oklch(72% 0.05882 265.53)",
+          "oklch(84% 0.05882 265.53)",
+          "oklch(95% 0.05882 265.53)"
+        ]
+      },
+      "dark-focus": {
+        "role": "primary",
+        "displayName": "Dark Focus Blue",
+        "tonalRamp": [
+          "oklch(15% 0.07555 269.86)",
+          "oklch(26% 0.07555 269.86)",
+          "oklch(38% 0.07555 269.86)",
+          "oklch(49% 0.07555 269.86)",
+          "oklch(61% 0.07555 269.86)",
+          "oklch(72% 0.07555 269.86)",
+          "oklch(84% 0.07555 269.86)",
+          "oklch(95% 0.07555 269.86)"
+        ]
+      },
+      "dark-success": {
+        "role": "secondary",
+        "displayName": "Dark Success Green",
+        "tonalRamp": [
+          "oklch(15% 0.09176 151.96)",
+          "oklch(26% 0.09176 151.96)",
+          "oklch(38% 0.09176 151.96)",
+          "oklch(49% 0.09176 151.96)",
+          "oklch(61% 0.09176 151.96)",
+          "oklch(72% 0.09176 151.96)",
+          "oklch(84% 0.09176 151.96)",
+          "oklch(95% 0.09176 151.96)"
+        ]
+      },
+      "dark-danger": {
+        "role": "secondary",
+        "displayName": "Dark Error Red",
+        "tonalRamp": [
+          "oklch(15% 0.09660 16.16)",
+          "oklch(26% 0.09660 16.16)",
+          "oklch(38% 0.09660 16.16)",
+          "oklch(49% 0.09660 16.16)",
+          "oklch(61% 0.09660 16.16)",
+          "oklch(72% 0.09660 16.16)",
+          "oklch(84% 0.09660 16.16)",
+          "oklch(95% 0.09660 16.16)"
+        ]
+      },
+      "dark-media-campus": {
+        "role": "secondary",
+        "displayName": "Dark Campus Ground",
+        "tonalRamp": [
+          "oklch(15% 0.03379 257.10)",
+          "oklch(26% 0.03379 257.10)",
+          "oklch(38% 0.03379 257.10)",
+          "oklch(49% 0.03379 257.10)",
+          "oklch(61% 0.03379 257.10)",
+          "oklch(72% 0.03379 257.10)",
+          "oklch(84% 0.03379 257.10)",
+          "oklch(95% 0.03379 257.10)"
+        ]
+      },
+      "dark-media-lily": {
+        "role": "secondary",
+        "displayName": "Dark Lily Ground",
+        "tonalRamp": [
+          "oklch(15% 0.02764 148.93)",
+          "oklch(26% 0.02764 148.93)",
+          "oklch(38% 0.02764 148.93)",
+          "oklch(49% 0.02764 148.93)",
+          "oklch(61% 0.02764 148.93)",
+          "oklch(72% 0.02764 148.93)",
+          "oklch(84% 0.02764 148.93)",
+          "oklch(95% 0.02764 148.93)"
+        ]
+      },
+      "dark-media-web": {
+        "role": "secondary",
+        "displayName": "Dark Web Ground",
+        "tonalRamp": [
+          "oklch(15% 0.03021 235.65)",
+          "oklch(26% 0.03021 235.65)",
+          "oklch(38% 0.03021 235.65)",
+          "oklch(49% 0.03021 235.65)",
+          "oklch(61% 0.03021 235.65)",
+          "oklch(72% 0.03021 235.65)",
+          "oklch(84% 0.03021 235.65)",
+          "oklch(95% 0.03021 235.65)"
+        ]
+      },
+      "dark-footer": {
+        "role": "neutral",
+        "displayName": "Dark Sage Footer",
+        "tonalRamp": [
+          "oklch(15% 0.02281 152.54)",
+          "oklch(26% 0.02281 152.54)",
+          "oklch(38% 0.02281 152.54)",
+          "oklch(49% 0.02281 152.54)",
+          "oklch(61% 0.02281 152.54)",
+          "oklch(72% 0.02281 152.54)",
+          "oklch(84% 0.02281 152.54)",
+          "oklch(95% 0.02281 152.54)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary page introductions with tight balanced wrapping."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings with contextual fluid variants."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsection and project headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductions and case summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default interface and reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Compact metadata, specialties, and form status."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Medium-weight action link labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "motion-fast",
+        "value": "160ms",
+        "purpose": "Color, control, and root view-transition responses."
+      },
+      {
+        "name": "motion-medium",
+        "value": "380ms",
+        "purpose": "Directional arrows and project-open response."
+      },
+      {
+        "name": "motion-scene",
+        "value": "480ms",
+        "purpose": "Shared project view-transition groups."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "CSS directional and scene easing."
+      },
+      {
+        "name": "portrait-crossfade",
+        "value": "160ms",
+        "purpose": "Loaded smiling, directional head and held greeting frame opacity."
+      },
+      {
+        "name": "project-cover",
+        "value": "600ms",
+        "purpose": "Cover straightening and scale response."
+      },
+      {
+        "name": "phone-composition",
+        "value": "650ms",
+        "purpose": "Phone arrangement response."
+      },
+      {
+        "name": "scroll-reveal",
+        "value": "0.7s power3.out",
+        "purpose": "GSAP 18px translation on first intersection; content stays visible."
+      },
+      {
+        "name": "hero-title",
+        "value": "0.85s power3.out",
+        "purpose": "GSAP 22px introduction translation."
+      },
+      {
+        "name": "hero-portrait",
+        "value": "1s power3.out",
+        "purpose": "GSAP portrait 24px translation and 1.5-degree entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "large-hero-min",
+        "value": "1500px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1000px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Medium-weight link action with a directional SVG response.",
+      "html": "<a class=\"ds-action ds-action-primary\" href=\"#example\">Ver proyectos<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding:1rem 1.4rem;min-height:54px;border-radius:var(--radius-control);font-size:1rem;font-weight:500;line-height:1.55;text-decoration:none;font-family:var(--font-body);transition:color var(--motion-fast),background-color var(--motion-fast),transform var(--motion-fast) var(--ease-out)}.ds-action svg{transition:transform var(--motion-medium) var(--ease-out)}.ds-action:hover svg{transform:translate(2px,-2px)}.ds-action:active{transform:scale(.98)}.ds-action:focus-visible{outline:2px solid var(--focus);outline-offset:5px;}.ds-action[aria-disabled=\"true\"]{opacity:.55;pointer-events:none}.ds-action-primary{background:var(--accent);color:var(--on-accent)}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Medium-weight link action with a directional SVG response.",
+      "html": "<a class=\"ds-action ds-action-secondary\" href=\"#example\">Sobre mí<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding:1rem 1.4rem;min-height:54px;border-radius:var(--radius-control);font-size:1rem;font-weight:500;line-height:1.55;text-decoration:none;font-family:var(--font-body);transition:color var(--motion-fast),background-color var(--motion-fast),transform var(--motion-fast) var(--ease-out)}.ds-action svg{transition:transform var(--motion-medium) var(--ease-out)}.ds-action:hover svg{transform:translate(2px,-2px)}.ds-action:active{transform:scale(.98)}.ds-action:focus-visible{outline:2px solid var(--focus);outline-offset:5px;}.ds-action[aria-disabled=\"true\"]{opacity:.55;pointer-events:none}.ds-action-secondary{background:var(--surface);color:var(--ink)}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Text Action",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Medium-weight link action with a directional SVG response.",
+      "html": "<a class=\"ds-action ds-action-text\" href=\"#example\">Hablemos<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding:1rem 1.4rem;min-height:54px;border-radius:var(--radius-control);font-size:1rem;font-weight:500;line-height:1.55;text-decoration:none;font-family:var(--font-body);transition:color var(--motion-fast),background-color var(--motion-fast),transform var(--motion-fast) var(--ease-out)}.ds-action svg{transition:transform var(--motion-medium) var(--ease-out)}.ds-action:hover svg{transform:translate(2px,-2px)}.ds-action:active{transform:scale(.98)}.ds-action:focus-visible{outline:2px solid var(--focus);outline-offset:5px;}.ds-action[aria-disabled=\"true\"]{opacity:.55;pointer-events:none}.ds-action-text{padding-inline:0;color:var(--accent)}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition:none;transform:none!important}}"
+    },
+    {
+      "name": "Labeled Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible sentence-case label and canvas-filled control within a tonal form.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Tu email</label><input id=\"ds-email\" type=\"email\" autocomplete=\"email\" placeholder=\"nombre@ejemplo.com\" required></div>",
+      "css": ".ds-field{display:grid;gap:var(--space-2);color:var(--ink);font-family:var(--font-body);}.ds-field label{font-size:.95rem}.ds-field input{width:100%;min-height:52px;background:var(--canvas);color:var(--ink);border:1px solid transparent;border-radius:var(--radius-control);padding:.9rem 1rem;font:inherit;font-size:var(--text-body);caret-color:var(--accent)}.ds-field input::placeholder{color:var(--muted);opacity:1}.ds-field input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Project Filter",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Flat category actions with an inverted pressed state.",
+      "html": "<div class=\"ds-filters\" role=\"group\" aria-label=\"Filtrar proyectos\"><button type=\"button\" aria-pressed=\"true\">Todos</button><button type=\"button\" aria-pressed=\"false\">Web</button></div>",
+      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:.5rem;font-family:var(--font-body);}.ds-filters button{font:inherit;color:var(--ink);padding:.75rem 1.2rem;min-height:46px;border:0;background:transparent;border-radius:var(--radius-control);cursor:pointer;transition:background-color var(--motion-fast),color var(--motion-fast)}.ds-filters button:hover{background:var(--surface)}.ds-filters button[aria-pressed=\"true\"]{background:var(--ink);color:var(--canvas)}.ds-filters button:focus-visible{outline:2px solid var(--focus);outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-filters button{transition:none}}"
+    },
+    {
+      "name": "Desktop Navigation",
+      "kind": "nav",
+      "description": "Text-led primary links with accent current-page and hover states.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><a href=\"#projects\" aria-current=\"page\">Proyectos</a><a href=\"#about\">Sobre mí</a><a href=\"#contact\">Hablemos<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center;font-family:var(--font-body);}.ds-nav a{display:flex;align-items:center;gap:.65rem;min-height:44px;font-size:1rem;color:var(--ink);text-decoration:none;transition:color var(--motion-fast)}.ds-nav a:hover,.ds-nav a[aria-current=\"page\"]{color:var(--accent)}.ds-nav a:focus-visible{outline:2px solid var(--focus);outline-offset:5px;}.ds-nav svg{width:18px;height:18px}@media(prefers-reduced-motion:reduce){.ds-nav a{transition:none}}"
+    },
+    {
+      "name": "Contact Surface",
+      "kind": "card",
+      "refersTo": "contact-form",
+      "description": "Quiet rounded panel with a readable field and text-based status.",
+      "html": "<section class=\"ds-contact\" aria-labelledby=\"ds-contact-title\"><h2 id=\"ds-contact-title\">Cuéntame tu idea.</h2><div class=\"ds-field\"><label for=\"ds-name\">Tu nombre</label><input id=\"ds-name\" autocomplete=\"name\" placeholder=\"¿Cómo te llamas?\" required></div><p class=\"ds-status\" role=\"status\" aria-live=\"polite\">Mensaje enviado. Gracias por escribirme.</p></section>",
+      "css": ".ds-contact{padding:var(--space-8);background:var(--surface);color:var(--ink);border-radius:var(--radius-media);font-family:var(--font-body);}.ds-contact h2{font-size:1.6rem;font-weight:550;line-height:1.06;letter-spacing:-.035em;margin:0 0 var(--space-8)}.ds-status{min-height:1.7em;margin:var(--space-4) 0 0;color:var(--success);font-size:var(--text-small);line-height:1.55}.ds-field{display:grid;gap:var(--space-2);color:var(--ink);font-family:var(--font-body);}.ds-field label{font-size:.95rem}.ds-field input{width:100%;min-height:52px;background:var(--canvas);color:var(--ink);border:1px solid transparent;border-radius:var(--radius-control);padding:.9rem 1rem;font:inherit;font-size:var(--text-body);caret-color:var(--accent)}.ds-field input::placeholder{color:var(--muted);opacity:1}.ds-field input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}@media(max-width:700px){.ds-contact{padding:var(--space-6)}}"
+    },
+    {
+      "name": "Circular Invitation",
+      "kind": "button",
+      "description": "Inverted footer invitation that rotates and takes the accent pairing on hover.",
+      "html": "<a class=\"ds-round\" href=\"#contact\" aria-label=\"Hablemos de tu proyecto\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-round{width:clamp(60px,8vw,100px);aspect-ratio:1;display:grid;place-items:center;background:var(--ink);color:var(--canvas);border-radius:50%;transition:color var(--motion-fast),background-color var(--motion-fast),transform var(--motion-fast) var(--ease-out)}.ds-round svg{width:40%;height:auto}.ds-round:hover{background:var(--accent);color:var(--on-accent);transform:rotate(45deg)}.ds-round:focus-visible{outline:2px solid var(--focus);outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-round{transition:none}}"
+    },
+    {
+      "name": "CV Download",
+      "kind": "button",
+      "description": "Explicit secondary document-download control in the home introduction.",
+      "html": "<a class=\"ds-cv\" href=\"/CV.pdf\" download=\"Jose-de-los-Santos-CV.pdf\"><span>Descargar CV</span><span class=\"ds-format\">PDF</span></a>",
+      "css": ".ds-cv{display:inline-flex;align-items:center;gap:.65rem;min-height:48px;padding:.65rem .9rem;background:var(--surface);color:var(--ink);border-radius:var(--radius-control);font-family:var(--font-body);font-weight:500;text-decoration:none}.ds-cv:hover{background:var(--accent-soft);color:var(--accent)}.ds-format{color:var(--muted);font-size:.7rem;font-weight:400}.ds-cv:focus-visible{outline:2px solid var(--focus);outline-offset:5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Personal Product Studio",
+    "overview": "The studio combines an approachable illustrated portrait with large, legible presentations of real software. Warm neutral fields, confident Archivo typography, and a clear blue accent give the interface an editorial rhythm without obscuring its practical purpose.\n\nPersonality lives in the portrait's expressions and small directional movements. Work remains readable and actionable before any animation runs. Both themes preserve the same hierarchy and semantic roles; case studies use a quieter reading density than the introductory surfaces.",
+    "keyCharacteristics": [
+      "Expressive illustrated identity alongside real product imagery.",
+      "One variable type family with generous scale contrast.",
+      "Flat tonal surfaces and restrained rounded geometry.",
+      "Clear actions, visible focus, and motion that respects user preferences."
+    ],
+    "rules": [
+      {
+        "name": "The Role Continuity Rule",
+        "body": "Theme changes replace role values, not the meaning or hierarchy of components. Use the semantic CSS properties rather than hard-coding the light palette into new surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Keep Archivo as the interface and display family. Use monospace only for code within case-study content.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Studio Rule",
+        "body": "Separate surfaces by tone, scale, and spacing. Do not introduce ornamental shadows to manufacture hierarchy.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use semantic theme roles for every new shared surface and interactive state.",
+      "**Do** preserve generous reading space, real project imagery, and captions outside project media.",
+      "**Do** retain SVG icon geometry, visible focus, useful target sizes, and text-based status feedback.",
+      "**Do** make portrait expressions available through the stage button and honor reduced motion."
+    ],
+    "donts": [
+      "**Don't** describe the illustrated portrait or its generated expression as a photograph.",
+      "**Don't** add decorative shadows to the flat tonal surface system.",
+      "**Don't** replace the Archivo interface voice or use character glyphs as interface icons.",
+      "**Don't** make essential navigation, content, or actions depend on hover or an entrance animation."
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Action from '@/components/system/Action.astro';
+import ProjectPreview from '@/components/system/ProjectPreview.astro';
+import { getPublishedProjects } from '@/lib/projects';
+const projects = await getPublishedProjects();
+const swatches = [{label:'Canvas',bg:'var(--canvas)',fg:'var(--ink)'},{label:'Superficie',bg:'var(--surface)',fg:'var(--ink)'},{label:'Texto',bg:'var(--ink)',fg:'var(--canvas)'},{label:'Acción',bg:'var(--accent)',fg:'var(--on-accent)'}];
+---
+<Layout title="Sistema de diseño — JDLSantos">
+  <main id="main" class="wrap page-main" tabindex="-1"><div class="page-intro"><h1>Un lenguaje<br />compartido.</h1><p>Sistema de diseño de JDLSantos.<br />Fundaciones y componentes.</p></div>
+    <section class="system-section"><h2>Color con intención.</h2><div class="swatch-grid">{swatches.map(swatch => <div class="swatch" style={`background:${swatch.bg};color:${swatch.fg}`}>{swatch.label}</div>)}</div></section>
+    <section class="system-section"><h2>Tipografía.</h2><p class="lead">Archivo Variable. Una familia, distintas voces.</p><p>Texto de lectura para explicar decisiones, presentar proyectos y orientar cada interacción.</p></section>
+    <section class="system-section"><h2>Acciones.</h2><div class="system-actions"><Action href="/projects">Acción principal</Action><Action href="/about" variant="secondary">Acción secundaria</Action><Action href="/contact" variant="text">Enlace de texto</Action><button type="button" class="action action--secondary" disabled>Acción no disponible</button></div></section>
+    <section class="system-section"><h2>Campos y mensajes.</h2><div class="contact-form"><div class="field"><label for="system-name">Nombre</label><input id="system-name" name="system-name" autocomplete="name" placeholder="Tu nombre…" /></div><div class="field"><label for="system-error">Email con error</label><input id="system-error" name="system-error" type="email" aria-invalid="true" aria-describedby="system-error-message" value="correo incompleto" /><p id="system-error-message" class="form-status" data-status="error">Introduce una dirección de email completa.</p></div><p class="form-status" data-status="success">Tu mensaje se ha enviado.</p></div></section>
+    <section class="system-section"><h2>El proyecto como protagonista.</h2><ProjectPreview project={projects[0]} /></section>
+  </main>
+</Layout>

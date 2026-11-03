@@ -25,10 +25,10 @@ const projects = defineCollection({
         skills: z.array(z.string()).min(1, "At least one skill is required"),
 
         // Links and deployment
-        url: z.string().url().optional(),
-        demo: z.string().url().optional(),
-        repository: z.string().url().optional(),
-        playstore_url: z.string().url().optional(),
+        url: z.url().optional(),
+        demo: z.url().optional(),
+        repository: z.url().optional(),
+        playstore_url: z.url().optional(),
 
         // Project categorization
         type: z
@@ -76,7 +76,7 @@ const projects = defineCollection({
             z.object({
               name: z.string(),
               role: z.string(),
-              url: z.string().url().optional(),
+              url: z.url().optional(),
             })
           )
           .default([]),

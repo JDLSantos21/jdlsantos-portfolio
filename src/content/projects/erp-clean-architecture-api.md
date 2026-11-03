@@ -37,7 +37,7 @@ La arquitectura está diseñada para separar responsabilidades, facilitar el tes
 
 ### Clean Architecture - Capas del Sistema
 
-![Diagrama de flujo de la arquitectura](/images/projects/erp-clean-architecture-api/flow-architecture.webp)
+<img src="/images/projects/erp-clean-architecture-api/flow-architecture.webp" alt="Diagrama de flujo de la arquitectura" width="912" height="1168" loading="lazy" decoding="async" />
 
 Las capas del sistema siguen el principio de dependencia hacia adentro:
 

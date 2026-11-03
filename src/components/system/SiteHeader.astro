@@ -1,0 +1,24 @@
+---
+import Arrow from './Arrow.astro';
+const links = [{href: '/projects', label: 'Proyectos'}, {href: '/about', label: 'Sobre mí'}, {href: '/contact', label: 'Hablemos'}];
+const active = (href: string) => Astro.url.pathname.startsWith(href);
+---
+<header class="site-header wrap" transition:animate="none">
+  <a class="wordmark" href="/" aria-label="JDLSantos, inicio">jds<span aria-hidden="true">.</span></a>
+  <nav class="desktop-nav" aria-label="Principal">
+    {links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}{link.href === '/contact' && <Arrow />}</a>)}
+  </nav>
+  <div class="header-controls">
+    <button class="icon-control" type="button" data-theme-toggle aria-label="Activar tema oscuro" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
+    </button>
+    <button class="icon-control menu-trigger" type="button" data-open-menu aria-label="Abrir menú" aria-controls="mobile-navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+  <dialog id="mobile-navigation" class="mobile-navigation" aria-label="Menú principal">
+    <div class="mobile-navigation-top"><span class="wordmark">jds.</span><button class="icon-control" data-close-menu type="button" aria-label="Cerrar menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
+    <nav aria-label="Principal móvil"><a href="/">Inicio</a>{links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}<Arrow /></a>)}</nav>
+    <a class="text-link" href="mailto:JDLSantos21@hotmail.com">JDLSantos21@hotmail.com</a>
+  </dialog>
+</header>

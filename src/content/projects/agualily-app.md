@@ -32,24 +32,24 @@ La app esta desarrollada con Tauri, TypeScript, Tailwind, entre otras biblioteca
 
 #### Login
 
-![Banner del proyecto](/images/projects/agualily-app/screenshots/login.webp)
+<img src="/images/projects/agualily-app/screenshots/login.webp" alt="Banner del proyecto" width="1282" height="752" loading="lazy" decoding="async" />
 
 #### Inventario
 
 Control de inventario de materias primas utilizadas en la producción de la empresa.
 
-![Banner del proyecto](/images/projects/agualily-app/screenshots/inventory.webp)
+<img src="/images/projects/agualily-app/screenshots/inventory.webp" alt="Banner del proyecto" width="1282" height="752" loading="lazy" decoding="async" />
 
 - Nuevo Material <br>
-  <img alt='nuevo material' src='/images/projects/agualily-app/screenshots/new-material.webp'>
+  <img alt='nuevo material' src='/images/projects/agualily-app/screenshots/new-material.webp' width="707" height="637" loading="lazy" decoding="async" />
 
 - Salida <br>
-  <img alt='salida de inventario' src='/images/projects/agualily-app/screenshots/inventory-out.webp'>
+  <img alt='salida de inventario' src='/images/projects/agualily-app/screenshots/inventory-out.webp' width="741" height="590" loading="lazy" decoding="async" />
 
 - Ajuste <br>
-  <img alt='ajuste de inventario' src='/images/projects/agualily-app/screenshots/adjust.webp'>
+  <img alt='ajuste de inventario' src='/images/projects/agualily-app/screenshots/adjust.webp' width="708" height="645" loading="lazy" decoding="async" />
 
 -Reportes <br>
 
-<div class='grid md:grid-cols-2 grid-rows-2 md:gap-2'><img alt='generar reporte de inventario' src='/images/projects/agualily-app/screenshots/generate-report.webp'> <img class='md:row-span-2' alt='reporte de inventario' src='/images/projects/agualily-app/screenshots/generated-report.webp'> <img class="row-span-1 relative -top-15" alt='generando reporte de inventario de inventario' src='/images/projects/agualily-app/screenshots/generating-report.webp'>
+<div class="case-gallery"><img alt='generar reporte de inventario' src='/images/projects/agualily-app/screenshots/generate-report.webp' width="651" height="584" loading="lazy" decoding="async" /> <img  alt='reporte de inventario' src='/images/projects/agualily-app/screenshots/generated-report.webp' width="783" height="1115" loading="lazy" decoding="async" /> <img  alt='generando reporte de inventario de inventario' src='/images/projects/agualily-app/screenshots/generating-report.webp' width="1230" height="722" loading="lazy" decoding="async" />
 </div>

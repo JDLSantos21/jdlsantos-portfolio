@@ -1,22 +1,2 @@
-/* Global Styles - Archivo principal de estilos */
-
-/* Importación de fuentes de Google */
-@import url("https://fonts.googleapis.com/css2?family=Titan+One&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Jua&family=Titan+One&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap");
-
-/* Importación de Tailwind CSS */
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
-
-/* Solo lo esencial - Variables y temas */
-@import "./variables.css";
-@import "./themes.css";
-/* @import "./typography.css"; */
-
-/* Variantes personalizadas de Tailwind */
-@custom-variant dark (&:is(.dark *));
-@custom-variant hover (&:hover);
+/* Compatibility entry for older tooling. The portfolio uses the shared system. */
+@import "../src/styles/base.css";
