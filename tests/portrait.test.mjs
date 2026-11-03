@@ -1,22 +1,31 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {getPortraitGaze} from '../src/lib/portrait.ts';
-const bounds = {left: 500, top: 100, width: 400, height: 500};
-test('the initial and central head pose remains the smiling front portrait', () => {
-  assert.equal(getPortraitGaze(700, 300, bounds), 'front');
-  assert.equal(getPortraitGaze(725, 325, bounds), 'front');
+import {getHeadTarget, dampingAlpha, HEAD_LIMITS, smoothstep} from '../src/lib/portrait.ts';
+const bounds = {left:500,top:100,width:400,height:500};
+test('the head faces forward at the cursor origin',()=>assert.deepEqual(getHeadTarget(700,315,bounds),{yaw:0,pitch:0}));
+test('continuous head angles follow both axes, including diagonal positions',()=>{
+ const right=getHeadTarget(900,315,bounds),left=getHeadTarget(500,315,bounds);
+ assert.ok(right.yaw>0);assert.ok(left.yaw<0);assert.equal(right.pitch,0);
+ const diagonal=getHeadTarget(900,100,bounds);assert.ok(diagonal.yaw>0&&diagonal.pitch<0);
 });
-test('head poses face the actual cursor direction rather than moving the bust', () => {
-  assert.equal(getPortraitGaze(100, 300, bounds), 'left');
-  assert.equal(getPortraitGaze(1200, 300, bounds), 'right');
-  assert.equal(getPortraitGaze(700, 0, bounds), 'up');
-  assert.equal(getPortraitGaze(700, 800, bounds), 'down');
+test('nearby cursor positions produce nearby distinct rotations, without pose snapping',()=>{
+ const a=getHeadTarget(705,315,bounds).yaw,b=getHeadTarget(706,315,bounds).yaw;
+ assert.ok(b>a&&b-a<.002);
 });
-test('hysteresis avoids toggling head direction along sector boundaries', () => {
-  assert.equal(getPortraitGaze(900, 550, bounds, 'right'), 'right');
-  assert.equal(getPortraitGaze(900, 550, bounds, 'down'), 'down');
+test('unbounded pointer coordinates respect anatomical rotation limits',()=>{
+ const target=getHeadTarget(1e9,-1e9,bounds);
+ assert.ok(Math.abs(target.yaw)<=HEAD_LIMITS.yaw);assert.ok(Math.abs(target.pitch)<=HEAD_LIMITS.pitch);
 });
-test('detached or invalid pointer geometry returns a safe front-facing pose', () => {
-  assert.equal(getPortraitGaze(0, 0, {...bounds,width:0}), 'front');
-  assert.equal(getPortraitGaze(NaN, 0, bounds), 'front');
+test('invalid geometry remains front-facing',()=>{
+ assert.deepEqual(getHeadTarget(NaN,0,bounds),{yaw:0,pitch:0});
+ assert.deepEqual(getHeadTarget(0,0,{...bounds,width:0}),{yaw:0,pitch:0});
+});
+test('damping converges equally at 30, 60 and 144 frames per second',()=>{
+ const sample=fps=>{let n=0;for(let i=0;i<fps/2;i++)n+=(1-n)*dampingAlpha(1/fps);return n;};
+ assert.ok(Math.abs(sample(30)-sample(60))<1e-10);assert.ok(Math.abs(sample(60)-sample(144))<1e-10);
+ assert.equal(dampingAlpha(0),0);assert.equal(dampingAlpha(NaN),0);
+});
+test('neck skin weights preserve the torso and smoothly blend into the head',()=>{
+ assert.equal(smoothstep(.34,.46,.2),0);assert.equal(smoothstep(.34,.46,.7),1);
+ assert.ok(Math.abs(smoothstep(.34,.46,.4)-.5)<1e-10);
 });

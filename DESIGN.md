@@ -238,11 +238,11 @@ The header is spacious (104px desktop, 80px mobile), with a compact wordmark, or
 
 ### Expressive portrait
 
-The smiling illustration is the default. Four registered WebP variants turn the actual head and eyes toward the pointer; the body does not translate or rotate. The entire arched stage is an accessible button: hover or keyboard focus shows a held, open-palm greeting image; clicking or tapping can hold that greeting. Leaving focus resets the held state. There is no separate greeting label or Salúdame button.
+The smiling avatar is reconstructed as volumetric glTF geometry with a neck rig. A lazy Three.js canvas progressively replaces the still image. The actual head rotates continuously toward the pointer through quaternion interpolation; the torso stays fixed. No directional frame swapping or billboard tilt is used. The detached greeting arm was removed after visual review; the stage is a noninteractive image region.
 
-Use 160ms opacity transitions between loaded frames, a neutral zone and sector hysteresis. Never hide the smiling fallback while a decorative frame is missing or loading. Pointer following runs only for fine pointers while visible, with the document active and motion unrestricted. Reduced motion keeps a static smile and an immediate greeting state on interaction. No autoplay loop is required.
+Keep the arched soft-blue stage, intrinsic reserved space and accessible image region. The source illustration stays visible while loading or if WebGL fails. Reduced motion keeps a front-facing still model . Render only while the visible document and changing state require it; dispose GPU resources on navigation. Do not add permanent idle loops or shadows/postprocessing to this scene.
 
-The home introduction identifies Jose by name, profession, location and web/mobile/backend focus before presenting the projects. Contact, LinkedIn and GitHub are grouped together. The secondary row pairs project navigation with an explicit Descargar CV control: document/download SVG, text label and PDF format, linking to the real downloadable file.
+The home introduction identifies Jose by name, profession, location and web/mobile/backend focus. Contact, LinkedIn and GitHub are grouped together. The secondary row pairs project navigation with the reusable Descargar CV control. Model provenance, local reconstruction commands and fidelity limits are documented in docs/avatar-3d.md.
 
 ### Footer invitation
 

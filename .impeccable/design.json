@@ -492,9 +492,9 @@
         "purpose": "CSS directional and scene easing."
       },
       {
-        "name": "portrait-crossfade",
-        "value": "160ms",
-        "purpose": "Loaded smiling, directional head and held greeting frame opacity."
+        "name": "portrait-webgl-reveal",
+        "value": "240ms",
+        "purpose": "Progressive transition from still fallback to the loaded, rendered 3D model."
       },
       {
         "name": "project-cover",

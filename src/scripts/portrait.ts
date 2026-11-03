@@ -1,67 +1,45 @@
-import { getPortraitGaze, type Gaze } from '@/lib/portrait';
+import type { PortraitScene } from './portrait-scene';
 
-/** Each frame turns the actual head; the portrait's body stays in place. */
+/** Lazy progressive enhancement; a still portrait remains if WebGL is unavailable. */
 export function setupPortrait(signal: AbortSignal) {
-  const portrait = document.querySelector<HTMLElement>('[data-portrait]');
-  const stage = portrait?.querySelector<HTMLButtonElement>('[data-portrait-stage]');
-  if (!portrait || !stage) return () => {};
-
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const images = new Map(Array.from(stage.querySelectorAll<HTMLImageElement>('[data-pose]')).map(image => [image.dataset.pose!, image]));
-  let gaze: Gaze = 'front';
-  let hovering = false;
-  let focused = false;
-  let pinned = false;
-  let visible = true;
-  let frame = 0;
-  let pointer: { x: number; y: number } | undefined;
-
-  function render() {
-    const pose = hovering || focused || pinned ? 'wave' : gaze;
-    const image = images.get(pose);
-    // A slow or failed decorative asset never hides the default smiling portrait.
-    portrait!.dataset.gaze = image?.complete && image.naturalWidth > 0 ? pose : 'front';
-    stage!.setAttribute('aria-pressed', String(pinned));
+  const stage = document.querySelector<HTMLElement>('[data-portrait-stage]');
+  if (!stage) return () => {};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let scene: PortraitScene | undefined;
+  let started = false, visible = true;
+  let pointer: {x:number;y:number} | undefined;
+  async function start() {
+    if (started || signal.aborted) return;
+    started = true;
+    try {
+      const { createPortraitScene } = await import('./portrait-scene');
+      if (signal.aborted) return;
+      const instance = await createPortraitScene(stage!, signal);
+      if (signal.aborted) { instance.dispose(); return; }
+      scene = instance;
+      scene.setVisible(visible);
+      scene.setReducedMotion(reduced.matches);
+      if (pointer && fine.matches) scene.point(pointer.x, pointer.y);
+    } catch { /* Keep the accessible smiling image if loading or WebGL fails. */ }
   }
-
-  function draw() {
-    frame = 0;
-    if (!pointer || !visible || document.hidden || reducedMotion.matches || !finePointer.matches) return;
-    gaze = getPortraitGaze(pointer.x, pointer.y, stage!.getBoundingClientRect(), gaze);
-    render();
-  }
-
-  function requestDraw() {
-    if (!frame && visible && !document.hidden && !reducedMotion.matches && finePointer.matches) frame = requestAnimationFrame(draw);
-  }
-
-  images.forEach(image => image.addEventListener('load', render, { signal }));
-  window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-    pointer = { x: event.clientX, y: event.clientY };
-    requestDraw();
-  }, { signal, passive: true });
-  stage.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; render(); } }, { signal });
-  stage.addEventListener('pointerleave', () => { hovering = false; render(); }, { signal });
-  stage.addEventListener('focus', () => { focused = stage.matches(':focus-visible'); render(); }, { signal });
-  stage.addEventListener('blur', () => { focused = false; pinned = false; render(); }, { signal });
-  stage.addEventListener('click', () => { pinned = !pinned; render(); }, { signal });
-  window.addEventListener('blur', () => { hovering = false; gaze = 'front'; render(); }, { signal });
-  document.documentElement.addEventListener('pointerleave', () => { gaze = 'front'; render(); }, { signal });
-  reducedMotion.addEventListener('change', () => { gaze = 'front'; render(); requestDraw(); }, { signal });
-  finePointer.addEventListener('change', () => { gaze = 'front'; render(); requestDraw(); }, { signal });
-  document.addEventListener('visibilitychange', () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    if (!document.hidden) requestDraw();
-  }, { signal });
+  const preload = new IntersectionObserver(entries => {
+    if (entries[0]?.isIntersecting) void start();
+  }, { rootMargin:'120px' });
   const observer = new IntersectionObserver(entries => {
     visible = entries[0]?.isIntersecting ?? false;
-    if (visible) requestDraw();
-    else { cancelAnimationFrame(frame); frame = 0; }
+    scene?.setVisible(visible);
   });
+  preload.observe(stage);
   observer.observe(stage);
-  render();
-  return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  window.addEventListener('pointermove', event => {
+    if (!fine.matches || event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    pointer = {x:event.clientX,y:event.clientY};
+    scene?.point(pointer.x,pointer.y);
+  }, {signal,passive:true});
+  window.addEventListener('blur', () => scene?.reset(), {signal});
+  document.documentElement.addEventListener('pointerleave', () => scene?.reset(), {signal});
+  reduced.addEventListener('change', () => scene?.setReducedMotion(reduced.matches), {signal});
+  fine.addEventListener('change', () => { if (!fine.matches) scene?.reset(); }, {signal});
+  return () => { preload.disconnect(); observer.disconnect(); scene?.dispose(); };
 }

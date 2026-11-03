@@ -71,13 +71,10 @@ main:focus { outline: none; }
 .portrait-stage { display: block; width: 100%; padding: 0; border: 0; position: relative; background: var(--accent-soft); border-radius: 48% 48% var(--radius-media) var(--radius-media); overflow: hidden; aspect-ratio: 1 / 1.08; min-width: 0; isolation: isolate; }
 .portrait-person { position: absolute; inset: 0; pointer-events: none; }
 .portrait-person img { position: absolute; bottom: -1%; left: 0; width: 100%; height: auto; }
-.portrait-frame { opacity: 0; transition: opacity 160ms ease-out; }
-.portrait[data-gaze='front'] [data-pose='front'],
-.portrait[data-gaze='left'] [data-pose='left'],
-.portrait[data-gaze='right'] [data-pose='right'],
-.portrait[data-gaze='up'] [data-pose='up'],
-.portrait[data-gaze='down'] [data-pose='down'],
-.portrait[data-gaze='wave'] [data-pose='wave'] { opacity: 1; }
+.portrait-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 240ms ease-out; }
+.portrait-fallback { transition: opacity 160ms ease-out; }
+.portrait-stage[data-renderer='webgl'] .portrait-canvas { opacity: 1; }
+.portrait-stage[data-renderer='webgl'] .portrait-person { opacity: 0; }
 .portrait-caption { margin-top: var(--space-4); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .75rem; color: var(--muted); }
 .portrait-caption span:last-child { text-align: right; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: var(--space-12); }

@@ -57,3 +57,7 @@ Procedencia y prompt en `docs/assets/provenance.json` y sidecars de los medios. 
 La compilación se genera en `dist/`. CI valida pruebas y build; no publica automáticamente. Deno Deploy Classic fue retirado y la publicación requiere identificar la aplicación migrada. No se necesitan variables privadas para compilar. Web3Forms conserva su clave pública de acceso del formulario anterior.
 
 Las implementaciones anteriores de componentes y estilos permanecen fuera del árbol de imports de las nuevas páginas, incluyendo BentoSection con los cambios previos del propietario. No se entregan en los bundles de estas páginas; retirarlas es una limpieza posterior que no condiciona el funcionamiento del nuevo sistema.
+
+Avatar 3D: reconstrucción local, rig y validación en [docs/avatar-3d.md](docs/avatar-3d.md). Los pesos de ML y el entorno Python no se necesitan para ejecutar ni desplegar el portfolio.
+
+El servidor de desarrollo queda expuesto en la red local en el puerto 4321 (`server.host: 0.0.0.0`). Usa desde el móvil la dirección Network correspondiente al Wi-Fi que muestra Astro.

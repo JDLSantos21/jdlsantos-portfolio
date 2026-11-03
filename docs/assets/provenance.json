@@ -110,33 +110,17 @@
     "prompt": "Origin: pre-existing owner-provided asset in the jdlsantos-portfolio repository at public/images/projects/agualily-app/screenshots/generating-report.webp. Reused for the portfolio reconstruction; original creator and creation date not asserted."
   },
   {
-    "file": "public/assets/portrait/left.webp",
-    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only turn the HEAD about 18 degrees toward the LEFT EDGE OF THE IMAGE (the viewer's left), and have BOTH EYES clearly look toward that same left edge. The shoulders and torso remain perfectly forward-facing and stationary. Subtle realistic neck rotation; do not mirror the avatar or shift the body.",
-    "source": "public/assets/portrait-smile.webp",
-    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
-  },
-  {
-    "file": "public/assets/portrait/right.webp",
-    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only turn the HEAD about 18 degrees toward the RIGHT EDGE OF THE IMAGE (the viewer's right), and have BOTH EYES clearly look toward that same right edge. The shoulders and torso remain perfectly forward-facing and stationary. Subtle realistic neck rotation; do not mirror the avatar or shift the body.",
-    "source": "public/assets/portrait-smile.webp",
-    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
-  },
-  {
-    "file": "public/assets/portrait/up.webp",
-    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only tilt the HEAD upward about 12 degrees and have BOTH EYES clearly look upward above the camera. Shoulders and torso remain perfectly forward-facing and stationary. Keep the friendly subtle smile. Do not move the body upward or change head size.",
-    "source": "public/assets/portrait-smile.webp",
-    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
-  },
-  {
-    "file": "public/assets/portrait/down.webp",
-    "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Only tilt the HEAD downward about 12 degrees and have BOTH EYES clearly look downward below the camera. Shoulders and torso remain perfectly forward-facing and stationary. Keep the friendly subtle smile. Do not move the body downward or change head size.",
-    "source": "public/assets/portrait-smile.webp",
-    "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
-  },
-  {
     "file": "public/assets/portrait/wave.webp",
     "prompt": "Edit the supplied specific 3D illustrated portrait for an interactive professional portfolio. Preserve this exact avatar identity, hair, beard, warm closed-mouth smile, white shirt, lighting, frontal torso posture, torso outline, shoulder positions, camera, crop and scale. Keep the canvas framing registered to the reference, with same head size and neck attachment. Transparent alpha background, clean edge. No text or props. Keep the face smiling and looking directly at the viewer. Raise the avatar's LEFT hand (on the RIGHT SIDE OF THE IMAGE) beside his cheek, palm toward the viewer, five anatomically correct fingers relaxed and open, in a warm hello pose. This is the final held frame of a wave. Keep face size, hair position and torso crop exactly registered to the reference; arm may change naturally for this pose. No waving motion lines, no text.",
     "source": "public/assets/portrait-smile.webp",
     "method": "ImageGen transparent registered head/greeting variant; resized to 768 × 695 and encoded as WebP with Sharp."
+  },
+  {
+    "file": "public/assets/models/jose-avatar.glb",
+    "source": "public/assets/portrait-smile.webp",
+    "method": "Local TripoSR volumetric reconstruction; UV atlas with central facial detail and inferred side/ear albedo; neck skinning, WebP textures and Meshopt compression.",
+    "sha256": "aca0505201cbfb4ae8ccabcbc150cc626e4ee9924858d282c29e355a3176e38c",
+    "bytes": 1090436,
+    "details": "docs/avatar-3d.md"
   }
 ]
