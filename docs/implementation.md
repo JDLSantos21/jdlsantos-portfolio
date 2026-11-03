@@ -53,3 +53,43 @@ El cambio de fotografías por dirección se sustituyó por Three.js y una malla 
 El avatar pesa 1 090 436 bytes, con 49 280 triángulos y una llamada de dibujo. Hay 18 pruebas correctas, incluidas decodificación, volumen, pesos y separación de torso/cabeza. El build conserva los hints heredados y el aviso del chunk Three.js cargado de forma diferida. El detector sobre los scripts del retrato y el componente devuelve []. Los avisos tipográficos/radios del CSS global quedan como observaciones previas fuera de este cambio; no se añadieron supresiones.
 
 Desarrollo y preview usan server.host=0.0.0.0 y puerto 4321. Se verificó escucha 0.0.0.0:4321 y respuesta HTTP 200 en la IP Wi-Fi 10.0.0.12. No se ha verificado desde un teléfono físico; sí se revisó la composición a 390 px. Más detalles y reproducción local en avatar-3d.md.
+
+## Parecido desde fotografía — después del checkpoint 2b61b5b
+
+Se generó portrait-jose.webp desde la fotografía que proporcionó Jose y se reconstruyó de nuevo la malla localmente. El resultado sustituye el pelo liso de lado y la perilla del avatar anterior por rizos cortos, barba completa y proporciones de rostro adultas basadas en esa referencia. Se centró la proyección de detalle facial y se equilibró suavemente la geometría superior de la cara; la iluminación es bilateral para que ambos ojos reciban el mismo tratamiento.
+
+El perfil avatar-rig.json ajusta cuello y hombros a la nueva proporción del busto. GLB final: 51 916 triángulos, 1 174 504 bytes; referencia WebP: 93 222 bytes. La imagen original no se incorporó a public. El commit 2b61b5b se creó antes de aplicar la fotografía; estos cambios posteriores quedan disponibles para revisión.
+
+Validación: 18 pruebas correctas, build de 11 páginas y check:output correctos. Se revisó la cara frontal y girada a ambos lados; vista de 390 px sin overflow horizontal y consola sin errores. El validador glTF reportó cero errores y cero warnings (con aviso informativo sobre el códec Meshopt). Servidor activo en 0.0.0.0:4321 para prueba desde el móvil.
+
+## Seguimiento táctil por scroll
+
+Se añadió un objetivo de rotación calculado a partir de la posición vertical del retrato en la pantalla, con giro lateral de hasta 8° e inclinación de hasta 14°. Usa el mismo suavizado por cuaterniones y render bajo demanda del cursor; no añade un bucle permanente ni bloquea gestos nativos. La detección de entrada usa capacidades de hover/puntero y el tipo de evento, permitiendo cambiar entre táctil y ratón en equipos híbridos. Movimiento reducido mantiene la pose frontal. Los cambios de orientación y tamaño recalculan el objetivo.
+
+Validación automatizada: 25 pruebas correctas, incluido móvil sin ratón, cambio táctil/ratón, overscroll, continuidad y limpieza de listeners/carga diferida al navegar. Build de 11 páginas y check:output correctos. Se conservan los 11 hints heredados y el aviso de tamaño del chunk Three.js. La comprobación visual a 390 px no sustituye la prueba en un teléfono físico; el servidor sigue disponible en la red local.
+
+## Parecido con vistas complementarias y cuello articulado
+
+Tras recibir las nuevas fotografías se generó una referencia frontal a partir de cinco vistas de la cara, conservando una complexión media robusta con mejillas moderadas, mentón y mandíbula más definidos y barba corta. Las fotos se usaron como referencias visuales de identidad; no se publicaron en el proyecto. TripoSR sigue reconstruyendo desde una sola referencia derivada. Se corrigieron las superficies externas de las orejas directamente en la geometría antes de generar UVs; no se estrechó globalmente la cabeza.
+
+Se sustituyó el pivote bajo único por una cadena Body → Neck → Head con dos pivotes cervicales y reparto 35%/65% del giro. Se ampliaron las transiciones de pesos para reducir compresión posterior y se moderaron los límites a 26° de yaw y 14° de pitch. La parte superior del cuello de la camisa acompaña suavemente la rotación; torso inferior y hombros exteriores permanecen anclados. Cursor de escritorio, scroll táctil, movimiento reducido y render bajo demanda se conservan.
+
+GLB: 49 500 triángulos, 1 161 424 bytes y una llamada de dibujo; referencia WebP: 102 892 bytes. Validador glTF: cero errores y cero warnings, con el aviso informativo habitual del códec Meshopt. Las 26 pruebas pasan; la nueva prueba aplica las cuatro diagonales extremas sobre la geometría comprimida y verifica anclajes, cara rígida y distorsión acotada de la superficie cervical central. Build y check:output correctos; se conservan los hints y el aviso de tamaño del chunk anteriores.
+
+Revisión visual: frente y ambos giros laterales en escritorio, vista de 390 × 844 sin desbordamiento horizontal, WebGL activo y consola sin errores. No se ha probado en un teléfono físico. El detector del runtime devuelve []; no se añadieron supresiones. Respuesta HTTP 200 en http://10.0.0.12:4321/ para prueba desde la misma Wi-Fi.
+
+## Recuperación del estilo de avatar ilustrado
+
+Jose rechazó la apariencia fotográfica y pidió recuperar el carácter del avatar original manteniendo el parecido. Se generó una nueva ilustración con profile.webp como referente de estilo y tres fotos ya suministradas como referentes de identidad. La referencia presenta ojos expresivos, piel suave, sonrisa cerrada, rizos negros y barba corta. Esta preferencia queda registrada en PRODUCT.md y DESIGN.md.
+
+Se reconstruyó la malla desde esa ilustración. El detalle facial también procede de la ilustración y se registra con las cuencas y cejas mediante upperFaceProjection en el perfil; el fundido superior evita proyectar pelo sobre la frente. Se conserva la cadena cervical, el seguimiento del cursor, el scroll táctil y movimiento reducido. La transición inferior del cuello se amplió a [0,08, 0,32] para las proporciones nuevas. GLB final: 48 330 triángulos, 1 161 368 bytes; referencia WebP: 73 060 bytes. Validador glTF sin errores ni warnings. Las pruebas de malla conservan los límites de distorsión existentes, sin relajar sus umbrales.
+
+Validación final: 26 pruebas correctas, build de 11 páginas y check:output correctos. Se revisó el avatar frontal y durante el giro en el hero; consola sin errores. Servidor de desarrollo disponible en la red local, con HTTP 200 en http://10.0.0.12:4321/. Capturas reales: .impeccable/review/hero-avatar-ilustrado.jpg y avatar-ilustrado-detalle.jpg.
+
+## Registro fiel a la ilustración suministrada
+
+Jose volvió a adjuntar la ilustración como referencia visual. Se conservó esa referencia y se corrigió su conversión, sin generar otro personaje. register-avatar.py ajusta la silueta y 135 puntos faciales de la malla con MediaPipe local y una deformación suave, conservando la profundidad original. En la comparación local de 1024 px, el error medio de registro bajó de 14,36 a 3,59 px; no es una puntuación de parecido. Métricas y hash de referencia en docs/assets/avatar-registration.json.
+
+El atlas conserva ahora todo el frente de la ilustración sobre geometría registrada. Un pase de profundidad evita proyectar el rostro sobre superficies ocultas. KHR_materials_unlit y la preservación de MeshBasicMaterial sin tone mapping conservan la iluminación ilustrada original. Se recalibraron los pivotes a 0,16 y 0,31 y se extendió la mezcla por debajo de la mandíbula; las pruebas comprueban ahora la rigidez de toda la cara y no solo de su parte superior. No se relajaron los límites de distorsión del cuello. El seguimiento por cursor y scroll y el movimiento reducido se conservan.
+
+GLB final: 48 236 triángulos, 1 133 280 bytes, una llamada de dibujo; validador sin errores ni warnings. Las 26 pruebas, build de 11 páginas y check:output pasan. Revisión frontal, giros hacia ambos lados y vista de 390 × 844 sin desbordamiento horizontal ni errores de consola. No se ha verificado en teléfono físico. Detector del runtime sin hallazgos y sin nuevas supresiones. El servidor sigue expuesto en la red local con HTTP 200 en http://10.0.0.12:4321/. Captura real: .impeccable/review/avatar-referencia-detalle.jpg.

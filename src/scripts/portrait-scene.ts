@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { getHeadTarget, dampingAlpha } from '@/lib/portrait';
+import { getHeadTarget, getScrollHeadTarget, dampingAlpha, NECK_TURN_SHARE, type PortraitInputMode } from '@/lib/portrait';
 
 export interface PortraitScene {
   point(x: number, y: number): void;
   reset(): void;
+  setInputMode(mode: PortraitInputMode): void;
   setVisible(visible: boolean): void;
   setReducedMotion(reduced: boolean): void;
   dispose(): void;
@@ -47,12 +48,12 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
   const camera = new THREE.OrthographicCamera(-.6, .6, .62, -.62, .1, 10);
   camera.position.set(0, .62, 3);
   camera.lookAt(0, .62, 0);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8b8f9c, 1));
-  const key = new THREE.DirectionalLight(0xfff2e7, 2);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8b8f9c, 1.2));
+  const key = new THREE.DirectionalLight(0xfff5ed, 1.3);
   key.position.set(-2, 3, 4);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xdce6ff, .45);
-  fill.position.set(2, 1, 2);
+  const fill = new THREE.DirectionalLight(0xfff5ed, 1.3);
+  fill.position.set(2, 3, 4);
   scene.add(fill);
 
   let model: THREE.Group | undefined;
@@ -69,6 +70,11 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
     model.traverse(object => {
       if (!(object instanceof THREE.Mesh)) return;
       const convert = (source: THREE.Material) => {
+        if (source instanceof THREE.MeshBasicMaterial) {
+          // The approved illustration already contains its soft studio shading.
+          source.toneMapped = false;
+          return source;
+        }
         const surface = source as THREE.MeshStandardMaterial;
         const material = new THREE.MeshLambertMaterial({ map: surface.map, color: surface.color, side: source.side });
         source.dispose();
@@ -80,7 +86,7 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
     model.traverse(object => {
       if (!(object instanceof THREE.Mesh)) return;
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
-        if (material instanceof THREE.MeshLambertMaterial && material.map) renderer.initTexture(material.map);
+        if ((material instanceof THREE.MeshLambertMaterial || material instanceof THREE.MeshBasicMaterial) && material.map) renderer.initTexture(material.map);
       }
     });
     if (signal.aborted) throw new DOMException('Navigation interrupted', 'AbortError');
@@ -91,10 +97,14 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
   }
 
   const head = model.getObjectByName('Head')!;
-  if (!head) { disposeObject(model); renderer.dispose(); throw new Error('Head rig missing'); }
+  const neck = model.getObjectByName('Neck')!;
+  if (!head || !neck) { disposeObject(model); renderer.dispose(); throw new Error('Head/neck rig missing'); }
   const target = new THREE.Quaternion();
+  const neckTarget = new THREE.Quaternion();
+  const lookRotation = new THREE.Quaternion();
   const euler = new THREE.Euler(0, 0, 0, 'YXZ');
   const headRest = head.quaternion.clone();
+  const neckRest = neck.quaternion.clone();
   let yaw = 0, pitch = 0;
   let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let visible = true, disposed = false, contextLost = false;
@@ -102,6 +112,7 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
   const frameTimes: number[] = [];
   let bounds = stage.getBoundingClientRect();
   let pointer: { x: number; y: number } | undefined;
+  let inputMode: PortraitInputMode = 'pointer';
 
   function resize() {
     bounds = stage.getBoundingClientRect();
@@ -110,12 +121,13 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
     camera.right = .62 * aspect;
     camera.updateProjectionMatrix();
     renderer.setSize(Math.max(1, bounds.width), Math.max(1, bounds.height), false);
-    if (pointer) updateTarget(pointer.x, pointer.y);
+    updateTarget();
     wake();
   }
-  function updateTarget(x: number, y: number) {
-    pointer = { x, y };
-    const angles = getHeadTarget(x, y, bounds);
+  function updateTarget() {
+    const angles = inputMode === 'scroll'
+      ? getScrollHeadTarget(bounds.top, bounds.height, window.innerHeight)
+      : pointer ? getHeadTarget(pointer.x, pointer.y, bounds) : { yaw: 0, pitch: 0 };
     yaw = reduced ? 0 : angles.yaw;
     pitch = reduced ? 0 : angles.pitch;
   }
@@ -126,20 +138,26 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
     const delta = interval ? Math.min(interval / 1000, .05) : 1 / 60;
     previousTime = time;
     euler.set(pitch, yaw, -yaw * .045, 'YXZ');
-    target.setFromEuler(euler).premultiply(headRest);
-    if (reduced) head.quaternion.copy(target);
-    else head.quaternion.slerp(target, dampingAlpha(delta));
+    lookRotation.setFromEuler(euler);
+    // A small lower-neck turn supports the head; the upper pivot stays behind the jaw.
+    neckTarget.identity().slerp(lookRotation, NECK_TURN_SHARE).premultiply(neckRest);
+    target.identity().slerp(lookRotation, 1-NECK_TURN_SHARE).premultiply(headRest);
+    const alpha = reduced ? 1 : dampingAlpha(delta);
+    head.quaternion.slerp(target, alpha);
+    neck.quaternion.slerp(neckTarget, alpha);
     renderer.render(scene, camera);
     stage.dataset.renderer = 'webgl';
     if (import.meta.env.DEV) {
       if (interval > 0) { frameTimes.push(interval); if (frameTimes.length > 24) frameTimes.shift(); }
       stage.dataset.headYaw = head.rotation.y.toFixed(4);
       stage.dataset.headPitch = head.rotation.x.toFixed(4);
+      stage.dataset.neckYaw = neck.rotation.y.toFixed(4);
+      stage.dataset.inputMode = inputMode;
       stage.dataset.triangles = String(renderer.info.render.triangles);
       stage.dataset.drawCalls = String(renderer.info.render.calls);
       stage.dataset.measuredFps = frameTimes.length ? (1000 / (frameTimes.reduce((sum,ms) => sum+ms,0) / frameTimes.length)).toFixed(1) : '';
     }
-    const moving = head.quaternion.angleTo(target) > .00015;
+    const moving = head.quaternion.angleTo(target) > .00015 || neck.quaternion.angleTo(neckTarget) > .00015;
     if (moving) frame = requestAnimationFrame(draw);
     else previousTime = 0;
   }
@@ -148,7 +166,13 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
   }
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(stage);
-  window.addEventListener('scroll', () => { bounds = stage.getBoundingClientRect(); if (pointer) { updateTarget(pointer.x, pointer.y); wake(); } }, { signal, passive: true });
+  function refreshTarget() {
+    bounds = stage.getBoundingClientRect();
+    updateTarget();
+    wake();
+  }
+  window.addEventListener('scroll', refreshTarget, { signal, passive: true });
+  window.addEventListener('resize', refreshTarget, { signal, passive: true });
   document.addEventListener('visibilitychange', () => {
     cancelAnimationFrame(frame); frame = 0; previousTime = 0;
     if (!document.hidden) wake();
@@ -157,10 +181,11 @@ export async function createPortraitScene(stage: HTMLElement, signal: AbortSigna
   canvas.addEventListener('webglcontextrestored', () => { contextLost = false; previousTime = 0; wake(); }, { signal });
   resize();
   return {
-    point(x, y) { updateTarget(x, y); wake(); },
-    reset() { pointer = undefined; yaw = pitch = 0; wake(); },
-    setVisible(value) { visible = value; cancelAnimationFrame(frame); frame = 0; previousTime = 0; if (visible) wake(); },
-    setReducedMotion(value) { reduced = value; if (reduced) yaw = pitch = 0; else if (pointer) updateTarget(pointer.x, pointer.y); wake(); },
+    point(x, y) { pointer = { x, y }; updateTarget(); wake(); },
+    reset() { pointer = undefined; updateTarget(); wake(); },
+    setInputMode(mode) { if (inputMode === mode) return; inputMode = mode; pointer = undefined; refreshTarget(); },
+    setVisible(value) { visible = value; cancelAnimationFrame(frame); frame = 0; previousTime = 0; if (visible) refreshTarget(); },
+    setReducedMotion(value) { reduced = value; updateTarget(); wake(); },
     dispose() {
       disposed = true; cancelAnimationFrame(frame); resizeObserver.disconnect();
       delete stage.dataset.renderer;

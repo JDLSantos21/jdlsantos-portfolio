@@ -1,72 +1,63 @@
-# Avatar 3D — reconstrucción e implementación
+# Avatar 3D
 
-El retrato ahora usa geometría volumétrica, articulaciones y render WebGL con Three.js. El seguimiento no cambia imágenes ni inclina un plano: gira la malla de la cabeza alrededor del cuello, con el torso fijo. El saludo con brazo se retiró tras la revisión del usuario.
+El retrato usa geometría volumétrica y un rig de cuello en Three.js. La cabeza sigue el cursor en escritorio y el scroll en pantallas táctiles; el torso inferior permanece anclado y el cuello superior de la camisa acompaña el gesto. El brazo fue retirado tras la revisión del usuario.
 
-## Investigación y decisión
+## Referencia y parecido
 
-- [Three.js SkinnedMesh](https://threejs.org/docs/pages/SkinnedMesh.html): permite deformar una malla con un esqueleto y pesos por vértice.
-- [Quaternion](https://threejs.org/docs/pages/Quaternion.html): permite interpolar la rotación continuamente, evitando cambios discretos de pose.
-- [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html): carga glTF/GLB con skinning, texturas WebP y geometría Meshopt.
-- [TripoSR oficial](https://github.com/VAST-AI-Research/TripoSR): reconstrucción local de geometría desde una imagen; código y pesos con licencia MIT.
-- [TRELLIS.2 oficial](https://github.com/microsoft/TRELLIS.2): se probó su demo; generó una representación, pero Hugging Face impidió exportarla por cuota. El usuario eligió continuar con la alternativa gratuita. Ningún asset publicado depende de esa demo ni de una API externa.
+La versión vigente recupera el estilo de personaje 3D de public/assets/profile.webp, solicitado explícitamente por Jose tras rechazar la versión de apariencia fotográfica. ImageGen integrado combinó ese referente de estilo con tres de las fotografías de cara ya suministradas: rizos cortos con laterales degradados, cejas marcadas, ojos marrones expresivos, nariz redondeada, labios naturales y barba corta. La piel es suave e ilustrada y la expresión tiene una sonrisa cerrada. La complexión se mantiene media robusta, sin inflar mejillas ni cuello. Las fotos originales permanecen fuera de los archivos públicos. La referencia está en public/assets/portrait-jose.webp y el prompt exacto se conserva en su sidecar.
 
-Se ejecutó TripoSR en la RTX 4050 de 6 GB de este equipo. El modelo frontal se reconstruyó desde `public/assets/portrait-smile.webp`. Para separar el saludo de la cara se generó una referencia de mano/antebrazo (`docs/assets/avatar-hand-reference.png`) y se reconstruyó por separado. Su prompt está embebido en el PNG.
+Las fotos complementarias guían el parecido de la referencia; TripoSR reconstruye desde esa única imagen frontal. No se trata de fotogrametría multivista ni de un escaneo de la persona. Las superficies no visibles se infieren. La apariencia y las proporciones se revisan en el navegador de frente y durante los giros.
 
-**Límite de fidelidad:** es una reconstrucción aproximada desde una ilustración frontal; las superficies laterales y posteriores se infieren. No se dispone del modelo original del personaje. No es un escaneo ni una reproducción geométrica exacta.
+Jose volvió a suministrar esa ilustración como la referencia visual que debe conservarse. La conversión actual no genera otra identidad: scripts/register-avatar.py ajusta primero la silueta y después 135 puntos faciales de la malla a la ilustración con una deformación local suave. MediaPipe se ejecuta solo en el entorno de autoría. La profundidad volumétrica original se conserva. El error medio de los puntos en una comparación de 1024 px pasó de 14,36 a 3,59 px; esto mide registro geométrico local, no parecido personal ni calidad global.
 
-## Pipeline local
+La apariencia frontal usa la ilustración completa registrada. Un pase de profundidad identifica las superficies visibles desde la cámara de referencia y evita volver a pintar la barba o la cara sobre superficies ocultas del cuello. Las zonas laterales y posteriores conservan su color inferido. Ya no se aplican la corrección gaussiana de los ojos ni el escalado manual de orejas después del registro. La iluminación suave de la ilustración se preserva con KHR_materials_unlit, sin una segunda iluminación ni tone mapping que oscurezca los rasgos.
 
-1. Reconstrucción de malla con TripoSR y PyTorch CUDA, usando precisión mixta. La extracción de isosuperficie usa scikit-image en CPU para evitar compilar una extensión CUDA en Windows.
-2. Xatlas genera UVs. ModernGL hornea una textura continua: conserva colores inferidos para laterales/posterior y proyecta detalle de la ilustración en la cara. La mezcla es gradual; no hay materiales superpuestos ni planos de retrato.
-3. glTF Transform simplifica geometría, crea los pesos de cuello/muñeca, codifica las texturas a WebP y comprime geometría con Meshopt.
-4. El portfolio sirve únicamente los GLB terminados. Python, PyTorch y los pesos de ML son herramientas locales de autoría; no forman parte de la aplicación desplegada.
+## Investigación
 
-```powershell
-# Entorno local de autoría (Python 3.12); todos estos directorios están ignorados.
-uv venv --python 3.12 .impeccable/review/3d/venv
-uv pip install --python .impeccable/review/3d/venv/Scripts/python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu128
-uv pip install --python .impeccable/review/3d/venv/Scripts/python.exe omegaconf==2.3.0 einops==0.7.0 transformers==4.40.2 huggingface-hub==0.25.2 trimesh scikit-image imageio xatlas moderngl scipy
-git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git .impeccable/review/3d/TripoSR
-```
+- [SkinnedMesh](https://threejs.org/docs/pages/SkinnedMesh.html) y [Quaternion](https://threejs.org/docs/pages/Quaternion.html): articulación de la malla e interpolación continua.
+- [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html): GLB con skinning, Meshopt y texturas WebP.
+- [TripoSR oficial](https://github.com/VAST-AI-Research/TripoSR): reconstrucción desde una imagen; código y pesos con licencia MIT.
+- [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker/python): puntos de referencia usados localmente para el registro geométrico.
+- [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) se investigó anteriormente, pero su demo bloqueó la exportación por cuota. El usuario eligió la alternativa gratuita. El modelo publicado se reconstruye localmente.
 
-Descargar `config.yaml` y `model.ckpt` desde [los pesos oficiales](https://huggingface.co/stabilityai/TripoSR/tree/main) a `.impeccable/review/3d/model`. Después:
+## Autoría local
 
-```powershell
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/reconstruct-avatar.py .impeccable/review/3d/TripoSR .impeccable/review/3d/model public/assets/portrait-smile.webp .impeccable/review/3d/front.glb
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/front.glb public/assets/portrait-smile.webp .impeccable/review/3d/front-textured.glb
-node scripts/rig-avatar.mjs .impeccable/review/3d/front-textured.glb public/assets/models/jose-avatar.glb
+Se usa Python 3.12, PyTorch CUDA y la RTX 4050 de 6 GB del equipo. Los pesos y el entorno de autoría están en .impeccable/review/3d, ignorado por Git. La aplicación desplegada solo recibe el GLB terminado; no ejecuta ML ni llama a servicios externos.
 
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/reconstruct-avatar.py .impeccable/review/3d/TripoSR .impeccable/review/3d/model docs/assets/avatar-hand-reference.png .impeccable/review/3d/hand.glb
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/hand.glb docs/assets/avatar-hand-reference.png .impeccable/review/3d/hand-textured.glb --hand
-node scripts/rig-avatar.mjs .impeccable/review/3d/hand-textured.glb public/assets/models/jose-hand.glb --hand
-```
+Dependencias de autoría: torch/torchvision para CUDA 12.8, omegaconf 2.3.0, einops 0.7.0, transformers 4.40.2, huggingface-hub 0.25.2, trimesh, scikit-image, imageio, xatlas, moderngl y scipy. El script de reconstrucción evita compilar torchmcubes en Windows y usa scikit-image para la isosuperficie. La entrada ya tiene transparencia, por lo que no necesita un modelo de eliminación de fondo.
 
-Las referencias deben conservar transparencia. Las herramientas de autoría pueden usar varios GB de disco; la inferencia y el UV packing pueden tardar minutos en un portátil. No hacen falta cuentas ni servicios de pago.
+El registro añade mediapipe 1.2.0 y su dependencia opencv-contrib-python 5.0.0.93 al entorno de autoría. Instalar con uv pip install --python .impeccable/review/3d/venv/Scripts/python.exe mediapipe==1.2.0. Descargar el modelo oficial desde https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task a .impeccable/review/3d/model/face_landmarker.task. Ninguna de estas dependencias se incluye en la web.
 
-## Runtime
+Descargar config.yaml y model.ckpt desde [los pesos oficiales](https://huggingface.co/stabilityai/TripoSR/tree/main) a .impeccable/review/3d/model, y clonar el repositorio oficial a .impeccable/review/3d/TripoSR.
 
-| Recurso | Triángulos | Bytes |
-| --- | ---: | ---: |
-| Cabeza/torso | 49 280 | 1 097 164 |
-| Mano/antebrazo | 13 066 | 479 452 |
+~~~powershell
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/reconstruct-avatar.py .impeccable/review/3d/TripoSR .impeccable/review/3d/model public/assets/portrait-jose.webp .impeccable/review/3d/jose-toon-raw.glb
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/register-avatar.py .impeccable/review/3d/jose-toon-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/model/face_landmarker.task .impeccable/review/3d/jose-registered-raw.glb
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/jose-registered-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/jose-registered-textured.glb --profile docs/assets/avatar-rig.json
+node scripts/rig-avatar.mjs .impeccable/review/3d/jose-registered-textured.glb public/assets/models/jose-avatar.glb --profile docs/assets/avatar-rig.json
+~~~
 
-- `portrait.ts` mantiene los eventos y carga dinámicamente `portrait-scene.ts` al aproximarse al viewport.
-- Rotación objetivo continua: yaw hasta ±28°, pitch hasta ±18°; saturación suave mediante tangente hiperbólica.
-- Suavizado exponencial `1-exp(-14*dt)` y `Quaternion.slerp`, independiente de la frecuencia de refresco.
-- No se carga ni se renderiza el brazo. El seguimiento de la cabeza funciona sin un control de saludo.
-- Iluminación Lambert con textura horneada, sin sombras en tiempo real, postprocesado ni mapas de reflexión. Una sola llamada de dibujo. DPR limitado a 1,75.
-- Compilación de shaders y subida de texturas antes de mostrar el canvas. La imagen sonriente cubre la carga y los fallos de WebGL.
-- Render bajo demanda: cesa al estabilizarse, fuera del viewport o con el documento oculto. Limpia observadores, RAF, geometría, materiales, texturas, ImageBitmap y contexto al navegar.
-- Movimiento reducido: pose frontal estática. La escena tiene semántica de imagen y no añade controles sin una acción.
+Xatlas genera UVs y ModernGL hornea el atlas y su máscara de visibilidad. glTF Transform simplifica la malla, crea el skin y comprime geometría con Meshopt y textura con WebP. El perfil describe el registro, la iluminación y los pivotes cervicales. El GLB actual tiene 48 236 triángulos; su tamaño y hash están en docs/assets/provenance.json.
 
-## Validación y límites
+El rig forma la cadena Body → Neck → Head. El cuello aporta el 35% del giro y la cabeza el 65% restante mediante potencias del mismo cuaternión. El pivote superior está bajo la mandíbula, a altura 0,31 y profundidad -0,02 en coordenadas normalizadas; el inferior está a altura 0,16. La transición se amplía a través de la camisa y el cuello para evitar compresión brusca. Toda la cara, incluida la mandíbula, queda rígida por encima de 0,36.
 
-18 pruebas cubren contacto, ángulos continuos, límites, independencia del refresco, decodificación del GLB, normalización de pesos, volumen real y separación de cabeza/torso en las coordenadas de skinning. El validador glTF no encontró errores ni warnings; informa que no inspecciona internamente la extensión Meshopt, que sí se decodifica en las pruebas y en el navegador.
+## Runtime y validación
 
-El módulo Three.js se carga aparte y supera el umbral genérico de 500 KB sin comprimir de Vite; la web conserva un retrato visible antes de cargarlo. No se cambió el umbral para ocultar el aviso. Las métricas de desarrollo registran FPS observados por RAF; no son una garantía para todos los dispositivos. No se ha probado un teléfono físico ni se ha emulado la preferencia de movimiento reducido del sistema.
+- Carga diferida al aproximarse al viewport; retrato visible antes de WebGL y en caso de fallo.
+- Yaw máximo ±26°, pitch ±14°, saturación suave e interpolación Quaternion.slerp con 1-exp(-14*dt). Los límites se moderaron para evitar poses diagonales forzadas.
+- En móvil, la posición del centro del retrato respecto al viewport controla una inclinación de hasta ±14° y un giro lateral de hasta ±8°. El recorrido es continuo y reversible: mira arriba al entrar, al frente en el centro y abajo al salir. No se captura el gesto ni se bloquea el scroll nativo.
+- La selección depende de hover/pointer, no del ancho. En equipos híbridos, tocar cambia a scroll y mover el ratón vuelve al cursor. Se recalcula al cambiar el tamaño del viewport, incluido el cambio de orientación.
+- Iluminación ilustrada precalculada y material unlit, una llamada de dibujo, sin postprocesado ni sombras en tiempo real; DPR máximo 1,75.
+- Render bajo demanda: para al estabilizarse, al ocultarse el documento o al salir del viewport. Limpieza de recursos GPU al navegar.
+- Movimiento reducido: pose frontal estática; imagen accesible sin controles que no tengan una acción.
+- Pruebas de volumen, pesos normalizados, cuello y hombros, continuidad de los ángulos, límites de overscroll, respuesta independiente del refresco, selección táctil/ratón y limpieza al navegar. El validador glTF no inspecciona el códec Meshopt internamente; su decodificación se comprueba en las pruebas y el navegador.
 
-## Revisión posterior: cara y brazo
+El chunk diferido de Three.js supera el umbral genérico de Vite de 500 KB sin comprimir. No se ocultó ese aviso. Las medidas de RAF tomadas durante automatización no son una garantía de FPS para todos los equipos. La vista móvil se comprueba por tamaño de viewport; no sustituye un ensayo en un teléfono físico.
 
-Se retiró el brazo y su GLB del sitio. La proyección de detalle se restringió a ojos, nariz y boca: las orejas y el borde de la mandíbula conservan su albedo reconstruido para evitar dibujar una segunda oreja sobre la mejilla. Los pasos y la referencia de mano anteriores quedan como registro del proceso, no como assets cargados por la web.
+## Red local
 
-El servidor local escucha en 0.0.0.0:4321 por configuración de Astro. La URL Wi-Fi verificada en esta sesión es http://10.0.0.12:4321/; puede cambiar con DHCP. No se modificó el firewall ni el router.
+Astro escucha siempre en 0.0.0.0:4321. La IP Wi-Fi verificada en esta sesión es http://10.0.0.12:4321/; puede cambiar por DHCP. El móvil debe estar en la misma red. No se cambió el firewall ni el router.
+
+## Punto de recuperación
+
+Antes de aplicar la fotografía se creó el commit 2b61b5b: feat: add interactive 3D portrait and LAN preview. Conserva el estado anterior completo.

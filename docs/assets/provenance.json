@@ -117,10 +117,17 @@
   },
   {
     "file": "public/assets/models/jose-avatar.glb",
-    "source": "public/assets/portrait-smile.webp",
-    "method": "Local TripoSR volumetric reconstruction; UV atlas with central facial detail and inferred side/ear albedo; neck skinning, WebP textures and Meshopt compression.",
-    "sha256": "aca0505201cbfb4ae8ccabcbc150cc626e4ee9924858d282c29e355a3176e38c",
-    "bytes": 1090436,
-    "details": "docs/avatar-3d.md"
+    "source": "public/assets/portrait-jose.webp",
+    "method": "Local TripoSR volume fitted to the owner-supplied illustrated reference with silhouette and 135 facial landmarks; front-depth visibility masked texture baking, unlit illustration shading, rigid jaw and Body/Neck/Head rig, Meshopt and WebP.",
+    "sha256": "137b057908679bca155067998c78119ee85a91960466b1998fccbab194605389",
+    "bytes": 1133280,
+    "details": "docs/avatar-3d.md",
+    "rigProfile": "docs/assets/avatar-rig.json"
+  },
+  {
+    "file": "public/assets/portrait-jose.webp",
+    "source": "public/assets/profile.webp (style) and three owner-provided facial photos (likeness); original photos not published.",
+    "prompt": "Create a single polished stylized 3D CARTOON AVATAR bust for an interactive portfolio, with genuine transparent alpha background. REFERENCE ROLES: image 1 (the existing illustrated avatar in a white shirt) is the STYLE reference only: keep that clearly illustrated, friendly, sculptural digital-avatar rendering with soft smooth materials and expressive eyes. Images 2-4 are IDENTITY and facial-proportion references of the real adult man; use them to make the cartoon recognizable as him. Do NOT create a photograph or a photoreal human. Identity: short BLACK CURLY hair in distinct soft modeled curl clumps on top with neatly faded close sides; thick relatively straight black eyebrows with a mild outer arch; brown almond eyes gently enlarged for an expressive avatar but equal in size and level, relaxed friendly forward gaze; broad rounded nasal tip with his actual nose proportions, naturally full lips, rounded chin, a softly tapered oval jaw with moderate full cheeks. Medium-stocky adult face and build, not skinny, not a fat round head, no swollen cheeks, no thick neck. Small-to-medium anatomically stylized ears placed close against the head, no large protruding ear discs. A neatly SHORT trimmed dark beard clearly following the jaw, light on upper cheeks, a modest short mustache and tiny central chin tuft; avoid a dense black beard helmet or thick lump underneath chin. Warm subtle CLOSED MOUTH smile, approachable and confident like the STYLE image; no teeth, no stern photographic expression. Smooth softly shaded skin without pores, blemishes, photographic grain or photo textures. Simplify facial planes into a cohesive 3D character: rounded cheeks, gently defined jaw and modeled nose, no sharp angular photoreal reconstruction look. Render as an elegant high-quality animated-film / game-profile avatar with adult proportions, not a baby or toy. Slightly oversized character head as in image 1, while keeping balanced neck and shoulder proportions. White collared shirt with simple clean folds, normal relaxed shoulders; upper chest bust as one coherent solid sculpt. No hands, arms, props, accessories, lettering, logos or background. Exact frontal upright centered view, head and shoulders level, orthographic eye-level camera, both eyes and ears evenly registered, no tilt or 3/4 turn. Flat soft balanced studio lighting to preserve form without painted shadows. Entire hairstyle in frame with 5% top margin, shoulders continue into bottom crop. Square composition, clean alpha cutout. This image will guide a real volumetric 3D reconstruction: make the stylized form clear and coherent, prioritizing character charm and recognizable identity over photographic detail.",
+    "method": "ImageGen frontal 3D-style likeness reference; converted to 768 × 768 WebP with Sharp."
   }
 ]

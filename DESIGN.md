@@ -238,7 +238,11 @@ The header is spacious (104px desktop, 80px mobile), with a compact wordmark, or
 
 ### Expressive portrait
 
-The smiling avatar is reconstructed as volumetric glTF geometry with a neck rig. A lazy Three.js canvas progressively replaces the still image. The actual head rotates continuously toward the pointer through quaternion interpolation; the torso stays fixed. No directional frame swapping or billboard tilt is used. The detached greeting arm was removed after visual review; the stage is a noninteractive image region.
+**Pinned character style:** Keep the soft, clearly illustrated 3D avatar language of the original portrait: expressive brown eyes, a small closed-mouth smile, smooth skin and modeled curly hair. The owner's photographs guide likeness and proportions. Do not turn this into a photographic face, scan aesthetic or skin-texture study. This preference was confirmed by the owner after reviewing the previous reconstruction.
+
+The owner reattached the illustration represented by `public/assets/portrait-jose.webp` as the current visual reference. Preserve its proportions through silhouette and facial landmark registration, rather than generating a different character. Keep its baked soft shading using unlit materials; avoid a second lighting pass. Project only onto front-visible geometry so the beard cannot be duplicated on the neck during turns. The full face and jaw move rigidly, with the blend confined below the jaw into the neck and shirt.
+
+The avatar is reconstructed as volumetric glTF geometry. Complementary owner-provided facial photos guide the current frontal reference: short curls and faded sides, a trimmed beard, a softly tapered jaw, moderate cheeks and ears close to the head. Keep a natural medium-stocky build and consistent eyes through centered facial appearance and balanced lighting. A lazy Three.js canvas progressively replaces the still image. The head follows the pointer on desktop and viewport position during touch scrolling through quaternion interpolation. A Body → Neck → Head chain shares the turn 35%/65% across two cervical pivots, with progressive skin weights through the neck and upper shirt collar; lower torso and outer shoulder anchors remain stable. No directional frame swapping or billboard tilt is used. The detached greeting arm was removed after visual review; the stage is a noninteractive image region.
 
 Keep the arched soft-blue stage, intrinsic reserved space and accessible image region. The source illustration stays visible while loading or if WebGL fails. Reduced motion keeps a front-facing still model . Render only while the visible document and changing state require it; dispose GPU resources on navigation. Do not add permanent idle loops or shadows/postprocessing to this scene.
 
@@ -255,7 +259,7 @@ A large editorial invitation and circular inverted arrow lead into compact conta
 - **Do** use semantic theme roles for every new shared surface and interactive state.
 - **Do** preserve generous reading space, real project imagery, and captions outside project media.
 - **Do** retain SVG icon geometry, visible focus, useful target sizes, and text-based status feedback.
-- **Do** make portrait expressions available through the stage button and honor reduced motion.
+- **Do** retain cursor tracking on desktop, scroll-driven head motion on touch screens, and a static front-facing pose for reduced motion.
 
 ### Don't:
 

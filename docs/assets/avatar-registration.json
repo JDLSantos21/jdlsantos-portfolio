@@ -1,0 +1,11 @@
+{
+  "method": "silhouette and local face-landmark registration; volumetric depth preserved",
+  "landmarkCount": 135,
+  "beforeMeanPixels": 14.360603316364081,
+  "afterMeanPixels": 3.5907683216406228,
+  "maxDisplacement": 0.030049963647185228,
+  "depthRange": 0.6011897770793544,
+  "reference": "public/assets/portrait-jose.webp",
+  "referenceSha256": "d1b69cc89878abb76b69c034164fef9fafbeb16a910114a2a267e7752abf49d0",
+  "note": "Local 1024px landmark registration error, not a likeness score."
+}

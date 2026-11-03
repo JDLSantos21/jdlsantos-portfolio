@@ -1,0 +1,16 @@
+{
+  "reference": "public/assets/portrait-jose.webp",
+  "headPivot": 0.31,
+  "headDepth": -0.02,
+  "neckPivot": 0.16,
+  "neckBlend": [0.01, 0.29],
+  "appearance": "registered-reference",
+  "lighting": "baked",
+  "upperFaceProjection": [0, 0.70, 0.08],
+  "shoulderMask": [0.18, 0.38],
+  "fullHeadBlend": [0.02, 0.35],
+  "eyeBalance": false,
+  "earRefinement": false,
+  "registration": "silhouette and face landmarks from the exact reference",
+  "note": "Normalized upright bust coordinates. Separate lower-neck and upper cervical pivots, below and behind the jaw; progressive body/neck/head weights keep the face rigid and shoulders stable."
+}

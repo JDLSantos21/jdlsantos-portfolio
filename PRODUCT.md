@@ -24,12 +24,13 @@ Nombre público: JDLSantos / Jose Armando de los Santos. Español en el sitio ac
 
 ## Evidence on Hand
 
-Cinco proyectos en `src/content/projects`: Campus UNAPEC, Agua Lily escritorio, gestión y web, y ERP Clean Architecture API. Capturas en `public/images/projects` y portadas en `public/assets/projects`. Retrato ilustrado existente en `public/assets/profile.webp`; variante sonriente generada a partir de él en `public/assets/portrait-smile.webp`. La sonrisa es la referencia inicial. El avatar es ahora una reconstrucción volumétrica local con TripoSR, texturas horneadas y rig de cuello, renderizada con Three.js. El GLB está en `public/assets/models`; no se usan fotos por dirección. Ver `docs/avatar-3d.md` para procedencia y límites de fidelidad. No se han verificado métricas de impacto, testimonios ni nuevas fechas; el contenido de los casos conserva los datos anteriores sin convertirlos en nuevas afirmaciones destacadas. Procedencia de medios en `docs/assets/provenance.json`.
+Cinco proyectos en `src/content/projects`: Campus UNAPEC, Agua Lily escritorio, gestión y web, y ERP Clean Architecture API. Capturas en `public/images/projects` y portadas en `public/assets/projects`. Retrato ilustrado existente en `public/assets/profile.webp`; variante sonriente anterior en `public/assets/portrait-smile.webp`. La referencia vigente, `public/assets/portrait-jose.webp`, se generó combinando el estilo del avatar ilustrado original con fotografías suministradas por Jose para aproximar sus rizos, barba y proporciones. El avatar es ahora una reconstrucción volumétrica local con TripoSR, texturas horneadas y rig de cuello, renderizada con Three.js. El GLB está en `public/assets/models`; no se usan fotos por dirección. Ver `docs/avatar-3d.md` para procedencia y límites de fidelidad. No se han verificado métricas de impacto, testimonios ni nuevas fechas; el contenido de los casos conserva los datos anteriores sin convertirlos en nuevas afirmaciones destacadas. Procedencia de medios en `docs/assets/provenance.json`.
 
 ## Product Principles
 
 - El trabajo real demuestra la capacidad antes que una lista de tecnologías.
 - La personalidad acompaña la exploración sin interrumpirla.
+- El personaje debe verse como un avatar 3D ilustrado, con parecido a Jose. Mantener el carácter del avatar original; evitar una apariencia fotográfica o de escaneo facial.
 - La navegación y el contenido funcionan sin depender de animaciones o hover.
 - El sistema compartido mantiene coherencia entre inicio y casos de estudio.
 

@@ -1,7 +1,14 @@
 import type { PortraitScene } from './portrait-scene';
+import type { PortraitInputMode } from '../lib/portrait';
+
+async function loadScene(stage: HTMLElement, signal: AbortSignal) {
+  const { createPortraitScene } = await import('./portrait-scene');
+  if (signal.aborted) throw new DOMException('Navigation interrupted', 'AbortError');
+  return createPortraitScene(stage, signal);
+}
 
 /** Lazy progressive enhancement; a still portrait remains if WebGL is unavailable. */
-export function setupPortrait(signal: AbortSignal) {
+export function setupPortrait(signal: AbortSignal, createScene = loadScene) {
   const stage = document.querySelector<HTMLElement>('[data-portrait-stage]');
   if (!stage) return () => {};
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,18 +16,24 @@ export function setupPortrait(signal: AbortSignal) {
   let scene: PortraitScene | undefined;
   let started = false, visible = true;
   let pointer: {x:number;y:number} | undefined;
+  let inputMode: PortraitInputMode = fine.matches ? 'pointer' : 'scroll';
+  function setInputMode(mode: PortraitInputMode) {
+    if (inputMode === mode) return;
+    inputMode = mode;
+    pointer = undefined;
+    scene?.setInputMode(mode);
+  }
   async function start() {
     if (started || signal.aborted) return;
     started = true;
     try {
-      const { createPortraitScene } = await import('./portrait-scene');
-      if (signal.aborted) return;
-      const instance = await createPortraitScene(stage!, signal);
+      const instance = await createScene(stage!, signal);
       if (signal.aborted) { instance.dispose(); return; }
       scene = instance;
       scene.setVisible(visible);
       scene.setReducedMotion(reduced.matches);
-      if (pointer && fine.matches) scene.point(pointer.x, pointer.y);
+      scene.setInputMode(inputMode);
+      if (pointer && inputMode === 'pointer') scene.point(pointer.x, pointer.y);
     } catch { /* Keep the accessible smiling image if loading or WebGL fails. */ }
   }
   const preload = new IntersectionObserver(entries => {
@@ -34,12 +47,16 @@ export function setupPortrait(signal: AbortSignal) {
   observer.observe(stage);
   window.addEventListener('pointermove', event => {
     if (!fine.matches || event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    setInputMode('pointer');
     pointer = {x:event.clientX,y:event.clientY};
     scene?.point(pointer.x,pointer.y);
+  }, {signal,passive:true});
+  window.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') setInputMode('scroll');
   }, {signal,passive:true});
   window.addEventListener('blur', () => scene?.reset(), {signal});
   document.documentElement.addEventListener('pointerleave', () => scene?.reset(), {signal});
   reduced.addEventListener('change', () => scene?.setReducedMotion(reduced.matches), {signal});
-  fine.addEventListener('change', () => { if (!fine.matches) scene?.reset(); }, {signal});
+  fine.addEventListener('change', () => setInputMode(fine.matches ? 'pointer' : 'scroll'), {signal});
   return () => { preload.disconnect(); observer.disconnect(); scene?.dispose(); };
 }

@@ -70,7 +70,7 @@ main:focus { outline: none; }
 .cv-format { color: var(--muted); font-size: .7rem; font-weight: 400; }
 .portrait-stage { display: block; width: 100%; padding: 0; border: 0; position: relative; background: var(--accent-soft); border-radius: 48% 48% var(--radius-media) var(--radius-media); overflow: hidden; aspect-ratio: 1 / 1.08; min-width: 0; isolation: isolate; }
 .portrait-person { position: absolute; inset: 0; pointer-events: none; }
-.portrait-person img { position: absolute; bottom: -1%; left: 0; width: 100%; height: auto; }
+.portrait-person img { position: absolute; bottom: -9.7%; left: -1.5%; width: 103%; height: auto; }
 .portrait-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 240ms ease-out; }
 .portrait-fallback { transition: opacity 160ms ease-out; }
 .portrait-stage[data-renderer='webgl'] .portrait-canvas { opacity: 1; }
@@ -249,7 +249,7 @@ main:focus { outline: none; }
   .hero-more { margin-top: var(--space-6); gap: 1rem; }
   .portrait { width: 100%; max-width: 410px; margin-inline: auto; }
   .portrait-stage { aspect-ratio: 1.1; }
-  .portrait-person img { width: 90%; left: 5%; bottom: -8%; }
+  .portrait-person img { width: 87%; left: 6.5%; bottom: -9.7%; }
   .portrait-caption { font-size: .7rem; }
   .section-heading { display: block; margin-bottom: var(--space-8); }
   .section-heading p { margin-top: var(--space-6); }
