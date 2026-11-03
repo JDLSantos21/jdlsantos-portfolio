@@ -33,11 +33,27 @@ Descargar config.yaml y model.ckpt desde [los pesos oficiales](https://huggingfa
 ~~~powershell
 & .impeccable/review/3d/venv/Scripts/python.exe scripts/reconstruct-avatar.py .impeccable/review/3d/TripoSR .impeccable/review/3d/model public/assets/portrait-jose.webp .impeccable/review/3d/jose-toon-raw.glb
 & .impeccable/review/3d/venv/Scripts/python.exe scripts/register-avatar.py .impeccable/review/3d/jose-toon-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/model/face_landmarker.task .impeccable/review/3d/jose-registered-raw.glb
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/jose-registered-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/jose-registered-textured.glb --profile docs/assets/avatar-rig.json
-node scripts/rig-avatar.mjs .impeccable/review/3d/jose-registered-textured.glb public/assets/models/jose-avatar.glb --profile docs/assets/avatar-rig.json
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/jose-registered-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/jose-repaired-textured.glb --profile docs/assets/avatar-rig.json
+node scripts/rig-avatar.mjs .impeccable/review/3d/jose-repaired-textured.glb public/assets/models/jose-avatar.glb --profile docs/assets/avatar-rig.json
 ~~~
 
-Xatlas genera UVs y ModernGL hornea el atlas y su máscara de visibilidad. glTF Transform simplifica la malla, crea el skin y comprime geometría con Meshopt y textura con WebP. El perfil describe el registro, la iluminación y los pivotes cervicales. El GLB actual tiene 48 236 triángulos; su tamaño y hash están en docs/assets/provenance.json.
+Xatlas genera UVs y ModernGL hornea el atlas y sus máscaras de visibilidad. glTF Transform simplifica la malla, crea el skin y comprime geometría con Meshopt y textura con WebP. El perfil describe el registro, la iluminación y los pivotes cervicales. El GLB actual tiene 48 040 triángulos; su tamaño y hash están en docs/assets/provenance.json.
+
+### Reparación de patillas y nuca
+
+El checkpoint 297b320 conserva el aspecto que Jose aprobó antes de corregir los laterales. Se generó docs/assets/avatar-side-reference.webp mediante una edición local de un render del mismo modelo girado. Su prompt y sus referentes están en el sidecar. Se usa exclusivamente en las zonas defectuosas de sienes, mandíbula y nuca; no sustituye el referente frontal.
+
+sideReference en el perfil guarda la pose YXZ, el encuadre y la calibración de color de ese render. El horneado reconstruye esa pose, comprueba su profundidad y proyecta la reparación mediante máscaras espaciales suaves. La misma referencia se adapta de forma simétrica a ambos lados. La zona de las cejas se protege para evitar duplicar sus extremos.
+
+La geometría de pequeños salientes detrás del cuello se suaviza localmente; en las sienes solo se corrige profundidad, conservando las coordenadas frontales. El desplazamiento máximo es 0,00689 respecto a una altura de busto normalizada a 1. La reparación no añade materiales, peticiones ni pases al runtime: se incorpora al atlas existente.
+
+scripts/render-avatar.py permite revisar tres poses y escribe sus posiciones de reposo por píxel para localizar defectos sobre la superficie:
+
+~~~powershell
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/render-avatar.py .impeccable/review/3d/jose-repaired-textured.glb docs/assets/avatar-rig.json .impeccable/review/3d/side-after
+~~~
+
+La comparación local del rostro central se registra en docs/assets/avatar-surface-repair.json; no representa una comparación de toda la imagen ni una medida de parecido personal.
 
 El rig forma la cadena Body → Neck → Head. El cuello aporta el 35% del giro y la cabeza el 65% restante mediante potencias del mismo cuaternión. El pivote superior está bajo la mandíbula, a altura 0,31 y profundidad -0,02 en coordenadas normalizadas; el inferior está a altura 0,16. La transición se amplía a través de la camisa y el cuello para evitar compresión brusca. Toda la cara, incluida la mandíbula, queda rígida por encima de 0,36.
 

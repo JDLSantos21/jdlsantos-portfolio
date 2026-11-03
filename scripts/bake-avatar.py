@@ -51,6 +51,27 @@ if '--balance-eyes' in sys.argv:
     weight *= (1-ramp(.14,.20,np.abs(vertices[:,0])))*ramp(-.01,.05,vertices[:,2])
     weight *= 1-ramp(.025,.05,distance)
     vertices += (paired-vertices)*(.5*weight[:,None])
+
+if profile.get('repairHiddenSurfaces'):
+    # Smooth the small inferred collar protrusions behind the neck. The approved
+    # front face lies outside these volumes. Temple smoothing changes depth only,
+    # keeping its registered frontal coordinates and silhouette intact.
+    from scipy.sparse import coo_matrix
+    edges = np.asarray(mesh.edges_unique)
+    row = np.r_[edges[:,0], edges[:,1]]
+    col = np.r_[edges[:,1], edges[:,0]]
+    degree = np.bincount(row, minlength=len(vertices))
+    laplace = coo_matrix((1.0/degree[row],(row,col)),shape=(len(vertices),len(vertices))).tocsr()
+    original = vertices.copy()
+    neck_distance = np.linalg.norm((np.c_[np.abs(vertices[:,0]),vertices[:,1:]]-[.155,.40,.015])/[.055,.05,.07],axis=1)
+    neck_mask = 1-ramp(.45,1.0,neck_distance)
+    temple_distance = np.linalg.norm((np.c_[np.abs(vertices[:,0]),vertices[:,1:]]-[.18,.65,.075])/[.04,.16,.085],axis=1)
+    temple_mask = (1-ramp(.45,1.0,temple_distance))*.65
+    axes = np.c_[neck_mask,neck_mask,np.maximum(neck_mask,temple_mask)]
+    for _ in range(16):
+        for strength in [.5,-.53]:
+            vertices += strength*axes*(laplace@vertices-vertices)
+    print('Hidden surface smoothing max displacement:',float(np.linalg.norm(vertices-original,axis=1).max()),flush=True)
 faces = np.asarray(mesh.faces)[:, [0, 2, 1]].copy()
 colors = np.asarray(mesh.visual.vertex_colors).astype('f4') / 255
 normalized = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
@@ -67,6 +88,23 @@ mapping, indices, uv = atlas[0]
 photo = np.array(Image.open(reference).convert('RGBA'))
 ys, xs = np.where(photo[:, :, 3] > 128)
 bounds = (xs.min()/photo.shape[1], ys.min()/photo.shape[0], xs.max()/photo.shape[1], ys.max()/photo.shape[0])
+side_profile = profile.get('sideReference') if profile.get('repairHiddenSurfaces') else None
+def side_pose(points):
+    from scipy.spatial.transform import Rotation
+    rotation = Rotation.from_euler('YXZ',side_profile['poseYXZ'])
+    nr = Rotation.from_rotvec(rotation.as_rotvec()*.35)
+    hr = Rotation.from_rotvec(rotation.as_rotvec()*.65)
+    npivot = np.array([0,profile['neckPivot'],profile['headDepth']])
+    hpivot = np.array([0,profile['headPivot'],profile['headDepth']])
+    face = ramp(*profile['fullHeadBlend'],points[:,1])
+    neck = (1-face)*ramp(*profile['neckBlend'],points[:,1])*(1-ramp(*profile['shoulderMask'],np.abs(points[:,0])))
+    n = nr.apply(points-npivot)+npivot
+    h = nr.apply(hr.apply(points-hpivot)+hpivot-npivot)+npivot
+    return points*(1-face-neck)[:,None]+n*neck[:,None]+h*face[:,None]
+repair_positions = np.zeros_like(vertices)
+if side_profile:
+    mirrored = vertices.copy(); mirrored[:,0] = np.abs(mirrored[:,0])
+    repair_positions = side_pose(mirrored)
 ctx = moderngl.create_context(standalone=True)
 # A front-depth prepass prevents painting the beard/face a second time on
 # occluded neck, ear or back-of-head surfaces that appear during a turn.
@@ -88,13 +126,33 @@ depth_frame.use(); depth_frame.clear(-1,0,0,0)
 ctx.enable(moderngl.DEPTH_TEST); ctx.disable(moderngl.CULL_FACE)
 depth_vao.render()
 depth_texture.use(1)
+if side_profile:
+    side_depth_program = ctx.program(vertex_shader='''#version 330
+in vec3 position; uniform vec2 framing; out float z;
+void main(){z=position.z;gl_Position=vec4(position.x/framing.x,position.y/framing.y*2.0-1.0,-position.z,1.0);}
+''',fragment_shader='''#version 330
+in float z; out float result; void main(){result=z;}
+''')
+    side_depth_texture = ctx.texture((2048,2048),1,dtype='f4')
+    side_depth_buffer = ctx.depth_renderbuffer((2048,2048))
+    side_depth_frame = ctx.framebuffer(color_attachments=[side_depth_texture],depth_attachment=side_depth_buffer)
+    side_depth_vbo = ctx.buffer(side_pose(vertices).astype('f4').tobytes())
+    side_depth_vao = ctx.vertex_array(side_depth_program,[(side_depth_vbo,'3f','position')],depth_ibo)
+    side_depth_program['framing']=(side_profile['halfWidth'],side_profile['height'])
+    side_depth_frame.use();side_depth_frame.clear(-1,0,0,0)
+    side_depth_vao.render()
+    side_depth_texture.use(3)
+else:
+    depth_texture.use(3)
 program = ctx.program(vertex_shader='''#version 330
-in vec2 uv; in vec3 position; in vec3 normal; in vec4 color;
-out vec3 p; out vec3 n; out vec3 c;
-void main(){p=position;n=normal;c=color.rgb;gl_Position=vec4(uv*2.0-1.0,0,1);}
+in vec2 uv; in vec3 position; in vec3 normal; in vec4 color; in vec3 repairPosition;
+out vec3 p; out vec3 n; out vec3 c; out vec3 sidePosition;
+void main(){p=position;n=normal;c=color.rgb;sidePosition=repairPosition;gl_Position=vec4(uv*2.0-1.0,0,1);}
 ''', fragment_shader='''#version 330
 uniform sampler2D reference; uniform sampler2D frontDepth; uniform vec4 bounds; uniform float modelWidth; uniform bool hand; uniform vec3 upperFaceWarp; uniform bool registeredReference;
-in vec3 p; in vec3 n; in vec3 c; out vec4 result;
+uniform bool repairHiddenSurfaces;
+uniform sampler2D sideReference; uniform sampler2D sideDepth; uniform vec2 sideFraming; uniform vec3 sideColorGain;
+in vec3 p; in vec3 n; in vec3 c; in vec3 sidePosition; out vec4 result;
 void main(){
  // Register illustrated eyes and eyebrows to the reconstructed eye sockets.
  // A local smooth correction leaves the nose, mouth and silhouette unchanged.
@@ -114,15 +172,41 @@ void main(){
   float visible=step(-.9,depth)*(1.0-smoothstep(.003,.012,depth-p.z));
   weight=visible*smoothstep(-.1,.35,normalize(n).z)*smoothstep(.94,.99,original.a);
  }
- result=vec4(mix(c,original.rgb,weight),1.0);
+ vec3 surface=mix(c,original.rgb,weight);
+ if(repairHiddenSurfaces){
+  // Project a repaired, registered turn only onto the faulty temple/jaw/nape
+  // regions. The frontal identity, eyes, nose, mouth and silhouette stay intact.
+  vec2 sideUV=vec2(sidePosition.x/(sideFraming.x*2.0)+.5,sidePosition.y/sideFraming.y);
+  vec4 repair=texture(sideReference,vec2(sideUV.x,1.0-sideUV.y));
+  float depth=texture(sideDepth,sideUV).r;
+  float visible=step(-.9,depth)*(1.0-smoothstep(.005,.020,depth-sidePosition.z));
+  float side=smoothstep(.135,.175,abs(p.x))*(1.0-smoothstep(.20,.23,abs(p.x)));
+  side*=smoothstep(-.075,-.025,p.z)*(1.0-smoothstep(.16,.22,p.z));
+  side*=smoothstep(.43,.48,p.y)*(1.0-smoothstep(.78,.83,p.y));
+  float brow=(1.0-smoothstep(.16,.18,abs(p.x)))*smoothstep(.08,.13,p.z);
+  brow*=smoothstep(.65,.68,p.y)*(1.0-smoothstep(.72,.75,p.y));
+  side*=1.0-brow;
+  vec3 symmetric=vec3(abs(p.x),p.yz);
+  float neck=1.0-smoothstep(.5,1.0,length((symmetric-vec3(.155,.405,.020))/vec3(.065,.060,.105)));
+  float jaw=1.0-smoothstep(.5,1.0,length((symmetric-vec3(.13,.405,.16))/vec3(.075,.055,.095)));
+  float mask=max(side,max(neck,jaw))*visible*smoothstep(.92,.99,repair.a);
+  surface=mix(surface,repair.rgb*sideColorGain,mask);
+ }
+ result=vec4(surface,1.0);
 }
 ''')
-data = np.concatenate([uv, vertices[mapping], normals[mapping], colors[mapping]], axis=1).astype('f4')
+data = np.concatenate([uv, vertices[mapping], normals[mapping], colors[mapping],repair_positions[mapping]], axis=1).astype('f4')
 vbo = ctx.buffer(data.tobytes())
 ibo = ctx.buffer(indices.astype('u4').tobytes())
-vao = ctx.vertex_array(program, [(vbo, '2f 3f 3f 4f', 'uv','position','normal','color')], ibo)
+vao = ctx.vertex_array(program, [(vbo, '2f 3f 3f 4f 3f', 'uv','position','normal','color','repairPosition')], ibo)
 texture = ctx.texture((photo.shape[1],photo.shape[0]),4,photo.tobytes())
 texture.use(0)
+if side_profile:
+    side_image = Image.open(side_profile['file']).convert('RGBA')
+    side_texture = ctx.texture(side_image.size,4,side_image.tobytes())
+    side_texture.use(2)
+else:
+    texture.use(2)
 program['reference']=0
 program['frontDepth']=1
 program['bounds']=bounds
@@ -130,6 +214,10 @@ program['modelWidth']=model_width
 program['hand']=hand
 program['upperFaceWarp']=profile.get('upperFaceProjection', [0.0, .70, .08])
 program['registeredReference']=profile.get('appearance') == 'registered-reference'
+program['repairHiddenSurfaces']=bool(side_profile)
+program['sideReference']=2;program['sideDepth']=3
+program['sideFraming']=(side_profile['halfWidth'],side_profile['height']) if side_profile else (.56,1.05)
+program['sideColorGain']=side_profile['colorGain'] if side_profile else (1,1,1)
 target = ctx.simple_framebuffer((2048,2048), components=4)
 target.use(); target.clear(0,0,0,0)
 ctx.disable(moderngl.DEPTH_TEST | moderngl.CULL_FACE)
@@ -148,4 +236,6 @@ baked.export(output)
 image.save(str(Path(output).with_suffix('.png')))
 print('Baked textured GLB:',output,flush=True)
 vao.release();vbo.release();ibo.release();target.release();texture.release()
+if side_profile:
+    side_depth_vao.release();side_depth_vbo.release();side_depth_frame.release();side_depth_texture.release();side_depth_buffer.release();side_depth_program.release();side_texture.release()
 depth_vao.release();depth_vbo.release();depth_ibo.release();depth_frame.release();depth_texture.release();depth_buffer.release();depth_program.release();ctx.release()

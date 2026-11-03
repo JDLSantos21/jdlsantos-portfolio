@@ -1,0 +1,6 @@
+{
+  "centralFaceMeanRgbChange": 0.9249372880827307,
+  "centralFaceP95RgbChange": 3.0,
+  "maxGeometryDisplacement": 0.006893479662472173,
+  "note": "Offline 900px comparison against the checkpoint; RGB channels use 0-255 scale; central face region only."
+}
