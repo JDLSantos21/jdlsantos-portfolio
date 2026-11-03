@@ -7,6 +7,12 @@
   "appearance": "registered-reference",
   "lighting": "baked",
   "repairHiddenSurfaces": true,
+  "shapeRepair": {
+    "jawSmoothingIterations": 90,
+    "neckBack": -0.12,
+    "bodyBack": -0.27,
+    "skullBack": -0.28
+  },
   "sideReference": {
     "file": "docs/assets/avatar-side-reference.webp",
     "poseYXZ": [-0.45, -0.10, 0.02025],

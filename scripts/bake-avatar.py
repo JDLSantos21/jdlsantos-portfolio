@@ -52,16 +52,17 @@ if '--balance-eyes' in sys.argv:
     weight *= 1-ramp(.025,.05,distance)
     vertices += (paired-vertices)*(.5*weight[:,None])
 
-if profile.get('repairHiddenSurfaces'):
-    # Smooth the small inferred collar protrusions behind the neck. The approved
-    # front face lies outside these volumes. Temple smoothing changes depth only,
-    # keeping its registered frontal coordinates and silhouette intact.
+if profile.get('repairHiddenSurfaces') or profile.get('shapeRepair'):
     from scipy.sparse import coo_matrix
     edges = np.asarray(mesh.edges_unique)
     row = np.r_[edges[:,0], edges[:,1]]
     col = np.r_[edges[:,1], edges[:,0]]
     degree = np.bincount(row, minlength=len(vertices))
     laplace = coo_matrix((1.0/degree[row],(row,col)),shape=(len(vertices),len(vertices))).tocsr()
+
+if profile.get('repairHiddenSurfaces'):
+    # Smooth the small inferred collar protrusions behind the neck. The approved
+    # front face lies outside these volumes. Temple smoothing changes depth only.
     original = vertices.copy()
     neck_distance = np.linalg.norm((np.c_[np.abs(vertices[:,0]),vertices[:,1:]]-[.155,.40,.015])/[.055,.05,.07],axis=1)
     neck_mask = 1-ramp(.45,1.0,neck_distance)
@@ -72,6 +73,42 @@ if profile.get('repairHiddenSurfaces'):
         for strength in [.5,-.53]:
             vertices += strength*axes*(laplace@vertices-vertices)
     print('Hidden surface smoothing max displacement:',float(np.linalg.norm(vertices-original,axis=1).max()),flush=True)
+
+# Preserve the registered side appearance on its original surface coordinates
+# while sculpting the underlying anatomy; it must not slide over the new shape.
+appearance_vertices = vertices.copy()
+shape = profile.get('shapeRepair')
+if shape:
+    original = vertices.copy()
+    x,y,z = original.T
+    # Fair the existing underside rather than fitting a second chin surface.
+    # Continuous three-axis relaxation rounds the planar inferred jaw ledge;
+    # the illustrated mouth, eyes and outer facial features are outside the mask.
+    jaw = ramp(.29,.34,y)*(1-ramp(.405,.49,y))
+    jaw *= ramp(.005,.055,z)*(1-ramp(.30,.36,z))
+    jaw *= 1-ramp(.18,.235,np.abs(x))
+    for _ in range(shape['jawSmoothingIterations']):
+        vertices += .4*jaw[:,None]*(laplace@vertices-vertices)
+
+    # An elliptical posterior neck profile joins the skull to the upper back;
+    # retain the front neck and the width of the shoulders.
+    lower = shape['neckBack']+(shape['bodyBack']-shape['neckBack'])*(1-ramp(.20,.38,y))
+    upper = shape['neckBack']+(shape['skullBack']-shape['neckBack'])*ramp(.40,.57,y)
+    back = np.where(y<.40,lower,upper)+.055*(x/.20)**2
+    excess = np.maximum(back-z,0)
+    nape = ramp(.17,.24,y)*(1-ramp(.54,.60,y))*(1-ramp(.12,.24,np.abs(x)))
+    nape *= 1-ramp(-.02,.04,z)
+    vertices[:,2] += excess*ramp(0,.035,excess)*nape
+
+    # Fair the cap transition without moving the front neck or shoulders.
+    nape_smoothing=nape*ramp(0,.035,excess)
+    for _ in range(60):
+        vertices += .35*nape_smoothing[:,None]*(laplace@vertices-vertices)
+    metrics={'jawVertices':int((jaw>.1).sum()),'napeVertices':int((nape>.1).sum()),
+             'maxJawShift':float(np.abs(vertices[:,1]-original[:,1]).max()),
+             'maxNapeShift':float(np.abs(vertices[:,2]-original[:,2]).max())}
+    Path(str(Path(output).with_suffix(''))+'-shape.json').write_text(json.dumps(metrics,indent=2)+'\n')
+    print('Anatomy sculpt:',json.dumps(metrics),flush=True)
 faces = np.asarray(mesh.faces)[:, [0, 2, 1]].copy()
 colors = np.asarray(mesh.visual.vertex_colors).astype('f4') / 255
 normalized = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
@@ -103,7 +140,7 @@ def side_pose(points):
     return points*(1-face-neck)[:,None]+n*neck[:,None]+h*face[:,None]
 repair_positions = np.zeros_like(vertices)
 if side_profile:
-    mirrored = vertices.copy(); mirrored[:,0] = np.abs(mirrored[:,0])
+    mirrored = appearance_vertices.copy(); mirrored[:,0] = np.abs(mirrored[:,0])
     repair_positions = side_pose(mirrored)
 ctx = moderngl.create_context(standalone=True)
 # A front-depth prepass prevents painting the beard/face a second time on
@@ -136,7 +173,7 @@ in float z; out float result; void main(){result=z;}
     side_depth_texture = ctx.texture((2048,2048),1,dtype='f4')
     side_depth_buffer = ctx.depth_renderbuffer((2048,2048))
     side_depth_frame = ctx.framebuffer(color_attachments=[side_depth_texture],depth_attachment=side_depth_buffer)
-    side_depth_vbo = ctx.buffer(side_pose(vertices).astype('f4').tobytes())
+    side_depth_vbo = ctx.buffer(side_pose(appearance_vertices).astype('f4').tobytes())
     side_depth_vao = ctx.vertex_array(side_depth_program,[(side_depth_vbo,'3f','position')],depth_ibo)
     side_depth_program['framing']=(side_profile['halfWidth'],side_profile['height'])
     side_depth_frame.use();side_depth_frame.clear(-1,0,0,0)
@@ -145,14 +182,14 @@ in float z; out float result; void main(){result=z;}
 else:
     depth_texture.use(3)
 program = ctx.program(vertex_shader='''#version 330
-in vec2 uv; in vec3 position; in vec3 normal; in vec4 color; in vec3 repairPosition;
-out vec3 p; out vec3 n; out vec3 c; out vec3 sidePosition;
-void main(){p=position;n=normal;c=color.rgb;sidePosition=repairPosition;gl_Position=vec4(uv*2.0-1.0,0,1);}
+in vec2 uv; in vec3 position; in vec3 normal; in vec4 color; in vec3 repairPosition; in vec3 referencePosition;
+out vec3 p; out vec3 n; out vec3 c; out vec3 sidePosition; out vec3 region;
+void main(){p=position;n=normal;c=color.rgb;sidePosition=repairPosition;region=referencePosition;gl_Position=vec4(uv*2.0-1.0,0,1);}
 ''', fragment_shader='''#version 330
 uniform sampler2D reference; uniform sampler2D frontDepth; uniform vec4 bounds; uniform float modelWidth; uniform bool hand; uniform vec3 upperFaceWarp; uniform bool registeredReference;
 uniform bool repairHiddenSurfaces;
 uniform sampler2D sideReference; uniform sampler2D sideDepth; uniform vec2 sideFraming; uniform vec3 sideColorGain;
-in vec3 p; in vec3 n; in vec3 c; in vec3 sidePosition; out vec4 result;
+in vec3 p; in vec3 n; in vec3 c; in vec3 sidePosition; in vec3 region; out vec4 result;
 void main(){
  // Register illustrated eyes and eyebrows to the reconstructed eye sockets.
  // A local smooth correction leaves the nose, mouth and silhouette unchanged.
@@ -180,13 +217,13 @@ void main(){
   vec4 repair=texture(sideReference,vec2(sideUV.x,1.0-sideUV.y));
   float depth=texture(sideDepth,sideUV).r;
   float visible=step(-.9,depth)*(1.0-smoothstep(.005,.020,depth-sidePosition.z));
-  float side=smoothstep(.135,.175,abs(p.x))*(1.0-smoothstep(.20,.23,abs(p.x)));
-  side*=smoothstep(-.075,-.025,p.z)*(1.0-smoothstep(.16,.22,p.z));
-  side*=smoothstep(.43,.48,p.y)*(1.0-smoothstep(.78,.83,p.y));
-  float brow=(1.0-smoothstep(.16,.18,abs(p.x)))*smoothstep(.08,.13,p.z);
-  brow*=smoothstep(.65,.68,p.y)*(1.0-smoothstep(.72,.75,p.y));
+  float side=smoothstep(.135,.175,abs(region.x))*(1.0-smoothstep(.20,.23,abs(region.x)));
+  side*=smoothstep(-.075,-.025,region.z)*(1.0-smoothstep(.16,.22,region.z));
+  side*=smoothstep(.43,.48,region.y)*(1.0-smoothstep(.78,.83,region.y));
+  float brow=(1.0-smoothstep(.16,.18,abs(region.x)))*smoothstep(.08,.13,region.z);
+  brow*=smoothstep(.65,.68,region.y)*(1.0-smoothstep(.72,.75,region.y));
   side*=1.0-brow;
-  vec3 symmetric=vec3(abs(p.x),p.yz);
+  vec3 symmetric=vec3(abs(region.x),region.yz);
   float neck=1.0-smoothstep(.5,1.0,length((symmetric-vec3(.155,.405,.020))/vec3(.065,.060,.105)));
   float jaw=1.0-smoothstep(.5,1.0,length((symmetric-vec3(.13,.405,.16))/vec3(.075,.055,.095)));
   float mask=max(side,max(neck,jaw))*visible*smoothstep(.92,.99,repair.a);
@@ -195,10 +232,10 @@ void main(){
  result=vec4(surface,1.0);
 }
 ''')
-data = np.concatenate([uv, vertices[mapping], normals[mapping], colors[mapping],repair_positions[mapping]], axis=1).astype('f4')
+data = np.concatenate([uv, vertices[mapping], normals[mapping], colors[mapping],repair_positions[mapping],appearance_vertices[mapping]], axis=1).astype('f4')
 vbo = ctx.buffer(data.tobytes())
 ibo = ctx.buffer(indices.astype('u4').tobytes())
-vao = ctx.vertex_array(program, [(vbo, '2f 3f 3f 4f 3f', 'uv','position','normal','color','repairPosition')], ibo)
+vao = ctx.vertex_array(program, [(vbo, '2f 3f 3f 4f 3f 3f', 'uv','position','normal','color','repairPosition','referencePosition')], ibo)
 texture = ctx.texture((photo.shape[1],photo.shape[0]),4,photo.tobytes())
 texture.use(0)
 if side_profile:

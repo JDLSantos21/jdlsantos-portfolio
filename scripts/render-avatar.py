@@ -40,30 +40,38 @@ head_pivot=np.array([0,profile['headPivot'],profile['headDepth']])
 ctx=moderngl.create_context(standalone=True)
 program=ctx.program(vertex_shader='''#version 330
 in vec3 position; in vec3 rest; in vec2 uv; in vec4 color;
-out vec3 p; out vec2 tex; out vec4 c;
-void main(){p=rest;tex=uv;c=color;gl_Position=vec4(position.x/0.56,(position.y-.525)/.525,-position.z,1.0);}
+out vec3 p; out vec2 tex; out vec4 c; out vec3 viewPosition;
+void main(){p=rest;tex=uv;c=color;viewPosition=position;gl_Position=vec4(position.x/0.56,(position.y-.525)/.525,-position.z,1.0);}
 ''',fragment_shader='''#version 330
-uniform sampler2D albedo; uniform bool textured;
-in vec3 p; in vec2 tex; in vec4 c;
+uniform sampler2D albedo; uniform bool textured; uniform bool clay;
+in vec3 p; in vec2 tex; in vec4 c; in vec3 viewPosition;
 layout(location=0) out vec4 result;
 layout(location=1) out vec4 coordinates;
-void main(){result=textured?texture(albedo,tex):c;coordinates=vec4(p,1.0);}
+void main(){result=textured?texture(albedo,tex):c;
+if(clay){vec3 n=normalize(cross(dFdx(viewPosition),dFdy(viewPosition)));float light=.25+.75*max(0.0,dot(n,normalize(vec3(-.5,1.0,1.0))));result=vec4(vec3(.7)*light,1.0);}
+coordinates=vec4(p,1.0);}
 ''')
 texture=ctx.texture(image.size,4,np.flipud(np.array(image)).copy().tobytes())
 texture.use(0);program['albedo']=0;program['textured']='--raw' not in sys.argv
+program['clay']='--clay' in sys.argv
 size=900
 rgb=ctx.texture((size,size),4)
 coordinates=ctx.texture((size,size),4,dtype='f4')
 depth=ctx.depth_renderbuffer((size,size))
 frame=ctx.framebuffer(color_attachments=[rgb,coordinates],depth_attachment=depth)
 ibo=ctx.buffer(faces.tobytes())
-for name,yaw in [('front',0),('left',-.45),('right',.45)]:
-    rotation=Rotation.from_euler('YXZ',[yaw,-.10 if yaw else 0,-yaw*.045])
+poses=[('front',0,0),('left',-.45,-.10),('right',.45,-.10)]
+if '--diagnostic' in sys.argv:
+    poses += [('up',0,-.24),('down',0,.24),('profile',-np.pi/2,0),('back',np.pi,0)]
+for name,yaw,pitch in poses:
+    rotation=Rotation.from_euler('YXZ',[yaw,pitch,-yaw*.045 if name not in ['profile','back'] else 0])
     neck_rotation=Rotation.from_rotvec(rotation.as_rotvec()*.35)
     head_rotation=Rotation.from_rotvec(rotation.as_rotvec()*.65)
     neck=neck_rotation.apply(vertices-neck_pivot)+neck_pivot
     head=neck_rotation.apply(head_rotation.apply(vertices-head_pivot)+head_pivot-neck_pivot)+neck_pivot
     posed=vertices*(1-head_weight-neck_weight)[:,None]+neck*neck_weight[:,None]+head*head_weight[:,None]
+    if name in ['profile','back']:
+        posed=rotation.apply(vertices-[0,.5,0])+[0,.5,0]
     data=np.concatenate([posed,vertices,uv,colors],axis=1).astype('f4')
     vbo=ctx.buffer(data.tobytes())
     vao=ctx.vertex_array(program,[(vbo,'3f 3f 2f 4f','position','rest','uv','color')],ibo)

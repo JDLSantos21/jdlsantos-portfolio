@@ -33,11 +33,11 @@ Descargar config.yaml y model.ckpt desde [los pesos oficiales](https://huggingfa
 ~~~powershell
 & .impeccable/review/3d/venv/Scripts/python.exe scripts/reconstruct-avatar.py .impeccable/review/3d/TripoSR .impeccable/review/3d/model public/assets/portrait-jose.webp .impeccable/review/3d/jose-toon-raw.glb
 & .impeccable/review/3d/venv/Scripts/python.exe scripts/register-avatar.py .impeccable/review/3d/jose-toon-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/model/face_landmarker.task .impeccable/review/3d/jose-registered-raw.glb
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/jose-registered-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/jose-repaired-textured.glb --profile docs/assets/avatar-rig.json
-node scripts/rig-avatar.mjs .impeccable/review/3d/jose-repaired-textured.glb public/assets/models/jose-avatar.glb --profile docs/assets/avatar-rig.json
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/jose-registered-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/jose-anatomy-textured.glb --profile docs/assets/avatar-rig.json
+node scripts/rig-avatar.mjs .impeccable/review/3d/jose-anatomy-textured.glb public/assets/models/jose-avatar.glb --profile docs/assets/avatar-rig.json
 ~~~
 
-Xatlas genera UVs y ModernGL hornea el atlas y sus máscaras de visibilidad. glTF Transform simplifica la malla, crea el skin y comprime geometría con Meshopt y textura con WebP. El perfil describe el registro, la iluminación y los pivotes cervicales. El GLB actual tiene 48 040 triángulos; su tamaño y hash están en docs/assets/provenance.json.
+Xatlas genera UVs y ModernGL hornea el atlas y sus máscaras de visibilidad. glTF Transform simplifica la malla, crea el skin y comprime geometría con Meshopt y textura con WebP. El perfil describe el registro, la iluminación y los pivotes cervicales. El GLB actual tiene 45 894 triángulos; su tamaño y hash están en docs/assets/provenance.json.
 
 ### Reparación de patillas y nuca
 
@@ -50,12 +50,20 @@ La geometría de pequeños salientes detrás del cuello se suaviza localmente; e
 scripts/render-avatar.py permite revisar tres poses y escribe sus posiciones de reposo por píxel para localizar defectos sobre la superficie:
 
 ~~~powershell
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/render-avatar.py .impeccable/review/3d/jose-repaired-textured.glb docs/assets/avatar-rig.json .impeccable/review/3d/side-after
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/render-avatar.py .impeccable/review/3d/jose-anatomy-textured.glb docs/assets/avatar-rig.json .impeccable/review/3d/side-after
 ~~~
 
 La comparación local del rostro central se registra en docs/assets/avatar-surface-repair.json; no representa una comparación de toda la imagen ni una medida de parecido personal.
 
 El rig forma la cadena Body → Neck → Head. El cuello aporta el 35% del giro y la cabeza el 65% restante mediante potencias del mismo cuaternión. El pivote superior está bajo la mandíbula, a altura 0,31 y profundidad -0,02 en coordenadas normalizadas; el inferior está a altura 0,16. La transición se amplía a través de la camisa y el cuello para evitar compresión brusca. Toda la cara, incluida la mandíbula, queda rígida por encima de 0,36.
+
+### Contorno mandibular y volumen posterior
+
+El checkpoint `4530f42` conserva el estado previo a esta corrección. `shapeRepair` en el perfil controla un suavizado localizado de la cara inferior de la mandíbula y la reducción del volumen posterior de cuello/collar. El suavizado continuo en tres ejes redondea el borde plano reconstruido; su máscara termina por debajo de la boca. La corrección posterior une progresivamente cráneo, nuca y espalda, protegiendo la cara anterior del cuello y los hombros exteriores. Las coordenadas originales de apariencia conservan el registro de la reparación lateral sobre la superficie corregida.
+
+La mandíbula usa 90 iteraciones de relajación con factor 0,4. El volumen posterior se limita por un perfil interpolado y se suaviza con 60 iteraciones de factor 0,35. Estos procesos se ejecutan solo durante la autoría; la web sigue dibujando un material y una malla. El modelo comprimido ocupa 1 095 488 bytes. El rig y los límites de movimiento no cambian.
+
+Añadir `--diagnostic` al renderizador genera también vistas superior, inferior, de perfil y posterior; `--clay` muestra la geometría sin textura. Las vistas de perfil y posterior son inspecciones de la malla, fuera de los límites interactivos. Se verificaron las poses habituales y la cabeza levantada, además de los cuatro giros extremos sobre la malla comprimida mediante las pruebas existentes.
 
 ## Runtime y validación
 

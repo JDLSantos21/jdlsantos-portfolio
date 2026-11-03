@@ -118,9 +118,9 @@
   {
     "file": "public/assets/models/jose-avatar.glb",
     "source": "public/assets/portrait-jose.webp",
-    "method": "Registered owner-approved frontal illustration, with localized side/jaw/nape appearance repair from a matching three-quarter reference. Small hidden-surface smoothing, visibility-aware baking, unlit shading, Body/Neck/Head rig, Meshopt and WebP.",
-    "sha256": "2200e8151b041595e309bd61aff6543ba484770482560e7d92ea584ffe7bd13c",
-    "bytes": 1130924,
+    "method": "Registered owner-approved frontal illustration with localized side appearance repair. Continuous three-axis underside-jaw fairing and posterior neck/collar volume correction with smooth falloff. Visibility-aware appearance baking, unlit shading, Body/Neck/Head rig, Meshopt and WebP.",
+    "sha256": "b644211f3d94a25d4cf60af286deaab654a67fb994980f7a7bca11c4957e0593",
+    "bytes": 1095488,
     "details": "docs/avatar-3d.md",
     "rigProfile": "docs/assets/avatar-rig.json",
     "sideReference": "docs/assets/avatar-side-reference.webp"

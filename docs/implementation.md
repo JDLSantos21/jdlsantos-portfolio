@@ -103,3 +103,13 @@ Se generó una referencia lateral editando un render del mismo avatar, con su en
 Se suavizaron pequeños salientes posteriores y la profundidad de las sienes; desplazamiento máximo 0,00689 en coordenadas de altura normalizada. Una comparación offline de la región central de la cara a 900 px da un cambio medio de 0,925 por canal RGB en escala 0–255 y percentil 95 de 3; es una medida local y no una comparación de toda la imagen. Datos en docs/assets/avatar-surface-repair.json. La reparación queda incorporada al atlas, sin nuevos pases ni peticiones en la web.
 
 GLB final: 48 040 triángulos, 1 130 924 bytes, una llamada de dibujo. Las 26 pruebas pasan, build de 11 páginas y check:output correctos; validador glTF sin errores ni warnings. Verificados ambos giros en el navegador y consola sin errores. Las capturas reales están en .impeccable/review/avatar-laterales-left.jpg y avatar-laterales-right.jpg. Servidor disponible en 0.0.0.0:4321; HTTP 200 en http://10.0.0.12:4321/. Los hints y el aviso de tamaño del chunk anteriores se conservan.
+
+
+### Mandíbula y nuca: corrección geométrica
+
+- Checkpoint previo solicitado por el propietario: `4530f42`.
+- Suavizado continuo de la cara inferior de la mandíbula para eliminar su borde de aspecto cuadriculado; reducción del saliente posterior entre cuello y camisa, con transiciones suaves y conservación de la identidad frontal aprobada.
+- Apariencia lateral vinculada a las coordenadas previas al ajuste para evitar deslizamiento del atlas. Sin dependencias, materiales ni pases nuevos en runtime.
+- GLB final: 45 894 triángulos, 1 095 488 bytes. glTF Validator: 0 errores y 0 avisos (1 información por Meshopt).
+- Validación: 26 pruebas correctas, build de 11 páginas y `check:output` correctos. Se conservan los 11 hints previos y el aviso del chunk diferido de Three.js.
+- Capturas reales del navegador con giro a ambos lados y mirada elevada; inspección adicional del relieve sin textura. Vista por viewport móvil, sin ensayo en teléfono físico. Servidor en `0.0.0.0:4321`.
