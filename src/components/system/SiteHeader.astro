@@ -1,5 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
+import { Github, Linkedin } from '@/components/icons/BrandIcons';
 const links = [{href: '/projects', label: 'Proyectos'}, {href: '/about', label: 'Sobre mí'}, {href: '/contact', label: 'Hablemos'}];
 const active = (href: string) => Astro.url.pathname.startsWith(href);
 ---
@@ -9,8 +10,13 @@ const active = (href: string) => Astro.url.pathname.startsWith(href);
     {links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}{link.href === '/contact' && <Arrow />}</a>)}
   </nav>
   <div class="header-controls">
+    <div class="header-socials">
+      <a class="icon-control" href="https://github.com/JDLSantos21" target="_blank" rel="noopener noreferrer" aria-label="GitHub (nueva pestaña)" title="GitHub"><Github width={21} height={21} /></a>
+      <a class="icon-control" href="https://linkedin.com/in/jose-armando-de-los-santos-amadis-689b091b7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nueva pestaña)" title="LinkedIn"><Linkedin width={21} height={21} /></a>
+    </div>
     <button class="icon-control" type="button" data-theme-toggle aria-label="Activar tema oscuro" aria-pressed="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="theme-icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="theme-icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
     </button>
     <button class="icon-control menu-trigger" type="button" data-open-menu aria-label="Abrir menú" aria-controls="mobile-navigation" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>

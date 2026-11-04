@@ -9,6 +9,7 @@ function readTheme() {
 
 function applyTheme(dark: boolean) {
   document.documentElement.classList.toggle('dark', dark);
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim());
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach(button => {
     button.setAttribute('aria-pressed', String(dark));
     button.setAttribute('aria-label', dark ? 'Activar tema claro' : 'Activar tema oscuro');
@@ -90,7 +91,7 @@ export function setupSite() {
     const title = document.querySelector('.hero h1');
     if (title) gsap.fromTo(title, { y: 22 }, { y: 0, duration: .85, ease: 'power3.out' });
     const heroPortrait = document.querySelector('.hero .portrait-stage');
-    if (heroPortrait) gsap.fromTo(heroPortrait, { y: 24, rotation: 1.5 }, { y: 0, rotation: 0, duration: 1, ease: 'power3.out' });
+    if (heroPortrait) gsap.fromTo(heroPortrait, { y: 18 }, { y: 0, duration: 1, ease: 'power3.out' });
   });
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) context.revert(); }, { signal });
   cleanup = () => {

@@ -123,3 +123,14 @@ GLB final: 48 040 triángulos, 1 130 924 bytes, una llamada de dibujo. Las 26 pr
 - GLB final: 45 894 triángulos, 1 095 096 bytes; glTF Validator sin errores ni avisos (1 información por Meshopt).
 - 26 pruebas, build de 11 páginas y `check:output` correctos. Permanecen los 11 hints previos y el aviso del chunk diferido de Three.js.
 - Capturas reales del modelo interactivo desde ambos lados. Preview disponible en red local en `0.0.0.0:4321`.
+
+### Hero y paleta: portfolio-atmosphere
+
+- Rama `codex/portfolio-atmosphere`, desde `44c3799`. Paleta compartida: carbón azulado y menta en oscuro; minerales claros y verde profundo en claro. Tokens ambientales para los degradados laterales y el fondo del retrato.
+- Hero con saludo, nombre en dos líneas, resumen profesional y una acción de contacto. Se retiran la nota adicional, la fila de proyectos/CV y las leyendas bajo el avatar. GitHub/LinkedIn pasan al header como enlaces SVG con nombre accesible, destino real y áreas de 44 px.
+- El avatar aprobado se presenta libre sobre el fondo y con máscara alfa inferior; no se cambian modelos, texturas ni lógica de seguimiento. SHA-256 del GLB conservado: `87d3b4c2536d3a6a312c87fc645f77b1bfdff193357f0f9292e58ca80eeadad1`.
+- DESIGN.md y su sidecar reflejan los colores, la tipografía del hero y la presentación actual. Sin nuevas dependencias ni imágenes generadas.
+- Inspección en 1440, 768, 390 y 320 px: sin desbordamiento horizontal; menú móvil, temas y navegación /about → inicio operativos. Contraste de roles: texto secundario/canvas 5,84:1 en claro y 9,77:1 en oscuro; acción principal 6,56:1 y 9,81:1. Son medidas de los tokens, complementadas con inspección sobre el degradado.
+- Pasan las 26 pruebas, build de 11 páginas y `check:output`. Persisten los 11 hints anteriores y el aviso del chunk diferido de Three.js. El detector deja 25 avisos orientativos de tamaños/radios en reglas existentes; no encuentra problemas no orientativos. No se añadieron supresiones.
+- Capturas de escritorio y móvil en `.impeccable/review/portfolio-atmosphere-*`. La inspección con CDP de design-taste se sustituye por lectura DOM y capturas CUA según las reglas del entorno.
+- Preview HTTP 200 en `http://10.0.0.12:4321/`, servido en `0.0.0.0`.

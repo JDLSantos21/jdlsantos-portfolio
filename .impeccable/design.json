@@ -1,134 +1,44 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-03T03:42:55.470Z",
+  "generatedAt": "2026-11-04T01:41:35.636796+00:00",
   "title": "Design System: JDLSantos",
   "extensions": {
     "colorMeta": {
       "canvas": {
         "role": "neutral",
-        "displayName": "Warm Canvas",
-        "tonalRamp": [
-          "oklch(15% 0.00661 106.52)",
-          "oklch(26% 0.00661 106.52)",
-          "oklch(38% 0.00661 106.52)",
-          "oklch(49% 0.00661 106.52)",
-          "oklch(61% 0.00661 106.52)",
-          "oklch(72% 0.00661 106.52)",
-          "oklch(84% 0.00661 106.52)",
-          "oklch(95% 0.00661 106.52)"
-        ]
+        "displayName": "Mineral Canvas"
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Quiet Surface",
-        "tonalRamp": [
-          "oklch(15% 0.00826 121.63)",
-          "oklch(26% 0.00826 121.63)",
-          "oklch(38% 0.00826 121.63)",
-          "oklch(49% 0.00826 121.63)",
-          "oklch(61% 0.00826 121.63)",
-          "oklch(72% 0.00826 121.63)",
-          "oklch(84% 0.00826 121.63)",
-          "oklch(95% 0.00826 121.63)"
-        ]
+        "displayName": "Quiet Surface"
       },
       "surface-raised": {
         "role": "neutral",
-        "displayName": "Raised Surface",
-        "tonalRamp": [
-          "oklch(15% 0.00000 89.88)",
-          "oklch(26% 0.00000 89.88)",
-          "oklch(38% 0.00000 89.88)",
-          "oklch(49% 0.00000 89.88)",
-          "oklch(61% 0.00000 89.88)",
-          "oklch(72% 0.00000 89.88)",
-          "oklch(84% 0.00000 89.88)",
-          "oklch(95% 0.00000 89.88)"
-        ]
+        "displayName": "Raised Surface"
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Charcoal Ink",
-        "tonalRamp": [
-          "oklch(15% 0.01091 139.43)",
-          "oklch(26% 0.01091 139.43)",
-          "oklch(38% 0.01091 139.43)",
-          "oklch(49% 0.01091 139.43)",
-          "oklch(61% 0.01091 139.43)",
-          "oklch(72% 0.01091 139.43)",
-          "oklch(84% 0.01091 139.43)",
-          "oklch(95% 0.01091 139.43)"
-        ]
+        "displayName": "Charcoal Ink"
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted Ink",
-        "tonalRamp": [
-          "oklch(15% 0.01722 142.16)",
-          "oklch(26% 0.01722 142.16)",
-          "oklch(38% 0.01722 142.16)",
-          "oklch(49% 0.01722 142.16)",
-          "oklch(61% 0.01722 142.16)",
-          "oklch(72% 0.01722 142.16)",
-          "oklch(84% 0.01722 142.16)",
-          "oklch(95% 0.01722 142.16)"
-        ]
+        "displayName": "Muted Ink"
       },
       "accent": {
         "role": "primary",
-        "displayName": "Cobalt",
-        "tonalRamp": [
-          "oklch(15% 0.23130 265.12)",
-          "oklch(26% 0.23130 265.12)",
-          "oklch(38% 0.23130 265.12)",
-          "oklch(49% 0.23130 265.12)",
-          "oklch(61% 0.23130 265.12)",
-          "oklch(72% 0.23130 265.12)",
-          "oklch(84% 0.23130 265.12)",
-          "oklch(95% 0.23130 265.12)"
-        ]
+        "displayName": "Deep Teal"
       },
       "on-accent": {
         "role": "primary",
-        "displayName": "On Cobalt",
-        "tonalRamp": [
-          "oklch(15% 0.00000 89.88)",
-          "oklch(26% 0.00000 89.88)",
-          "oklch(38% 0.00000 89.88)",
-          "oklch(49% 0.00000 89.88)",
-          "oklch(61% 0.00000 89.88)",
-          "oklch(72% 0.00000 89.88)",
-          "oklch(84% 0.00000 89.88)",
-          "oklch(95% 0.00000 89.88)"
-        ]
+        "displayName": "On Cobalt"
       },
       "accent-soft": {
         "role": "primary",
-        "displayName": "Soft Blue",
-        "tonalRamp": [
-          "oklch(15% 0.02519 271.14)",
-          "oklch(26% 0.02519 271.14)",
-          "oklch(38% 0.02519 271.14)",
-          "oklch(49% 0.02519 271.14)",
-          "oklch(61% 0.02519 271.14)",
-          "oklch(72% 0.02519 271.14)",
-          "oklch(84% 0.02519 271.14)",
-          "oklch(95% 0.02519 271.14)"
-        ]
+        "displayName": "Soft Teal"
       },
       "focus": {
         "role": "primary",
-        "displayName": "Focus Blue",
-        "tonalRamp": [
-          "oklch(15% 0.23130 265.12)",
-          "oklch(26% 0.23130 265.12)",
-          "oklch(38% 0.23130 265.12)",
-          "oklch(49% 0.23130 265.12)",
-          "oklch(61% 0.23130 265.12)",
-          "oklch(72% 0.23130 265.12)",
-          "oklch(84% 0.23130 265.12)",
-          "oklch(95% 0.23130 265.12)"
-        ]
+        "displayName": "Focus Blue"
       },
       "success": {
         "role": "secondary",
@@ -216,227 +126,91 @@
       },
       "footer": {
         "role": "neutral",
-        "displayName": "Sage Footer",
-        "tonalRamp": [
-          "oklch(15% 0.01650 133.83)",
-          "oklch(26% 0.01650 133.83)",
-          "oklch(38% 0.01650 133.83)",
-          "oklch(49% 0.01650 133.83)",
-          "oklch(61% 0.01650 133.83)",
-          "oklch(72% 0.01650 133.83)",
-          "oklch(84% 0.01650 133.83)",
-          "oklch(95% 0.01650 133.83)"
-        ]
+        "displayName": "Tonal Footer"
       },
       "dark-canvas": {
         "role": "neutral",
-        "displayName": "Green Charcoal Canvas",
-        "tonalRamp": [
-          "oklch(15% 0.01070 151.27)",
-          "oklch(26% 0.01070 151.27)",
-          "oklch(38% 0.01070 151.27)",
-          "oklch(49% 0.01070 151.27)",
-          "oklch(61% 0.01070 151.27)",
-          "oklch(72% 0.01070 151.27)",
-          "oklch(84% 0.01070 151.27)",
-          "oklch(95% 0.01070 151.27)"
-        ]
+        "displayName": "Midnight Canvas"
       },
       "dark-surface": {
         "role": "neutral",
-        "displayName": "Dark Quiet Surface",
-        "tonalRamp": [
-          "oklch(15% 0.01684 148.67)",
-          "oklch(26% 0.01684 148.67)",
-          "oklch(38% 0.01684 148.67)",
-          "oklch(49% 0.01684 148.67)",
-          "oklch(61% 0.01684 148.67)",
-          "oklch(72% 0.01684 148.67)",
-          "oklch(84% 0.01684 148.67)",
-          "oklch(95% 0.01684 148.67)"
-        ]
+        "displayName": "Dark Quiet Surface"
       },
       "dark-surface-raised": {
         "role": "neutral",
-        "displayName": "Dark Raised Surface",
-        "tonalRamp": [
-          "oklch(15% 0.02055 147.89)",
-          "oklch(26% 0.02055 147.89)",
-          "oklch(38% 0.02055 147.89)",
-          "oklch(49% 0.02055 147.89)",
-          "oklch(61% 0.02055 147.89)",
-          "oklch(72% 0.02055 147.89)",
-          "oklch(84% 0.02055 147.89)",
-          "oklch(95% 0.02055 147.89)"
-        ]
+        "displayName": "Dark Raised Surface"
       },
       "dark-ink": {
         "role": "neutral",
-        "displayName": "Light Ink",
-        "tonalRamp": [
-          "oklch(15% 0.01209 116.81)",
-          "oklch(26% 0.01209 116.81)",
-          "oklch(38% 0.01209 116.81)",
-          "oklch(49% 0.01209 116.81)",
-          "oklch(61% 0.01209 116.81)",
-          "oklch(72% 0.01209 116.81)",
-          "oklch(84% 0.01209 116.81)",
-          "oklch(95% 0.01209 116.81)"
-        ]
+        "displayName": "Light Ink"
       },
       "dark-muted": {
         "role": "neutral",
-        "displayName": "Dark Muted Ink",
-        "tonalRamp": [
-          "oklch(15% 0.02123 138.44)",
-          "oklch(26% 0.02123 138.44)",
-          "oklch(38% 0.02123 138.44)",
-          "oklch(49% 0.02123 138.44)",
-          "oklch(61% 0.02123 138.44)",
-          "oklch(72% 0.02123 138.44)",
-          "oklch(84% 0.02123 138.44)",
-          "oklch(95% 0.02123 138.44)"
-        ]
+        "displayName": "Dark Muted Ink"
       },
       "dark-accent": {
         "role": "primary",
-        "displayName": "Periwinkle",
-        "tonalRamp": [
-          "oklch(15% 0.09730 269.33)",
-          "oklch(26% 0.09730 269.33)",
-          "oklch(38% 0.09730 269.33)",
-          "oklch(49% 0.09730 269.33)",
-          "oklch(61% 0.09730 269.33)",
-          "oklch(72% 0.09730 269.33)",
-          "oklch(84% 0.09730 269.33)",
-          "oklch(95% 0.09730 269.33)"
-        ]
+        "displayName": "Mint"
       },
       "dark-on-accent": {
         "role": "primary",
-        "displayName": "On Periwinkle",
-        "tonalRamp": [
-          "oklch(15% 0.07129 265.42)",
-          "oklch(26% 0.07129 265.42)",
-          "oklch(38% 0.07129 265.42)",
-          "oklch(49% 0.07129 265.42)",
-          "oklch(61% 0.07129 265.42)",
-          "oklch(72% 0.07129 265.42)",
-          "oklch(84% 0.07129 265.42)",
-          "oklch(95% 0.07129 265.42)"
-        ]
+        "displayName": "On Periwinkle"
       },
       "dark-accent-soft": {
         "role": "primary",
-        "displayName": "Dark Soft Blue",
-        "tonalRamp": [
-          "oklch(15% 0.05882 265.53)",
-          "oklch(26% 0.05882 265.53)",
-          "oklch(38% 0.05882 265.53)",
-          "oklch(49% 0.05882 265.53)",
-          "oklch(61% 0.05882 265.53)",
-          "oklch(72% 0.05882 265.53)",
-          "oklch(84% 0.05882 265.53)",
-          "oklch(95% 0.05882 265.53)"
-        ]
+        "displayName": "Dark Soft Blue"
       },
       "dark-focus": {
         "role": "primary",
-        "displayName": "Dark Focus Blue",
-        "tonalRamp": [
-          "oklch(15% 0.07555 269.86)",
-          "oklch(26% 0.07555 269.86)",
-          "oklch(38% 0.07555 269.86)",
-          "oklch(49% 0.07555 269.86)",
-          "oklch(61% 0.07555 269.86)",
-          "oklch(72% 0.07555 269.86)",
-          "oklch(84% 0.07555 269.86)",
-          "oklch(95% 0.07555 269.86)"
-        ]
+        "displayName": "Dark Focus Blue"
       },
       "dark-success": {
         "role": "secondary",
-        "displayName": "Dark Success Green",
-        "tonalRamp": [
-          "oklch(15% 0.09176 151.96)",
-          "oklch(26% 0.09176 151.96)",
-          "oklch(38% 0.09176 151.96)",
-          "oklch(49% 0.09176 151.96)",
-          "oklch(61% 0.09176 151.96)",
-          "oklch(72% 0.09176 151.96)",
-          "oklch(84% 0.09176 151.96)",
-          "oklch(95% 0.09176 151.96)"
-        ]
+        "displayName": "Dark Success Green"
       },
       "dark-danger": {
         "role": "secondary",
-        "displayName": "Dark Error Red",
-        "tonalRamp": [
-          "oklch(15% 0.09660 16.16)",
-          "oklch(26% 0.09660 16.16)",
-          "oklch(38% 0.09660 16.16)",
-          "oklch(49% 0.09660 16.16)",
-          "oklch(61% 0.09660 16.16)",
-          "oklch(72% 0.09660 16.16)",
-          "oklch(84% 0.09660 16.16)",
-          "oklch(95% 0.09660 16.16)"
-        ]
+        "displayName": "Dark Error Red"
       },
       "dark-media-campus": {
         "role": "secondary",
-        "displayName": "Dark Campus Ground",
-        "tonalRamp": [
-          "oklch(15% 0.03379 257.10)",
-          "oklch(26% 0.03379 257.10)",
-          "oklch(38% 0.03379 257.10)",
-          "oklch(49% 0.03379 257.10)",
-          "oklch(61% 0.03379 257.10)",
-          "oklch(72% 0.03379 257.10)",
-          "oklch(84% 0.03379 257.10)",
-          "oklch(95% 0.03379 257.10)"
-        ]
+        "displayName": "Dark Campus Ground"
       },
       "dark-media-lily": {
         "role": "secondary",
-        "displayName": "Dark Lily Ground",
-        "tonalRamp": [
-          "oklch(15% 0.02764 148.93)",
-          "oklch(26% 0.02764 148.93)",
-          "oklch(38% 0.02764 148.93)",
-          "oklch(49% 0.02764 148.93)",
-          "oklch(61% 0.02764 148.93)",
-          "oklch(72% 0.02764 148.93)",
-          "oklch(84% 0.02764 148.93)",
-          "oklch(95% 0.02764 148.93)"
-        ]
+        "displayName": "Dark Lily Ground"
       },
       "dark-media-web": {
         "role": "secondary",
-        "displayName": "Dark Web Ground",
-        "tonalRamp": [
-          "oklch(15% 0.03021 235.65)",
-          "oklch(26% 0.03021 235.65)",
-          "oklch(38% 0.03021 235.65)",
-          "oklch(49% 0.03021 235.65)",
-          "oklch(61% 0.03021 235.65)",
-          "oklch(72% 0.03021 235.65)",
-          "oklch(84% 0.03021 235.65)",
-          "oklch(95% 0.03021 235.65)"
-        ]
+        "displayName": "Dark Web Ground"
       },
       "dark-footer": {
         "role": "neutral",
-        "displayName": "Dark Sage Footer",
-        "tonalRamp": [
-          "oklch(15% 0.02281 152.54)",
-          "oklch(26% 0.02281 152.54)",
-          "oklch(38% 0.02281 152.54)",
-          "oklch(49% 0.02281 152.54)",
-          "oklch(61% 0.02281 152.54)",
-          "oklch(72% 0.02281 152.54)",
-          "oklch(84% 0.02281 152.54)",
-          "oklch(95% 0.02281 152.54)"
-        ]
+        "displayName": "Dark Sage Footer"
+      },
+      "ambient-left": {
+        "role": "atmosphere",
+        "displayName": "ambient-left"
+      },
+      "dark-ambient-left": {
+        "role": "atmosphere",
+        "displayName": "dark-ambient-left"
+      },
+      "ambient-right": {
+        "role": "atmosphere",
+        "displayName": "ambient-right"
+      },
+      "dark-ambient-right": {
+        "role": "atmosphere",
+        "displayName": "dark-ambient-right"
+      },
+      "portrait-glow": {
+        "role": "atmosphere",
+        "displayName": "portrait-glow"
+      },
+      "dark-portrait-glow": {
+        "role": "atmosphere",
+        "displayName": "dark-portrait-glow"
       }
     },
     "typographyMeta": {
@@ -519,7 +293,7 @@
       {
         "name": "hero-portrait",
         "value": "1s power3.out",
-        "purpose": "GSAP portrait 24px translation and 1.5-degree entrance."
+        "purpose": "GSAP portrait 18px entrance; the stage does not rotate."
       }
     ],
     "breakpoints": [
@@ -603,14 +377,14 @@
     {
       "name": "CV Download",
       "kind": "button",
-      "description": "Explicit secondary document-download control in the home introduction.",
+      "description": "Reusable document control outside the hero; the home introduction no longer includes it.",
       "html": "<a class=\"ds-cv\" href=\"/CV.pdf\" download=\"Jose-de-los-Santos-CV.pdf\"><span>Descargar CV</span><span class=\"ds-format\">PDF</span></a>",
       "css": ".ds-cv{display:inline-flex;align-items:center;gap:.65rem;min-height:48px;padding:.65rem .9rem;background:var(--surface);color:var(--ink);border-radius:var(--radius-control);font-family:var(--font-body);font-weight:500;text-decoration:none}.ds-cv:hover{background:var(--accent-soft);color:var(--accent)}.ds-format{color:var(--muted);font-size:.7rem;font-weight:400}.ds-cv:focus-visible{outline:2px solid var(--focus);outline-offset:5px}"
     }
   ],
   "narrative": {
     "northStar": "The Personal Product Studio",
-    "overview": "The studio combines an approachable illustrated portrait with large, legible presentations of real software. Warm neutral fields, confident Archivo typography, and a clear blue accent give the interface an editorial rhythm without obscuring its practical purpose.\n\nPersonality lives in the portrait's expressions and small directional movements. Work remains readable and actionable before any animation runs. Both themes preserve the same hierarchy and semantic roles; case studies use a quieter reading density than the introductory surfaces.",
+    "overview": "The studio combines the approved illustrated portrait with confident Archivo typography and clear presentations of real software. A near-black blue-green canvas, mint actions and restrained teal/blue light at the page edges give the dark theme its atmosphere. The light theme carries the same palette through pale mineral neutrals and deep teal actions.\n\nPersonality lives in the portrait's expressions and small directional movements. Work remains readable and actionable before any animation runs. Both themes preserve the same hierarchy and semantic roles; case studies use a quieter reading density than the introductory surfaces.",
     "keyCharacteristics": [
       "Expressive illustrated identity alongside real product imagery.",
       "One variable type family with generous scale contrast.",
@@ -638,7 +412,7 @@
       "**Do** use semantic theme roles for every new shared surface and interactive state.",
       "**Do** preserve generous reading space, real project imagery, and captions outside project media.",
       "**Do** retain SVG icon geometry, visible focus, useful target sizes, and text-based status feedback.",
-      "**Do** make portrait expressions available through the stage button and honor reduced motion."
+      "**Do** preserve pointer/scroll head tracking and honor reduced motion without turning the portrait into a button."
     ],
     "donts": [
       "**Don't** describe the illustrated portrait or its generated expression as a photograph.",

@@ -1,43 +1,67 @@
 ---
 name: JDLSantos
-description: A personal product studio with an expressive illustrated portrait and generous editorial reading.
+description: An atmospheric personal studio: illustrated identity, mint accents, and clear presentations of real software.
 colors:
-  canvas: "#f5f5f0"
-  surface: "#eaece6"
+  canvas: "#f3f7f5"
+  surface: "#e6eeea"
   surface-raised: "#ffffff"
-  ink: "#20241f"
-  muted: "#5c645b"
-  accent: "#214fe5"
+  ink: "#152825"
+  muted: "#50645f"
+  accent: "#11695c"
   on-accent: "#ffffff"
-  accent-soft: "#e3e9fb"
-  focus: "#214fe5"
+  accent-soft: "#d9ece5"
+  focus: "#11695c"
   success: "#276846"
   danger: "#b22938"
   media-campus: "#dfe7f6"
   media-lily: "#e4ebe3"
   media-api: "#18283b"
   media-web: "#e1eaf0"
-  footer: "#dfe6db"
-  dark-canvas: "#181d19"
-  dark-surface: "#252d26"
-  dark-surface-raised: "#303a31"
-  dark-ink: "#f0f2e9"
-  dark-muted: "#b1bbae"
-  dark-accent: "#a6bdff"
-  dark-on-accent: "#17264b"
-  dark-accent-soft: "#2e3c5c"
-  dark-focus: "#b9cbff"
+  footer: "#dce9e3"
+  dark-canvas: "#090f11"
+  dark-surface: "#142123"
+  dark-surface-raised: "#203335"
+  dark-ink: "#eff6f2"
+  dark-muted: "#a8bdb7"
+  dark-accent: "#82dfc4"
+  dark-on-accent: "#0b2923"
+  dark-accent-soft: "#193d35"
+  dark-focus: "#a5f3d9"
   dark-success: "#9cdbac"
   dark-danger: "#ffadb1"
-  dark-media-campus: "#303c4d"
-  dark-media-lily: "#303e32"
-  dark-media-web: "#293b46"
-  dark-footer: "#27332a"
+  dark-media-campus: "#1b303d"
+  dark-media-lily: "#243d34"
+  dark-media-web: "#1b333f"
+  dark-footer: "#102023"
+  ambient-left: "rgb(52 169 146 / .12)"
+  ambient-right: "rgb(83 123 194 / .12)"
+  portrait-glow: "rgb(70 156 154 / .18)"
+  dark-ambient-left: "rgb(35 159 136 / .18)"
+  dark-ambient-right: "rgb(64 101 187 / .18)"
+  dark-portrait-glow: "rgb(59 138 150 / .24)"
 typography:
   display:
     fontFamily: "'Archivo Variable', sans-serif"
     fontSize: "clamp(3rem, 6.8vw, 6rem)"
     fontWeight: 550
+    lineHeight: 0.99
+    letterSpacing: "-.04em"
+  hero-name:
+    fontFamily: "'Archivo Variable', sans-serif"
+    fontSize: "clamp(3.5rem, 6.8vw, 6rem)"
+    fontWeight: 600
+    lineHeight: 0.99
+    letterSpacing: "-.04em"
+  hero-name-tablet:
+    fontFamily: "'Archivo Variable', sans-serif"
+    fontSize: "clamp(3rem, 7vw, 5rem)"
+    fontWeight: 600
+    lineHeight: 0.99
+    letterSpacing: "-.04em"
+  hero-name-mobile:
+    fontFamily: "'Archivo Variable', sans-serif"
+    fontSize: "clamp(3rem, 13vw, 4.5rem)"
+    fontWeight: 600
     lineHeight: 0.99
     letterSpacing: "-.04em"
   headline:
@@ -143,7 +167,7 @@ components:
 
 **Creative North Star: "The Personal Product Studio"**
 
-The studio combines an approachable illustrated portrait with large, legible presentations of real software. Warm neutral fields, confident Archivo typography, and a clear blue accent give the interface an editorial rhythm without obscuring its practical purpose.
+The studio combines the approved illustrated portrait with confident Archivo typography and clear presentations of real software. A near-black blue-green canvas, mint actions and restrained teal/blue light at the page edges give the dark theme its atmosphere. The light theme carries the same palette through pale mineral neutrals and deep teal actions.
 
 Personality lives in the portrait's expressions and small directional movements. Work remains readable and actionable before any animation runs. Both themes preserve the same hierarchy and semantic roles; case studies use a quieter reading density than the introductory surfaces.
 
@@ -155,12 +179,12 @@ Personality lives in the portrait's expressions and small directional movements.
 
 ## Colors
 
-Warm gray and green charcoal form the neutral world; cobalt becomes soft periwinkle in the dark theme.
+Mineral neutrals and deep teal form the light theme; near-black blue-green and pale mint define the dark theme. Ambient gradients stay behind content and use reusable theme roles.
 
 ### Primary
 
-- **Cobalt / Periwinkle:** `accent` / `dark-accent` identify primary actions, interactive emphasis, selected text, and the wordmark dot. `on-accent` supplies the corresponding button and selection foreground.
-- **Soft Blue:** `accent-soft` and its dark counterpart hold the illustrated portrait. `focus` is the dedicated keyboard outline role, including its brighter dark-theme value.
+- **Deep Teal / Mint:** `accent` / `dark-accent` identify primary actions, interactive emphasis, selected text, and the wordmark dot. `on-accent` supplies the corresponding button and selection foreground.
+- **Soft Teal:** `accent-soft` and its dark counterpart support quiet interactive states. The portrait uses a transparent stage over the page atmosphere. `focus` is the dedicated keyboard outline role, including its brighter dark-theme value.
 
 ### Secondary
 
@@ -169,9 +193,9 @@ Warm gray and green charcoal form the neutral world; cobalt becomes soft periwin
 
 ### Neutral
 
-- **Warm Canvas:** `canvas` is the page and field background. **Quiet Surface:** `surface` separates approach sections, form containers, and secondary actions. **Raised Surface:** `surface-raised` provides the portrait greeting and project-open control; it does not imply a shadow.
+- **Mineral Canvas:** `canvas` is the page and field background. **Quiet Surface:** `surface` separates approach sections, form containers, and secondary actions. **Raised Surface:** `surface-raised` provides project-open controls and interactive surfaces; it does not imply a shadow.
 - **Charcoal Ink / Light Ink:** `ink` is the primary reading and icon color. `muted` supports descriptions, metadata, and placeholders. Inverted controls pair ink with canvas.
-- **Sage Footer:** `footer` closes the site with a separate tonal field. Every neutral has a corresponding dark-theme role.
+- **Tonal Footer:** `footer` closes the site with a separate tonal field. Every neutral has a corresponding dark-theme role.
 
 **The Role Continuity Rule.** Theme changes replace role values, not the meaning or hierarchy of components. Use the semantic CSS properties rather than hard-coding the light palette into new surfaces.
 
@@ -200,17 +224,17 @@ The shared container is centered and capped at 1280px, with the fluid `gutter` a
 
 The desktop introduction places copy and portrait in an asymmetric two-column composition. Projects use two columns, with selected featured work spanning the grid; captions stay outside the image field. Longer stories use paired heading/content columns, and case reading uses a sticky side index beside the article. These are surface patterns, not requirements for every new page.
 
-At 1000px and below, major gaps tighten and the case index narrows. At 700px and below, the hero, project grid, contact layout, and story pairs become single-column; navigation becomes a full-screen dialog. The case index becomes a wrapping set of links above the article. Phone compositions and media aspect ratios adapt to preserve useful image size. A 1500px minimum-width adjustment adds top space to the introduction.
+At 1000px and below, major gaps tighten and the case index narrows. At 700px and below, the hero, project grid, contact layout, and story pairs become single-column; navigation becomes a full-screen dialog. The case index becomes a wrapping set of links above the article. Phone compositions and media aspect ratios adapt to preserve useful image size. A 1500px minimum-width adjustment adds top space to the introduction. On phones, text and the contact action precede the portrait, while header social links remain directly accessible.
 
 ## Elevation & Depth
 
-The system uses no box-shadow vocabulary. Depth comes from contrasting tonal fields, clipped media, image composition, and the portrait's expressive silhouette. Media lift and rotate slightly in response to interaction; their resting surfaces remain flat. Focus is a solid two-pixel role-colored outline with a five-pixel offset, reduced to two pixels for fields.
+The system uses no box-shadow vocabulary. Depth comes from contrasting tonal fields, clipped media, image composition, and the portrait's expressive silhouette. Static edge gradients use `ambient-left` and `ambient-right`; `portrait-glow` gives the approved avatar a soft backdrop without a visible frame. A CSS alpha gradient fades only the lower part of the avatar stage into the actual page background, in either theme. These gradients were explicitly requested by the owner. Media lift and rotate slightly in response to interaction; their resting surfaces remain flat. Focus is a solid two-pixel role-colored outline with a five-pixel offset, reduced to two pixels for fields.
 
 **The Flat Studio Rule.** Separate surfaces by tone, scale, and spacing. Do not introduce ornamental shadows to manufacture hierarchy.
 
 ## Shapes
 
-Controls use the `control` radius; image stages and larger containers use `media`. Circular icon targets and invitation links form the third shape family. The portrait is distinctive: an arched top (48% corners) meets the standard media corners at the bottom. Project screenshots may sit at a slight resting angle within a clipped rectangular field.
+Controls use the `control` radius; image stages and larger containers use `media`. Circular icon targets and invitation links form the third shape family. The portrait is unframed: its existing transparent silhouette stands directly on the page, with a feathered lower edge. Do not restore the former arched blue capsule. Project screenshots may sit at a slight resting angle within a clipped rectangular field.
 
 Borders are sparse. Inputs reserve a transparent one-pixel border and rely on surface contrast plus focus treatment; content tables use quiet surface-colored dividers. Keep SVG arrows and line icons consistent with the thin current-color treatment.
 
@@ -244,13 +268,13 @@ The owner reattached the illustration represented by `public/assets/portrait-jos
 
 The avatar is reconstructed as volumetric glTF geometry. Complementary owner-provided facial photos guide the current frontal reference: short curls and faded sides, a trimmed beard, a softly tapered jaw, moderate cheeks and ears close to the head. Keep a natural medium-stocky build and consistent eyes through centered facial appearance and balanced lighting. A lazy Three.js canvas progressively replaces the still image. The head follows the pointer on desktop and viewport position during touch scrolling through quaternion interpolation. A Body → Neck → Head chain shares the turn 35%/65% across two cervical pivots, with progressive skin weights through the neck and upper shirt collar; lower torso and outer shoulder anchors remain stable. No directional frame swapping or billboard tilt is used. The detached greeting arm was removed after visual review; the stage is a noninteractive image region.
 
-Keep the arched soft-blue stage, intrinsic reserved space and accessible image region. The source illustration stays visible while loading or if WebGL fails. Reduced motion keeps a front-facing still model . Render only while the visible document and changing state require it; dispose GPU resources on navigation. Do not add permanent idle loops or shadows/postprocessing to this scene.
+Keep the unframed transparent stage, lower alpha fade, intrinsic reserved space and accessible image region. Do not modify the approved avatar geometry or texture during this portfolio redesign. The source illustration stays visible while loading or if WebGL fails. Reduced motion keeps a front-facing still model . Render only while the visible document and changing state require it; dispose GPU resources on navigation. Do not add permanent idle loops or shadows/postprocessing to this scene.
 
-The home introduction identifies Jose by name, profession, location and web/mobile/backend focus. Contact, LinkedIn and GitHub are grouped together. The secondary row pairs project navigation with the reusable Descargar CV control. Model provenance, local reconstruction commands and fidelity limits are documented in docs/avatar-3d.md.
+The home introduction identifies Jose by name, profession, country and web/mobile/backend focus. The greeting is a quieter part of the heading above the two-line name, with a mint period. Contact is the single hero action. GitHub and LinkedIn are 44px icon links in the shared header, with accessible names and new-tab semantics. Project navigation stays in the header; the hero has no project or CV row and no portrait captions. Model provenance, local reconstruction commands and fidelity limits are documented in docs/avatar-3d.md.
 
 ### Footer invitation
 
-A large editorial invitation and circular inverted arrow lead into compact contact links and identity text. Hover changes the invitation circle to the accent pairing and rotates it. The footer's sage field supplies closure without a border or decorative shadow.
+A large editorial invitation and circular inverted arrow lead into compact contact links and identity text. Hover changes the invitation circle to the accent pairing and rotates it. The footer's tonal field supplies closure without a border or decorative shadow.
 
 ## Do's and Don'ts
 
