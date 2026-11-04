@@ -5,7 +5,7 @@ import { getPublishedProjects } from '@/lib/projects';
 const projects = await getPublishedProjects();
 const filters = [{value:'all',label:'Todos'}, {value:'mobile',label:'Móvil'}, {value:'desktop',label:'Escritorio'}, {value:'web',label:'Web'}, {value:'api',label:'Backend'}];
 ---
-<Layout title="Proyectos — Jose de los Santos" description="Aplicaciones móviles, productos web y arquitectura backend. Explora los proyectos de Jose de los Santos y las decisiones detrás de cada uno.">
+<Layout title="Proyectos — Jose De Los Santos" description="Aplicaciones móviles, productos web y arquitectura backend. Explora los proyectos de Jose De Los Santos y las decisiones detrás de cada uno.">
   <main id="main" class="wrap page-main" tabindex="-1"><div class="page-intro"><h1>Hecho para<br />usarse.</h1><p>Productos distintos. La misma intención:<br />resolver algo que importa.</p></div>
     <div class="project-filter" data-project-filter hidden role="group" aria-label="Filtrar proyectos por plataforma">{filters.map((filter, index) => <button type="button" data-filter={filter.value} aria-pressed={index === 0 ? 'true' : 'false'}>{filter.label}</button>)}</div>
     <p class="filter-status sr-only" data-filter-status role="status" aria-live="polite">{projects.length} proyectos</p><div class="projects-grid">{projects.map((project, index) => <ProjectPreview project={project} eager={index < 2} />)}</div><p class="filter-empty" data-filter-empty hidden>No hay proyectos de esta categoría. Prueba con «Todos».</p>

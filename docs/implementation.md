@@ -134,3 +134,24 @@ GLB final: 48 040 triángulos, 1 130 924 bytes, una llamada de dibujo. Las 26 pr
 - Pasan las 26 pruebas, build de 11 páginas y `check:output`. Persisten los 11 hints anteriores y el aviso del chunk diferido de Three.js. El detector deja 25 avisos orientativos de tamaños/radios en reglas existentes; no encuentra problemas no orientativos. No se añadieron supresiones.
 - Capturas de escritorio y móvil en `.impeccable/review/portfolio-atmosphere-*`. La inspección con CDP de design-taste se sustituye por lectura DOM y capturas CUA según las reglas del entorno.
 - Preview HTTP 200 en `http://10.0.0.12:4321/`, servido en `0.0.0.0`.
+
+### Hero móvil y trayectoria profesional/académica
+
+- Checkpoint solicitado: `fe26a87`, con el diseño atmosférico aprobado y los logos suministrados. Se continúa en `codex/portfolio-atmosphere`.
+- Solo en el hero hasta 700 px: avatar primero, texto centrado y contacto compacto (154 × 44 px medidos a 320 px). Tablet mantiene botón de 58 px, título de 53,76 px a 768 px y avatar en su columna. Escritorio conserva la composición. Nombre visible y metadatos: Jose De Los Santos.
+- `Journey.astro` muestra una lista cronológica tras el hero. Agua Lily (líder de tecnología, agosto 2019–abril 2026), culminación académica UNAPEC en diciembre de 2024 y Qik desde abril de 2026. La preferencia de un solo cargo en Agua Lily fue confirmada por el propietario. Fuentes y límites de acceso en `docs/journey-sources.md`.
+- Datos centralizados en `src/data/journey.ts`. Logos originales intactos, espacio reservado y texto de organización adyacente. No se alteró el GLB ni su textura.
+- Neón vertical con gradiente menta/azul y avance reversible ligado al scroll. GSAP ScrollTrigger ya estaba disponible en la dependencia instalada; no se añadieron dependencias al proyecto. El contenido permanece visible sin JavaScript; movimiento reducido muestra una línea estática completa. ResizeObserver y fonts.ready recalculan sus extremos; la navegación limpia observadores y animación.
+- Se verificó progreso 0,347 → 0,935 al bajar y 0,664 al retroceder. Navegación inicio → sobre mí → inicio sin errores de consola y con reinicio correcto de la línea. Inspección visual en ambos temas; 320, 390, 768 y 1440 px sin desbordamiento horizontal.
+- Las 26 pruebas existentes pasan; compilación y `check:output` de 11 páginas correctos. Verificación adicional del HTML final: los tres hitos presentes y sin el cargo QA, conforme a la elección del propietario. El detector no encontró incidencias en los archivos nuevos de la trayectoria. Sin supresiones; permanecen los hints anteriores y el aviso del chunk diferido de Three.js.
+- Capturas: `.impeccable/review/journey-mobile-hero.jpg`, `journey-mobile-timeline.jpg` y `journey-desktop-timeline.jpg`. Servidor expuesto en `0.0.0.0:4321`, HTTP 200 por Wi-Fi.
+
+### Espaciado, contacto y suavidad del recorrido
+
+- Separación hero → trayectoria: 96 px en móvil y `clamp(7rem, 10vw, 10rem)` en pantallas mayores (144 px medidos a 1440 px). El avatar móvil deja 24 px antes del saludo. La composición de tablet y escritorio se conserva.
+- Contáctame pasa a enlace de texto subrayado, sin relleno y con área mínima de 44 px. Hablemos pierde la flecha tanto en el header como en el menú móvil.
+- Corrección del propietario: expansión vertical del halo, con ancho constante. El segmento crece de 48 a 192 px, se acorta al retroceder y acompaña el progreso con scrub de 0,45 s.
+- Se añade Lenis 1.3.27, desde el registro npm, para suavizar la rueda y sincronizar ScrollTrigger. Touch conserva scroll nativo; movimiento reducido desactiva la inercia. El reloj RAF trabaja bajo demanda y excluye el tiempo inactivo u oculto; abort y navegación lo limpian. Diálogos, textarea y bloques de código conservan scroll nativo.
+- 29 pruebas correctas, incluidas tres de movimiento, tiempo inactivo, visibilidad, preferencias y limpieza. Build de 11 páginas y check:output correctos; permanecen los 11 hints previos y el aviso de Three.js diferido. Sin supresiones nuevas.
+- Inspección CUA a 390 × 844 y 1440 × 1000, sin desbordamiento. El contacto móvil mide 88,6 × 44 px. Progreso del halo 0,479 → 0,990 → 0,886: alturas 117 → 191 → 176 px, ancho constante de 4 px. Menú móvil y navegación inicio → sobre mí → inicio correctos, sin errores de consola.
+- Capturas reales: `.impeccable/review/journey-spacing-mobile.jpg`, `journey-spacing-desktop.jpg`, `journey-glow-mid.jpg` y `journey-glow-expanded.jpg`. Preview HTTP 200 en Wi-Fi `http://10.0.0.12:4321/`, servidor en `0.0.0.0`.

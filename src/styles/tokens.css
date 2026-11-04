@@ -12,6 +12,10 @@
   --ambient-left: rgb(52 169 146 / .12);
   --ambient-right: rgb(83 123 194 / .12);
   --portrait-glow: rgb(70 156 154 / .18);
+  --brand-logo-ground: #ffffff;
+  --timeline-track: #c1d3cb;
+  --timeline-blue: #326ab0;
+  --timeline-glow: rgb(17 105 92 / .24);
   --success: #276846;
   --danger: #b22938;
   --media-campus: #dfe7f6;
@@ -59,6 +63,9 @@
   --ambient-left: rgb(35 159 136 / .18);
   --ambient-right: rgb(64 101 187 / .18);
   --portrait-glow: rgb(59 138 150 / .24);
+  --timeline-track: #294743;
+  --timeline-blue: #6a9ceb;
+  --timeline-glow: rgb(100 219 193 / .65);
   --success: #9cdbac;
   --danger: #ffadb1;
   --media-campus: #1b303d;

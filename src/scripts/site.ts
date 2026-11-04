@@ -1,5 +1,10 @@
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { setupPortrait } from './portrait';
+import { setupJourney } from './journey';
+import { setupSmoothScroll } from './smooth-scroll';
+
+gsap.registerPlugin(ScrollTrigger);
 
 let cleanup: (() => void) | undefined;
 
@@ -30,6 +35,7 @@ export function setupSite() {
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   applyTheme(readTheme() === 'dark' || (!readTheme() && systemTheme.matches));
+  const cleanupSmoothScroll = setupSmoothScroll(signal, () => ScrollTrigger.update());
 
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach(button => {
     button.addEventListener('click', () => {
@@ -78,6 +84,7 @@ export function setupSite() {
   }
 
   const cleanupPortrait = setupPortrait(signal);
+  const cleanupJourney = setupJourney(signal);
   const reveals = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -96,7 +103,9 @@ export function setupSite() {
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) context.revert(); }, { signal });
   cleanup = () => {
     controller.abort();
+    cleanupSmoothScroll();
     cleanupPortrait();
+    cleanupJourney();
     reveals.disconnect();
     document.querySelectorAll('.project-visual, .approach-list > div, .about-image').forEach(element => gsap.killTweensOf(element));
     context.revert();

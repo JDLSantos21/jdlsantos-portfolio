@@ -7,7 +7,7 @@ const active = (href: string) => Astro.url.pathname.startsWith(href);
 <header class="site-header wrap" transition:animate="none">
   <a class="wordmark" href="/" aria-label="JDLSantos, inicio">jds<span aria-hidden="true">.</span></a>
   <nav class="desktop-nav" aria-label="Principal">
-    {links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}{link.href === '/contact' && <Arrow />}</a>)}
+    {links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}</a>)}
   </nav>
   <div class="header-controls">
     <div class="header-socials">
@@ -22,9 +22,9 @@ const active = (href: string) => Astro.url.pathname.startsWith(href);
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
     </button>
   </div>
-  <dialog id="mobile-navigation" class="mobile-navigation" aria-label="Menú principal">
+  <dialog id="mobile-navigation" class="mobile-navigation" aria-label="Menú principal" data-lenis-prevent>
     <div class="mobile-navigation-top"><span class="wordmark">jds.</span><button class="icon-control" data-close-menu type="button" aria-label="Cerrar menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
-    <nav aria-label="Principal móvil"><a href="/">Inicio</a>{links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}<Arrow /></a>)}</nav>
+    <nav aria-label="Principal móvil"><a href="/">Inicio</a>{links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}{link.href !== '/contact' && <Arrow />}</a>)}</nav>
     <a class="text-link" href="mailto:JDLSantos21@hotmail.com">JDLSantos21@hotmail.com</a>
   </dialog>
 </header>

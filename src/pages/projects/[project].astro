@@ -13,7 +13,7 @@ const { Content, headings } = await render(project);
 const note = caseNotes[project.id];
 const sections = headings.filter(heading => heading.depth === 2);
 ---
-<Layout title={`${note?.name || project.data.title} — Jose de los Santos`} description={project.data.shortDescription || project.data.description} image={projectImage(project)} type="article">
+<Layout title={`${note?.name || project.data.title} — Jose De Los Santos`} description={project.data.shortDescription || project.data.description} image={projectImage(project)} type="article">
   <main id="main" class="wrap page-main" tabindex="-1">
     <div class="case-top"><a class="text-link" href="/projects"><Arrow direction="left" />Todos los proyectos</a></div>
     <header class="case-heading"><h1>{note?.name || project.data.title}</h1><p>{note?.summary || project.data.shortDescription}</p></header>

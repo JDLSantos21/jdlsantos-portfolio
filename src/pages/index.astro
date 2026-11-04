@@ -3,18 +3,20 @@ import Layout from '@/layouts/Layout.astro';
 import Action from '@/components/system/Action.astro';
 import Arrow from '@/components/system/Arrow.astro';
 import Portrait from '@/components/system/Portrait.astro';
+import Journey from '@/components/system/Journey.astro';
 import ProjectPreview from '@/components/system/ProjectPreview.astro';
 import { getPublishedProjects } from '@/lib/projects';
 const projects = await getPublishedProjects();
 const selected = ['campus-unapec', 'agualily-app', 'erp-clean-architecture-api'].flatMap(id => projects.filter(p => p.id === id));
 ---
-<Layout title="Jose de los Santos — Desarrollo web, móvil y backend">
+<Layout title="Jose De Los Santos — Desarrollo web, móvil y backend">
   <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy">
-      <h1 id="hero-title"><span class="hero-greeting">Hola, soy</span>{' '}<span class="hero-name">Jose de<br />los Santos<span class="hero-period">.</span></span></h1>
+      <h1 id="hero-title"><span class="hero-greeting">Hola, soy</span>{' '}<span class="hero-name">Jose De<br />Los Santos<span class="hero-period">.</span></span></h1>
       <p class="hero-intro"><strong>Ingeniero de software</strong> de República Dominicana. Desarrollo <strong>aplicaciones web, móviles y sistemas backend</strong> con React, React Native, TypeScript y Node.js.</p>
-      <div class="hero-actions"><Action href="mailto:JDLSantos21@hotmail.com" class="hero-contact">Contáctame</Action></div>
+      <div class="hero-actions"><a href="mailto:JDLSantos21@hotmail.com" class="text-link hero-contact">Contáctame</a></div>
     </div><Portrait /></section>
+    <Journey />
     <section class="selected-work wrap section-space" id="trabajo" aria-labelledby="work-title">
       <div class="section-heading"><h2 id="work-title">Trabajo seleccionado</h2><p>De una necesidad real<br />a un producto que funciona.</p></div>
       <div class="selected-grid">{selected.map((project, index) => <ProjectPreview project={project} featured={index === 0} eager={index === 0} />)}</div>

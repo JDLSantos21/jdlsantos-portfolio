@@ -1,14 +1,15 @@
 ---
 import '@fontsource-variable/archivo/standard.css';
+import 'lenis/dist/lenis.css';
 import '@/styles/base.css';
 import SiteHeader from '@/components/system/SiteHeader.astro';
 import SiteFooter from '@/components/system/SiteFooter.astro';
 import { ClientRouter } from 'astro:transitions';
 interface Props { title: string; description?: string; image?: string; type?: string; showHeader?: boolean; }
-const { title, description = 'Soy Jose Armando de los Santos. Desarrollo productos web, aplicaciones móviles y sistemas backend con atención al detalle.', image = '/assets/profile.webp', type = 'website' } = Astro.props;
+const { title, description = 'Soy Jose Armando De Los Santos. Desarrollo productos web, aplicaciones móviles y sistemas backend con atención al detalle.', image = '/assets/profile.webp', type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site || 'https://jdlsantos.com');
 const socialImage = new URL(image, Astro.site || 'https://jdlsantos.com');
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Jose Armando de los Santos Amadis', alternateName: 'JDLSantos', url: 'https://jdlsantos.com', jobTitle: 'Desarrollador de software', sameAs: ['https://github.com/JDLSantos21', 'https://linkedin.com/in/jose-armando-de-los-santos-amadis-689b091b7'] };
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Jose Armando De Los Santos Amadis', alternateName: 'JDLSantos', url: 'https://jdlsantos.com', jobTitle: 'Desarrollador de software', sameAs: ['https://github.com/JDLSantos21', 'https://linkedin.com/in/jose-armando-de-los-santos-amadis-689b091b7'] };
 ---
 <!doctype html>
 <html lang="es">

@@ -1,0 +1,29 @@
+---
+import Arrow from './Arrow.astro';
+import { journey } from '@/data/journey';
+---
+<section class="journey-section wrap section-space" id="trayectoria" aria-labelledby="journey-title" data-journey>
+  <div class="journey-intro">
+    <h2 id="journey-title">Experiencia<br />y formación.</h2>
+    <p>Desarrollo de productos, liderazgo tecnológico y formación en Ingeniería de Software. Estos son los pasos de mi recorrido.</p>
+  </div>
+  <div class="journey-timeline" data-journey-timeline>
+    <div class="journey-track" data-journey-track aria-hidden="true"><span class="journey-fill"></span><span class="journey-beam"></span></div>
+    <ol class="journey-events" role="list">
+      {journey.map(stage => (
+        <li class="journey-event" data-journey-event>
+          <span class="journey-node" data-journey-node aria-hidden="true"></span>
+          <div class="journey-date"><time datetime={stage.year}>{stage.year}</time><span class:list={{ 'journey-current': stage.current }}>{stage.period}</span></div>
+          <div class="journey-identity">
+            <div class="journey-logo"><img src={stage.logo} alt="" width="64" height="64" loading="lazy" decoding="async" /></div>
+            <h3>{stage.organization}</h3>
+          </div>
+          <div class="journey-roles">
+            {stage.roles.map(role => <div class="journey-role"><h4>{role.title}</h4>{role.period && <p class="journey-role-period">{role.period}</p>}<p>{role.description}</p></div>)}
+          </div>
+          {stage.project && <a class="text-link journey-project" href={stage.project.href}>{stage.project.label}<Arrow /></a>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -39,6 +39,13 @@ colors:
   dark-ambient-left: "rgb(35 159 136 / .18)"
   dark-ambient-right: "rgb(64 101 187 / .18)"
   dark-portrait-glow: "rgb(59 138 150 / .24)"
+  brand-logo-ground: "#ffffff"
+  timeline-track: "#c1d3cb"
+  timeline-blue: "#326ab0"
+  timeline-glow: "rgb(17 105 92 / .24)"
+  dark-timeline-track: "#294743"
+  dark-timeline-blue: "#6a9ceb"
+  dark-timeline-glow: "rgb(100 219 193 / .65)"
 typography:
   display:
     fontFamily: "'Archivo Variable', sans-serif"
@@ -60,7 +67,7 @@ typography:
     letterSpacing: "-.04em"
   hero-name-mobile:
     fontFamily: "'Archivo Variable', sans-serif"
-    fontSize: "clamp(3rem, 13vw, 4.5rem)"
+    fontSize: "clamp(2.75rem, 11.6vw, 3.5rem)"
     fontWeight: 600
     lineHeight: 0.99
     letterSpacing: "-.04em"
@@ -97,6 +104,23 @@ typography:
     fontSize: "1rem"
     fontWeight: 500
     lineHeight: 1.55
+  action-compact:
+    fontFamily: "'Archivo Variable', sans-serif"
+    fontSize: ".9375rem"
+    fontWeight: 500
+    lineHeight: 1.55
+  journey-title:
+    fontFamily: "'Archivo Variable', sans-serif"
+    fontSize: "clamp(1.3rem, 2vw, 1.75rem)"
+    fontWeight: 550
+    lineHeight: 1.2
+    letterSpacing: "-.02em"
+  journey-heading:
+    fontFamily: "'Archivo Variable', sans-serif"
+    fontSize: "clamp(2rem, 3.6vw, 3.25rem)"
+    fontWeight: 550
+    lineHeight: 1.06
+    letterSpacing: "-.035em"
 rounded:
   control: ".5rem"
   media: "1rem"
@@ -224,7 +248,7 @@ The shared container is centered and capped at 1280px, with the fluid `gutter` a
 
 The desktop introduction places copy and portrait in an asymmetric two-column composition. Projects use two columns, with selected featured work spanning the grid; captions stay outside the image field. Longer stories use paired heading/content columns, and case reading uses a sticky side index beside the article. These are surface patterns, not requirements for every new page.
 
-At 1000px and below, major gaps tighten and the case index narrows. At 700px and below, the hero, project grid, contact layout, and story pairs become single-column; navigation becomes a full-screen dialog. The case index becomes a wrapping set of links above the article. Phone compositions and media aspect ratios adapt to preserve useful image size. A 1500px minimum-width adjustment adds top space to the introduction. On phones, text and the contact action precede the portrait, while header social links remain directly accessible.
+At 1000px and below, major gaps tighten and the case index narrows. At 700px and below, the hero, project grid, contact layout, and story pairs become single-column; navigation becomes a full-screen dialog. The case index becomes a wrapping set of links above the article. Phone compositions and media aspect ratios adapt to preserve useful image size. A 1500px minimum-width adjustment adds top space to the introduction. On phones, the portrait comes first, followed by centered greeting/name text, the professional summary and a compact contact action. Header social links remain directly accessible. The desktop/tablet hero composition is preserved.
 
 ## Elevation & Depth
 
@@ -260,6 +284,16 @@ Visible sentence-case labels sit above canvas-filled controls on the surface for
 
 The header is spacious (104px desktop, 80px mobile), with a compact wordmark, ordinary text links, and circular 44px controls. Current-page and hovered links become accent-colored. Mobile replaces the link row with a full-screen native dialog, large text links, a clear close control, and the direct email destination. Preserve accessible labels, current-page state, and expanded state.
 
+### Career and education timeline
+
+The home places experience and education immediately after the hero. A chronological ordered list connects the Agua Lily stage, university completion and the current Qik role. The supplied employer/university logos are shown intact on the shared white `brand-logo-ground`; they are decorative beside organization headings.
+
+The timeline uses `timeline-track`, `accent`, `timeline-blue` and `timeline-glow`. Its luminous line is a literal owner-requested neon treatment. A single bright segment follows the reader and a gradient fills the visited path. The segment grows vertically from 48px to 192px as progress increases and contracts on reverse scroll; its 4px width stays fixed. GSAP ScrollTrigger binds progress to the centers of the first/last milestones at 70% viewport height, with 0.45 s smoothing and reversible movement. Separate the hero and timeline by `clamp(7rem, 10vw, 10rem)` on larger screens and 96px on phones. The section introduction stays in place on desktop; phones use a compact single column. Text is always visible. Reduced motion shows the complete static line and removes the glow segment. Navigation disposes the animation and observer.
+
+Lenis smooths mouse-wheel inertia and synchronizes ScrollTrigger updates. Touch scrolling stays native. Its requestAnimationFrame clock runs only during motion, excludes idle/hidden-tab time, and is disposed on route changes. Reduced motion disables inertia. Dialogs, textareas and code blocks retain native nested scrolling. Do not pin sections or replace normal document flow.
+
+Content and source precedence are recorded in `docs/journey-sources.md`. Do not infer bank responsibilities, impact statistics or a graduation ceremony date. The university event records academic completion in December 2024.
+
 ### Expressive portrait
 
 **Pinned character style:** Keep the soft, clearly illustrated 3D avatar language of the original portrait: expressive brown eyes, a small closed-mouth smile, smooth skin and modeled curly hair. The owner's photographs guide likeness and proportions. Do not turn this into a photographic face, scan aesthetic or skin-texture study. This preference was confirmed by the owner after reviewing the previous reconstruction.
@@ -270,7 +304,7 @@ The avatar is reconstructed as volumetric glTF geometry. Complementary owner-pro
 
 Keep the unframed transparent stage, lower alpha fade, intrinsic reserved space and accessible image region. Do not modify the approved avatar geometry or texture during this portfolio redesign. The source illustration stays visible while loading or if WebGL fails. Reduced motion keeps a front-facing still model . Render only while the visible document and changing state require it; dispose GPU resources on navigation. Do not add permanent idle loops or shadows/postprocessing to this scene.
 
-The home introduction identifies Jose by name, profession, country and web/mobile/backend focus. The greeting is a quieter part of the heading above the two-line name, with a mint period. Contact is the single hero action. GitHub and LinkedIn are 44px icon links in the shared header, with accessible names and new-tab semantics. Project navigation stays in the header; the hero has no project or CV row and no portrait captions. Model provenance, local reconstruction commands and fidelity limits are documented in docs/avatar-3d.md.
+The home introduction identifies Jose by name, profession, country and web/mobile/backend focus. The greeting is a quieter part of the heading above the two-line name, with a mint period. Display the name as Jose De Los Santos. On phones the portrait precedes the text with a 24px gap before the greeting. Contact is the single hero action: an underlined text link, 1rem type and a 44px minimum touch target in every viewport. Preserve the tablet and desktop hero composition. GitHub and LinkedIn are 44px icon links in the shared header, with accessible names and new-tab semantics. Hablemos in the header and mobile menu has no arrow. Project navigation stays in the header; the hero has no project or CV row and no portrait captions. Model provenance, local reconstruction commands and fidelity limits are documented in docs/avatar-3d.md.
 
 ### Footer invitation
 
