@@ -1,0 +1,9 @@
+{
+  "file": "docs/assets/avatar-beard-reference.webp",
+  "source": [
+    ".impeccable/review/3d/beard-before-underside.png",
+    "public/assets/portrait-jose.webp"
+  ],
+  "prompt": "Edit IMAGE 1, a 900 by 900 render of the existing approved cartoon avatar with his chin tilted up. IMAGE 1 is the EDIT TARGET; IMAGE 2 is the approved frontal avatar and is only a supporting reference for the exact short dark beard style. Make a LOCAL BEARD TEXTURE REPAIR ONLY: the beard currently stops prematurely along the bottom edge of the chin/jaw and has bare skin wedges on the underside of the jaw, especially near both lower jaw corners. Fill these missing areas with a continuous, naturally groomed SHORT dark beard/stubble matching the density, brown-black hair color, fine strand texture and softly illustrated shading of the existing chin beard. Continue the beard around the jaw and under the chin, with a gently curved clean symmetrical neckline just below the jaw. Blend the new short hairs seamlessly into the existing beard, without a double contour, bare gaps, rectangular bands or a solid black helmet. Keep the lower neck toward the shirt clean skin; do not cover the entire neck or the shirt with beard. Preserve the EXACT original 900x900 registration, camera angle, head tilt, head silhouette, facial geometry, eyes, eyebrows, nose, mouth, closed-mouth smile, hair curls, ears, skin color, shirt, collar, torso, shoulder positions and crop from IMAGE 1. No change to the approved identity or proportions. No change to geometry or framing. Do not correct other features. Maintain transparent alpha background. Output the complete locally repaired render at the exact original pose; this image will be projected ONLY onto the underside of the real 3D jaw.",
+  "method": "Built-in ImageGen local beard repair; resized to 900x900 WebP with Sharp. Projected only onto missing underside beard coverage of the existing model."
+}

@@ -63,6 +63,8 @@ ibo=ctx.buffer(faces.tobytes())
 poses=[('front',0,0),('left',-.45,-.10),('right',.45,-.10)]
 if '--diagnostic' in sys.argv:
     poses += [('up',0,-.24),('down',0,.24),('profile',-np.pi/2,0),('back',np.pi,0)]
+if '--beard-diagnostic' in sys.argv:
+    poses += [('underside',0,-.60)]
 for name,yaw,pitch in poses:
     rotation=Rotation.from_euler('YXZ',[yaw,pitch,-yaw*.045 if name not in ['profile','back'] else 0])
     neck_rotation=Rotation.from_rotvec(rotation.as_rotvec()*.35)

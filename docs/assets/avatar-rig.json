@@ -13,6 +13,12 @@
     "bodyBack": -0.27,
     "skullBack": -0.28
   },
+  "beardReference": {
+    "file": "docs/assets/avatar-beard-reference.webp",
+    "poseYXZ": [0, -0.60, 0],
+    "halfWidth": 0.56,
+    "height": 1.05
+  },
   "sideReference": {
     "file": "docs/assets/avatar-side-reference.webp",
     "poseYXZ": [-0.45, -0.10, 0.02025],

@@ -126,9 +126,10 @@ photo = np.array(Image.open(reference).convert('RGBA'))
 ys, xs = np.where(photo[:, :, 3] > 128)
 bounds = (xs.min()/photo.shape[1], ys.min()/photo.shape[0], xs.max()/photo.shape[1], ys.max()/photo.shape[0])
 side_profile = profile.get('sideReference') if profile.get('repairHiddenSurfaces') else None
-def side_pose(points):
+def side_pose(points, reference_profile=None):
     from scipy.spatial.transform import Rotation
-    rotation = Rotation.from_euler('YXZ',side_profile['poseYXZ'])
+    reference_profile = reference_profile or side_profile
+    rotation = Rotation.from_euler('YXZ',reference_profile['poseYXZ'])
     nr = Rotation.from_rotvec(rotation.as_rotvec()*.35)
     hr = Rotation.from_rotvec(rotation.as_rotvec()*.65)
     npivot = np.array([0,profile['neckPivot'],profile['headDepth']])
@@ -142,6 +143,8 @@ repair_positions = np.zeros_like(vertices)
 if side_profile:
     mirrored = appearance_vertices.copy(); mirrored[:,0] = np.abs(mirrored[:,0])
     repair_positions = side_pose(mirrored)
+beard_profile=profile.get('beardReference')
+beard_positions=side_pose(vertices,beard_profile) if beard_profile else np.zeros_like(vertices)
 ctx = moderngl.create_context(standalone=True)
 # A front-depth prepass prevents painting the beard/face a second time on
 # occluded neck, ear or back-of-head surfaces that appear during a turn.
@@ -163,33 +166,37 @@ depth_frame.use(); depth_frame.clear(-1,0,0,0)
 ctx.enable(moderngl.DEPTH_TEST); ctx.disable(moderngl.CULL_FACE)
 depth_vao.render()
 depth_texture.use(1)
-if side_profile:
-    side_depth_program = ctx.program(vertex_shader='''#version 330
+projection_depth_program=ctx.program(vertex_shader="""#version 330
 in vec3 position; uniform vec2 framing; out float z;
 void main(){z=position.z;gl_Position=vec4(position.x/framing.x,position.y/framing.y*2.0-1.0,-position.z,1.0);}
-''',fragment_shader='''#version 330
+""",fragment_shader="""#version 330
 in float z; out float result; void main(){result=z;}
-''')
-    side_depth_texture = ctx.texture((2048,2048),1,dtype='f4')
-    side_depth_buffer = ctx.depth_renderbuffer((2048,2048))
-    side_depth_frame = ctx.framebuffer(color_attachments=[side_depth_texture],depth_attachment=side_depth_buffer)
-    side_depth_vbo = ctx.buffer(side_pose(appearance_vertices).astype('f4').tobytes())
-    side_depth_vao = ctx.vertex_array(side_depth_program,[(side_depth_vbo,'3f','position')],depth_ibo)
-    side_depth_program['framing']=(side_profile['halfWidth'],side_profile['height'])
-    side_depth_frame.use();side_depth_frame.clear(-1,0,0,0)
-    side_depth_vao.render()
-    side_depth_texture.use(3)
-else:
-    depth_texture.use(3)
+""")
+projection_resources=[]
+def project_depth(points, reference_profile, slot):
+    if not reference_profile:
+        depth_texture.use(slot)
+        return
+    projection_texture=ctx.texture((2048,2048),1,dtype='f4')
+    projection_buffer=ctx.depth_renderbuffer((2048,2048))
+    projection_frame=ctx.framebuffer(color_attachments=[projection_texture],depth_attachment=projection_buffer)
+    projection_vbo=ctx.buffer(points.astype('f4').tobytes())
+    projection_vao=ctx.vertex_array(projection_depth_program,[(projection_vbo,'3f','position')],depth_ibo)
+    projection_depth_program['framing']=(reference_profile['halfWidth'],reference_profile['height'])
+    projection_frame.use();projection_frame.clear(-1,0,0,0);projection_vao.render()
+    projection_texture.use(slot)
+    projection_resources.extend([projection_vao,projection_vbo,projection_frame,projection_texture,projection_buffer])
+project_depth(side_pose(appearance_vertices) if side_profile else None,side_profile,3)
+project_depth(beard_positions,beard_profile,5)
 program = ctx.program(vertex_shader='''#version 330
-in vec2 uv; in vec3 position; in vec3 normal; in vec4 color; in vec3 repairPosition; in vec3 referencePosition;
-out vec3 p; out vec3 n; out vec3 c; out vec3 sidePosition; out vec3 region;
-void main(){p=position;n=normal;c=color.rgb;sidePosition=repairPosition;region=referencePosition;gl_Position=vec4(uv*2.0-1.0,0,1);}
+in vec2 uv; in vec3 position; in vec3 normal; in vec4 color; in vec3 repairPosition; in vec3 referencePosition; in vec3 beardProjection;
+out vec3 p; out vec3 n; out vec3 c; out vec3 sidePosition; out vec3 region; out vec3 beardPosition;
+void main(){p=position;n=normal;c=color.rgb;sidePosition=repairPosition;region=referencePosition;beardPosition=beardProjection;gl_Position=vec4(uv*2.0-1.0,0,1);}
 ''', fragment_shader='''#version 330
 uniform sampler2D reference; uniform sampler2D frontDepth; uniform vec4 bounds; uniform float modelWidth; uniform bool hand; uniform vec3 upperFaceWarp; uniform bool registeredReference;
-uniform bool repairHiddenSurfaces;
+uniform bool repairHiddenSurfaces; uniform bool repairBeard; uniform sampler2D beardReference; uniform sampler2D beardDepth; uniform vec2 beardFraming;
 uniform sampler2D sideReference; uniform sampler2D sideDepth; uniform vec2 sideFraming; uniform vec3 sideColorGain;
-in vec3 p; in vec3 n; in vec3 c; in vec3 sidePosition; in vec3 region; out vec4 result;
+in vec3 p; in vec3 n; in vec3 c; in vec3 sidePosition; in vec3 region; in vec3 beardPosition; out vec4 result;
 void main(){
  // Register illustrated eyes and eyebrows to the reconstructed eye sockets.
  // A local smooth correction leaves the nose, mouth and silhouette unchanged.
@@ -229,13 +236,27 @@ void main(){
   float mask=max(side,max(neck,jaw))*visible*smoothstep(.92,.99,repair.a);
   surface=mix(surface,repair.rgb*sideColorGain,mask);
  }
+ if(repairBeard){
+  // The upward reference exposes the unpainted jaw underside. The visibility
+  // check and feathered anatomical mask leave the frontal beard and neck alone.
+  vec2 beardUV=vec2(beardPosition.x/(beardFraming.x*2.0)+.5,beardPosition.y/beardFraming.y);
+  vec4 repair=texture(beardReference,vec2(beardUV.x,1.0-beardUV.y));
+  float depth=texture(beardDepth,beardUV).r;
+  float visible=step(-.9,depth)*(1.0-smoothstep(.004,.016,depth-beardPosition.z));
+  float underside=smoothstep(-.08,.28,-normalize(n).y);
+  float area=smoothstep(.335,.36,p.y)*(1.0-smoothstep(.48,.53,p.y));
+  area*=smoothstep(.005,.045,p.z)*(1.0-smoothstep(.27,.32,p.z))*(1.0-smoothstep(.18,.21,abs(p.x)));
+  float hair=1.0-smoothstep(.34,.54,dot(repair.rgb,vec3(.2126,.7152,.0722)));
+  float mask=underside*area*visible*hair*smoothstep(.92,.99,repair.a);
+  surface=mix(surface,repair.rgb,mask);
+ }
  result=vec4(surface,1.0);
 }
 ''')
-data = np.concatenate([uv, vertices[mapping], normals[mapping], colors[mapping],repair_positions[mapping],appearance_vertices[mapping]], axis=1).astype('f4')
+data = np.concatenate([uv, vertices[mapping], normals[mapping], colors[mapping],repair_positions[mapping],appearance_vertices[mapping],beard_positions[mapping]], axis=1).astype('f4')
 vbo = ctx.buffer(data.tobytes())
 ibo = ctx.buffer(indices.astype('u4').tobytes())
-vao = ctx.vertex_array(program, [(vbo, '2f 3f 3f 4f 3f 3f', 'uv','position','normal','color','repairPosition','referencePosition')], ibo)
+vao = ctx.vertex_array(program, [(vbo, '2f 3f 3f 4f 3f 3f 3f', 'uv','position','normal','color','repairPosition','referencePosition','beardProjection')], ibo)
 texture = ctx.texture((photo.shape[1],photo.shape[0]),4,photo.tobytes())
 texture.use(0)
 if side_profile:
@@ -244,6 +265,14 @@ if side_profile:
     side_texture.use(2)
 else:
     texture.use(2)
+if beard_profile:
+    beard_image=Image.open(beard_profile['file']).convert('RGBA')
+    beard_texture=ctx.texture(beard_image.size,4,beard_image.tobytes());beard_texture.use(4)
+else:
+    texture.use(4)
+program['repairBeard']=bool(beard_profile)
+program['beardReference']=4;program['beardDepth']=5
+program['beardFraming']=(beard_profile['halfWidth'],beard_profile['height']) if beard_profile else (.56,1.05)
 program['reference']=0
 program['frontDepth']=1
 program['bounds']=bounds
@@ -273,6 +302,8 @@ baked.export(output)
 image.save(str(Path(output).with_suffix('.png')))
 print('Baked textured GLB:',output,flush=True)
 vao.release();vbo.release();ibo.release();target.release();texture.release()
-if side_profile:
-    side_depth_vao.release();side_depth_vbo.release();side_depth_frame.release();side_depth_texture.release();side_depth_buffer.release();side_depth_program.release();side_texture.release()
+if beard_profile: beard_texture.release()
+if side_profile: side_texture.release()
+for resource in projection_resources: resource.release()
+projection_depth_program.release()
 depth_vao.release();depth_vbo.release();depth_ibo.release();depth_frame.release();depth_texture.release();depth_buffer.release();depth_program.release();ctx.release()

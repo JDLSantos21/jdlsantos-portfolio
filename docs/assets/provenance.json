@@ -118,12 +118,13 @@
   {
     "file": "public/assets/models/jose-avatar.glb",
     "source": "public/assets/portrait-jose.webp",
-    "method": "Registered owner-approved frontal illustration with localized side appearance repair. Continuous three-axis underside-jaw fairing and posterior neck/collar volume correction with smooth falloff. Visibility-aware appearance baking, unlit shading, Body/Neck/Head rig, Meshopt and WebP.",
-    "sha256": "b644211f3d94a25d4cf60af286deaab654a67fb994980f7a7bca11c4957e0593",
-    "bytes": 1095488,
+    "method": "Registered owner-approved frontal illustration with localized side appearance repair. Continuous three-axis underside-jaw fairing and posterior neck/collar volume correction with smooth falloff. Visibility-aware appearance baking, unlit shading, Body/Neck/Head rig, Meshopt and WebP. Localized underside beard completion baked from the registered upward reference, without geometry or rig changes.",
+    "sha256": "87d3b4c2536d3a6a312c87fc645f77b1bfdff193357f0f9292e58ca80eeadad1",
+    "bytes": 1095096,
     "details": "docs/avatar-3d.md",
     "rigProfile": "docs/assets/avatar-rig.json",
-    "sideReference": "docs/assets/avatar-side-reference.webp"
+    "sideReference": "docs/assets/avatar-side-reference.webp",
+    "beardReference": "docs/assets/avatar-beard-reference.webp"
   },
   {
     "file": "public/assets/portrait-jose.webp",
@@ -136,5 +137,14 @@
     "source": ".impeccable/review/3d/side-before-left.png and public/assets/portrait-jose.webp",
     "prompt": "Edit IMAGE 1, a 900x900 transparent render of an existing approved 3D avatar at a slight three-quarter turn. IMAGE 2 is the approved frontal character design and only supports consistent skin/hair/beard style. This is a LOCAL TEXTURE REPAIR, not a redesign. Keep the EXACT canvas framing, camera angle, head turn, tilt, hairstyle silhouette and curls, face proportions, eye positions and gaze, eyebrows, nose, mouth, closed-mouth smile, beard shape, ear shapes, torso, white shirt and outer silhouette from IMAGE 1. Preserve the person's identity and softly shaded stylized 3D avatar finish. Repair ONLY these defects in IMAGE 1: (1) on the visible side of the face, immediately in front of the visible ear and below the temple, there is a pale gray/white vertical seam and a smeared sideburn/hairline. Replace that broken strip with clean natural skin and a coherent short hair fade that joins the curls, ear and neatly trimmed beard smoothly. Preserve beard stubble texture and avoid a broad solid black stripe or helmet-like hair. (2) There is an unnatural pale metallic white blob at the back of the neck above the white shirt collar, plus a detached dark double contour underneath the rear jaw. Make the neck a continuous natural skin surface, with a single clean beard/jaw boundary and a natural white shirt collar below it. No metal-like patches, no double beard edge, no streaks or seams. The repaired neck must remain connected to the head and shirt naturally; do not paint skin over the shirt or change the collar's general shape. Keep all already-correct front-facing facial features, body and clothing unchanged. Do not turn the character farther or change its pose. Preserve transparency, original square registration, original lighting, original colors and original composition. Do not add props, text, hands, extra ears or accessories. Output the complete repaired render aligned to IMAGE 1. This will be projected back onto ONLY the faulty side/neck parts of the real volumetric model, so exact positional registration matters.",
     "method": "Built-in ImageGen local texture repair of the registered three-quarter render. Used only in targeted temple, jaw and nape regions; frontal reference retained."
+  },
+  {
+    "file": "docs/assets/avatar-beard-reference.webp",
+    "source": [
+      ".impeccable/review/3d/beard-before-underside.png",
+      "public/assets/portrait-jose.webp"
+    ],
+    "prompt": "Edit IMAGE 1, a 900 by 900 render of the existing approved cartoon avatar with his chin tilted up. IMAGE 1 is the EDIT TARGET; IMAGE 2 is the approved frontal avatar and is only a supporting reference for the exact short dark beard style. Make a LOCAL BEARD TEXTURE REPAIR ONLY: the beard currently stops prematurely along the bottom edge of the chin/jaw and has bare skin wedges on the underside of the jaw, especially near both lower jaw corners. Fill these missing areas with a continuous, naturally groomed SHORT dark beard/stubble matching the density, brown-black hair color, fine strand texture and softly illustrated shading of the existing chin beard. Continue the beard around the jaw and under the chin, with a gently curved clean symmetrical neckline just below the jaw. Blend the new short hairs seamlessly into the existing beard, without a double contour, bare gaps, rectangular bands or a solid black helmet. Keep the lower neck toward the shirt clean skin; do not cover the entire neck or the shirt with beard. Preserve the EXACT original 900x900 registration, camera angle, head tilt, head silhouette, facial geometry, eyes, eyebrows, nose, mouth, closed-mouth smile, hair curls, ears, skin color, shirt, collar, torso, shoulder positions and crop from IMAGE 1. No change to the approved identity or proportions. No change to geometry or framing. Do not correct other features. Maintain transparent alpha background. Output the complete locally repaired render at the exact original pose; this image will be projected ONLY onto the underside of the real 3D jaw.",
+    "method": "Built-in ImageGen local beard repair; resized to 900x900 WebP with Sharp. Projected only onto missing underside beard coverage of the existing model."
   }
 ]

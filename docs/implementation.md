@@ -113,3 +113,13 @@ GLB final: 48 040 triángulos, 1 130 924 bytes, una llamada de dibujo. Las 26 pr
 - GLB final: 45 894 triángulos, 1 095 488 bytes. glTF Validator: 0 errores y 0 avisos (1 información por Meshopt).
 - Validación: 26 pruebas correctas, build de 11 páginas y `check:output` correctos. Se conservan los 11 hints previos y el aviso del chunk diferido de Three.js.
 - Capturas reales del navegador con giro a ambos lados y mirada elevada; inspección adicional del relieve sin textura. Vista por viewport móvil, sin ensayo en teléfono físico. Servidor en `0.0.0.0:4321`.
+
+
+### Completar la barba bajo la mandíbula
+
+- Checkpoint previo solicitado: `370ab2c`.
+- Referencia elevada de ImageGen para cerrar los huecos de barba bajo el mentón y a ambos lados. Proyección localizada con visibilidad y transición suave, incorporada al atlas existente.
+- Geometría de autoría comparada con la versión previa: distancia máxima 0,0. El rig, la identidad facial y la lógica de seguimiento se conservan.
+- GLB final: 45 894 triángulos, 1 095 096 bytes; glTF Validator sin errores ni avisos (1 información por Meshopt).
+- 26 pruebas, build de 11 páginas y `check:output` correctos. Permanecen los 11 hints previos y el aviso del chunk diferido de Three.js.
+- Capturas reales del modelo interactivo desde ambos lados. Preview disponible en red local en `0.0.0.0:4321`.

@@ -33,8 +33,8 @@ Descargar config.yaml y model.ckpt desde [los pesos oficiales](https://huggingfa
 ~~~powershell
 & .impeccable/review/3d/venv/Scripts/python.exe scripts/reconstruct-avatar.py .impeccable/review/3d/TripoSR .impeccable/review/3d/model public/assets/portrait-jose.webp .impeccable/review/3d/jose-toon-raw.glb
 & .impeccable/review/3d/venv/Scripts/python.exe scripts/register-avatar.py .impeccable/review/3d/jose-toon-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/model/face_landmarker.task .impeccable/review/3d/jose-registered-raw.glb
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/jose-registered-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/jose-anatomy-textured.glb --profile docs/assets/avatar-rig.json
-node scripts/rig-avatar.mjs .impeccable/review/3d/jose-anatomy-textured.glb public/assets/models/jose-avatar.glb --profile docs/assets/avatar-rig.json
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/bake-avatar.py .impeccable/review/3d/jose-registered-raw.glb public/assets/portrait-jose.webp .impeccable/review/3d/jose-beard-textured.glb --profile docs/assets/avatar-rig.json
+node scripts/rig-avatar.mjs .impeccable/review/3d/jose-beard-textured.glb public/assets/models/jose-avatar.glb --profile docs/assets/avatar-rig.json
 ~~~
 
 Xatlas genera UVs y ModernGL hornea el atlas y sus máscaras de visibilidad. glTF Transform simplifica la malla, crea el skin y comprime geometría con Meshopt y textura con WebP. El perfil describe el registro, la iluminación y los pivotes cervicales. El GLB actual tiene 45 894 triángulos; su tamaño y hash están en docs/assets/provenance.json.
@@ -50,7 +50,7 @@ La geometría de pequeños salientes detrás del cuello se suaviza localmente; e
 scripts/render-avatar.py permite revisar tres poses y escribe sus posiciones de reposo por píxel para localizar defectos sobre la superficie:
 
 ~~~powershell
-& .impeccable/review/3d/venv/Scripts/python.exe scripts/render-avatar.py .impeccable/review/3d/jose-anatomy-textured.glb docs/assets/avatar-rig.json .impeccable/review/3d/side-after
+& .impeccable/review/3d/venv/Scripts/python.exe scripts/render-avatar.py .impeccable/review/3d/jose-beard-textured.glb docs/assets/avatar-rig.json .impeccable/review/3d/side-after
 ~~~
 
 La comparación local del rostro central se registra en docs/assets/avatar-surface-repair.json; no representa una comparación de toda la imagen ni una medida de parecido personal.
@@ -61,9 +61,17 @@ El rig forma la cadena Body → Neck → Head. El cuello aporta el 35% del giro 
 
 El checkpoint `4530f42` conserva el estado previo a esta corrección. `shapeRepair` en el perfil controla un suavizado localizado de la cara inferior de la mandíbula y la reducción del volumen posterior de cuello/collar. El suavizado continuo en tres ejes redondea el borde plano reconstruido; su máscara termina por debajo de la boca. La corrección posterior une progresivamente cráneo, nuca y espalda, protegiendo la cara anterior del cuello y los hombros exteriores. Las coordenadas originales de apariencia conservan el registro de la reparación lateral sobre la superficie corregida.
 
-La mandíbula usa 90 iteraciones de relajación con factor 0,4. El volumen posterior se limita por un perfil interpolado y se suaviza con 60 iteraciones de factor 0,35. Estos procesos se ejecutan solo durante la autoría; la web sigue dibujando un material y una malla. El modelo comprimido ocupa 1 095 488 bytes. El rig y los límites de movimiento no cambian.
+La mandíbula usa 90 iteraciones de relajación con factor 0,4. El volumen posterior se limita por un perfil interpolado y se suaviza con 60 iteraciones de factor 0,35. Estos procesos se ejecutan solo durante la autoría; la web sigue dibujando un material y una malla. El modelo comprimido ocupa 1 095 096 bytes. El rig y los límites de movimiento no cambian.
 
 Añadir `--diagnostic` al renderizador genera también vistas superior, inferior, de perfil y posterior; `--clay` muestra la geometría sin textura. Las vistas de perfil y posterior son inspecciones de la malla, fuera de los límites interactivos. Se verificaron las poses habituales y la cabeza levantada, además de los cuatro giros extremos sobre la malla comprimida mediante las pruebas existentes.
+
+### Continuidad inferior de la barba
+
+El checkpoint `370ab2c` guarda el progreso anterior a esta reparación. `beardReference` guarda una vista elevada de autoría (pitch -0,60 radianes), su encuadre y la referencia `docs/assets/avatar-beard-reference.webp`. Se creó con ImageGen para completar exclusivamente el pelo corto ausente bajo las esquinas mandibulares y el mentón; su prompt y fuentes se guardan en el sidecar. Esta pose de autoría expone la superficie inferior, sin ampliar los límites interactivos.
+
+El atlas aplica esa referencia con profundidad, orientación de la superficie, máscara anatómica y selección de color de pelo. Las transiciones se difuminan hacia la barba existente y mantienen limpia la parte baja del cuello. La corrección se hornea después de la reparación lateral. Ambas proyecciones comparten el mismo prepaso de profundidad parametrizado. El GLB sigue usando un material, una textura y una llamada de dibujo.
+
+La comparación de las superficies antes y después da distancia geométrica máxima 0,0 (docs/assets/avatar-beard-repair.json): el cambio afecta a la apariencia. Añadir `--beard-diagnostic` al renderizador permite revisar la cara inferior en la misma pose de autoría.
 
 ## Runtime y validación
 
