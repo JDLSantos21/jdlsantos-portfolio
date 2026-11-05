@@ -35,6 +35,15 @@ export function setupSite() {
   const { signal } = controller;
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  function syncAmbientMotion() {
+    root.toggleAttribute('data-motion-paused', document.hidden);
+    root.toggleAttribute('data-ambient-hidden', window.scrollY > Math.min(1100, window.innerHeight * 1.1));
+  }
+  syncAmbientMotion();
+  document.addEventListener('visibilitychange', syncAmbientMotion, { signal });
+  window.addEventListener('scroll', syncAmbientMotion, { signal, passive: true });
+  window.addEventListener('resize', syncAmbientMotion, { signal, passive: true });
   applyTheme(readTheme() === 'dark' || (!readTheme() && systemTheme.matches));
   const cleanupSmoothScroll = setupSmoothScroll(signal, () => ScrollTrigger.update());
 
@@ -112,6 +121,8 @@ export function setupSite() {
     reveals.disconnect();
     document.querySelectorAll('.project-visual, .approach-list > div, .about-image').forEach(element => gsap.killTweensOf(element));
     context.revert();
+    root.removeAttribute('data-motion-paused');
+    root.removeAttribute('data-ambient-hidden');
     if (menu?.open) menu.close();
   };
 }

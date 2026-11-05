@@ -344,9 +344,19 @@
         "purpose": "Center monogram moves and scales into measured header lettering; immediate restoration on skip, abort or resize."
       },
       {
-        "name": "entry-signature-wait",
-        "value": "2400ms cycle / 240ms settle",
-        "purpose": "The mint punctuation travels across its own letters while waiting, then smoothly settles from its current position before the header handoff; no artificial delay, hidden-document pause and reduced-motion bypass."
+        "name": "entry-halo-breathe",
+        "value": "3.6s per direction / alternate",
+        "purpose": "A continuous vertical neon halo next to the still monogram; fades on readiness without resetting its visible pulse."
+      },
+      {
+        "name": "ambient-drift",
+        "value": "16s per direction / alternate",
+        "purpose": "Existing edge gradients keep their positions and colors; subtle layer scale and opacity only, paused offscreen/hidden, static with reduced motion."
+      },
+      {
+        "name": "entry-ambient-breathe",
+        "value": "12s per direction / alternate",
+        "purpose": "Small scale and intensity variation of the existing entry light; stops when the screen closes."
       }
     ],
     "breakpoints": [

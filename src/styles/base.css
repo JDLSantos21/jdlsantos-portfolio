@@ -7,6 +7,11 @@ html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; sc
 html.lenis { scroll-behavior: auto; }
 body { position: relative; isolation: isolate; margin: 0; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 body::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: min(1100px, 110svh); pointer-events: none; background: radial-gradient(ellipse 48% 62% at -12% 16%, var(--ambient-left), transparent), radial-gradient(ellipse 48% 64% at 112% 38%, var(--ambient-right), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  body::before { transform-origin: center top; animation: ambient-drift 16s ease-in-out infinite alternate; }
+}
+html[data-motion-paused] body::before, html[data-ambient-hidden] body::before { animation-play-state: paused; }
+@keyframes ambient-drift { from { transform: scale(1); opacity: 1; } to { transform: scale(.985, .97); opacity: .92; } }
 button, input, textarea, select { font: inherit; }
 button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 button, a { touch-action: manipulation; }

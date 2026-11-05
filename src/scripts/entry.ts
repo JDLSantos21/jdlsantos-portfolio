@@ -38,14 +38,10 @@ export function setupEntry(signal: AbortSignal) {
     const skipHadFocus = screen?.contains(document.activeElement);
     const from = signature?.getBoundingClientRect();
     const destination = logo?.getBoundingClientRect();
-    const lettering = Array.from(signature?.querySelectorAll<HTMLElement>('[data-entry-glyph], [data-entry-dot]') ?? []);
-    const restingTransforms = lettering.map(element => getComputedStyle(element).transform);
     root.dataset.entry = 'opening';
     // A circular aperture reveals the real rendered page, not a snapshot of it.
     context.add(() => {
       animation = gsap.timeline({ onComplete: () => { release(); if (skipHadFocus) document.querySelector<HTMLElement>('.hero-contact')?.focus({ preventScroll: true }); } });
-      lettering.forEach((element, index) => gsap.set(element, { transform: restingTransforms[index] }));
-      animation.to(lettering, { x: 0, y: 0, rotation: 0, duration: .24, ease: 'power2.out', clearProps: 'transform' }, 0);
       if (signature && from?.width && destination?.width) {
         gsap.set(signature, { transformOrigin: 'top left' });
         animation.to(signature, {
