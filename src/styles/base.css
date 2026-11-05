@@ -39,8 +39,8 @@ main:focus { outline: none; }
 .text-link { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; font-weight: 500; }
 .text-link:hover { color: var(--accent); }
 .text-link .arrow { width: 18px; }
-.skip-link { position: fixed; z-index: 100; top: 1rem; left: 1rem; padding: 1rem 1.5rem; background: var(--ink); color: var(--canvas); transform: translateY(-200%); }
-.skip-link:focus { transform: translateY(0); }
+.skip-link { position: fixed; z-index: 100; top: 1rem; left: 1rem; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; background: transparent; color: var(--canvas); pointer-events: none; }
+.skip-link:focus { width: auto; height: auto; padding: 1rem 1.5rem; overflow: visible; clip-path: none; opacity: 1; background: var(--ink); pointer-events: auto; }
 .action { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: 1rem 1.4rem; min-height: 54px; border-radius: var(--radius-control); font-size: 1rem; font-weight: 500; }
 .action--primary { background: var(--accent); color: var(--on-accent); }
 .action--secondary { background: var(--surface); color: var(--ink); }

@@ -345,8 +345,8 @@
       },
       {
         "name": "entry-halo-breathe",
-        "value": "3.6s per direction / alternate",
-        "purpose": "A continuous vertical neon halo next to the still monogram; fades on readiness without resetting its visible pulse."
+        "value": "1.8s per direction / alternate",
+        "purpose": "Horizontal light centered 24px below the still monogram; fixed line dimensions, opacity and diffuse vertical spread breathe smoothly, fading without a visible reset on readiness."
       },
       {
         "name": "ambient-drift",
@@ -357,6 +357,11 @@
         "name": "entry-ambient-breathe",
         "value": "12s per direction / alternate",
         "purpose": "Small scale and intensity variation of the existing entry light; stops when the screen closes."
+      },
+      {
+        "name": "entry-minimum-visible",
+        "value": "600ms concurrent minimum",
+        "purpose": "Measured from the initial inline boot, overlapping fonts and avatar loading. Slow loads receive no extra wait; skip and reduced motion bypass it. Entry covers the dynamic mobile viewport; underlying content retains geometry but is visually hidden until the opening starts."
       }
     ],
     "breakpoints": [

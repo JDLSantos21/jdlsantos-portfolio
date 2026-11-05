@@ -22,10 +22,12 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || scrollY > 0) return;
     const root = document.documentElement;
     root.dataset.entry = 'pending';
+    root.dataset.entryStarted = String(performance.now());
     document.querySelector('[data-entry-screen]').hidden = false;
     // An independent escape hatch also works if the application bundle fails.
     const release = () => {
       delete root.dataset.entry;
+      delete root.dataset.entryStarted;
       document.querySelector('[data-entry-screen]')?.setAttribute('hidden', '');
       document.querySelectorAll('[data-entry-inert]').forEach(element => { element.inert = false; element.removeAttribute('data-entry-inert'); });
       document.dispatchEvent(new Event('entry:escape'));

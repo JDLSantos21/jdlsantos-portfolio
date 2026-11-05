@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { getEntryMinimumRemaining } from '../lib/entry';
 
 let visited = false;
 
@@ -12,28 +13,38 @@ export function setupEntry(signal: AbortSignal) {
   const logo = document.querySelector<HTMLElement>('[data-entry-logo]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const active = !visited && !!screen && !!hero && root.dataset.entry === 'pending' && !reduced.matches;
+  const now = performance.now();
+  const bootTime = Number(root.dataset.entryStarted);
+  const startedAt = Number.isFinite(bootTime) && bootTime >= 0 && bootTime <= now ? bootTime : now;
   visited = true;
   let ended = false;
   let fallback = false;
   let fontsReady = document.fonts.status === 'loaded';
   let animation: gsap.core.Timeline | undefined;
   let timer = 0;
+  let minimumTimer = 0;
   const observer = new MutationObserver(check);
   const context = gsap.context(() => {});
   const blocked: HTMLElement[] = [];
 
   function release() {
     delete root.dataset.entry;
+    delete root.dataset.entryStarted;
     blocked.forEach(element => { element.inert = false; element.removeAttribute('data-entry-inert'); });
     if (screen) screen.hidden = true;
     document.dispatchEvent(new Event('entry:complete'));
   }
+  function stopWaiting() {
+    clearTimeout(timer);
+    clearTimeout(minimumTimer);
+    minimumTimer = 0;
+    observer.disconnect();
+  }
   function finish(immediate = false) {
-    if (immediate) { ended = true; clearTimeout(timer); observer.disconnect(); animation?.kill(); context.revert(); release(); return; }
+    if (immediate) { ended = true; stopWaiting(); animation?.kill(); context.revert(); release(); return; }
     if (ended) return;
     ended = true;
-    clearTimeout(timer);
-    observer.disconnect();
+    stopWaiting();
     if (!active || immediate || reduced.matches || signal.aborted) { animation?.kill(); context.revert(); release(); return; }
     const skipHadFocus = screen?.contains(document.activeElement);
     const from = signature?.getBoundingClientRect();
@@ -57,7 +68,10 @@ export function setupEntry(signal: AbortSignal) {
     });
   }
   function check() {
-    if (fontsReady && (stage?.dataset.renderer === 'webgl' || fallback)) finish();
+    if (ended || signal.aborted || !fontsReady || !(stage?.dataset.renderer === 'webgl' || fallback)) return;
+    const remaining = getEntryMinimumRemaining(startedAt, performance.now());
+    if (remaining === 0) finish();
+    else if (!minimumTimer) minimumTimer = window.setTimeout(() => { minimumTimer = 0; check(); }, remaining);
   }
   if (active) {
     document.querySelectorAll<HTMLElement>('.site-header, main, .site-footer').forEach(element => {
@@ -77,7 +91,7 @@ export function setupEntry(signal: AbortSignal) {
   reduced.addEventListener('change', () => { if (reduced.matches) finish(true); }, { signal });
   window.addEventListener('resize', () => { if (root.dataset.entry === 'opening') finish(true); }, { signal });
   document.addEventListener('visibilitychange', () => { screen?.toggleAttribute('data-paused', document.hidden); }, { signal });
-  const cleanup = () => { clearTimeout(timer); observer.disconnect(); animation?.kill(); context.revert(); release(); };
+  const cleanup = () => { ended = true; stopWaiting(); animation?.kill(); context.revert(); release(); };
   signal.addEventListener('abort', cleanup, { once: true });
   return { fallback: () => { fallback = true; check(); }, cleanup, active };
 }
