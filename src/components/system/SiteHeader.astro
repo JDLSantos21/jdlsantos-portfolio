@@ -5,7 +5,7 @@ const links = [{href: '/projects', label: 'Proyectos'}, {href: '/about', label: 
 const active = (href: string) => Astro.url.pathname.startsWith(href);
 ---
 <header class="site-header wrap" transition:animate="none">
-  <a class="wordmark" href="/" aria-label="JDLSantos, inicio">jds<span aria-hidden="true">.</span></a>
+  <a class="wordmark" href="/" aria-label="JDLSantos, inicio"><span data-entry-logo>jds<span aria-hidden="true">.</span></span></a>
   <nav class="desktop-nav" aria-label="Principal">
     {links.map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}</a>)}
   </nav>

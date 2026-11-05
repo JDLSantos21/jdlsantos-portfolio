@@ -163,3 +163,18 @@ GLB final: 48 040 triángulos, 1 130 924 bytes, una llamada de dibujo. Las 26 pr
 - Movimiento reducido omite la pantalla y la animación espacial. La secuencia completa ocurre solo al entrar al documento; volver al inicio mediante ClientRouter conserva las transiciones de navegación. Observer, temporizadores, tweens y atributos inert se limpian al salir. La rueda no activa Lenis durante la presentación.
 - Compilación de 11 páginas y check:output correctos; 29 pruebas existentes correctas. Se conservan los 11 hints previos y el aviso del chunk diferido de Three.js. Inspección real CUA en 1440 × 1000 y 390 × 844: apertura, salida manual y navegación inicio → sobre mí → inicio sin errores de consola ni desbordamiento horizontal. Sin prueba en teléfono físico ni simulación de red lenta.
 - Capturas secuenciales reales en `.impeccable/review/entry-frame-*.jpg`, vistas móviles `entry-mobile*.jpg` y GIF de revisión `portfolio-entry-preview.gif`. Preview compilado expuesto en `0.0.0.0:4321`, HTTP 200 por Wi-Fi.
+
+### Carga visible y recorrido del monograma al header
+
+- Push solicitado completado: `master` remoto actualizado de `fdd8448` a `e513609`. La variante posterior se desarrolla en `codex/entry-logo-handoff` para revisión.
+- Línea indeterminada bajo el monograma y texto Preparando el retrato. El barrido CSS de 1250 ms solo existe durante la espera y se pausa al ocultar el documento; no simula un porcentaje de descarga.
+- El monograma viaja durante 1050 ms hasta las coordenadas y dimensiones del lettering real del header. Tracking compartido -0,04em y peso 750; traslado y escala mediante transform. El lettering del header se revela al entregar la animación. Saltar, abortar o redimensionar durante el recorrido restablece la interfaz.
+- Build y check:output correctos. Inspección CUA con capturas secuenciales reales: 1440 × 1000 y 390 × 844, sin errores de consola ni desbordamiento. Encaje final de escritorio en x=72,5/y=34, ancho=58,22 px; móvil x=20/y=24, ancho=51,77 px. Salida manual sin atributos inert pendientes y con logo visible. Permanecen los hints y el aviso de Three.js previos.
+- Artefactos `.impeccable/review/handoff-*.jpg`, `handoff-mobile-*.jpg` y `logo-handoff-preview.gif`. La variante está disponible en el preview local, sin publicar todavía sus cambios de código.
+
+### Espera integrada en la firma
+
+- El propietario rechazó el barrido por parecerle corriente. Se elimina la barra y su etiqueta visible; la propia puntuación menta recorre j, d y s, que responden con pequeños desplazamientos. Ciclo de 2400 ms, solo durante la espera y pausado con documento oculto. El estado accesible se conserva.
+- Al estar listo el avatar, se capturan las transformaciones CSS actuales de las letras y el punto. GSAP las lleva a reposo en 240 ms mientras empieza el recorrido al header, evitando un salto al interrumpir el ciclo. No se alarga la espera para completar una vuelta.
+- Compilación correcta de 11 páginas. Inspección CUA en escritorio y móvil, sin errores de consola ni desbordamiento, con respuesta del GLB retrasada 2000 ms mediante un servidor local exclusivo de QA. La aplicación compilada y su límite de espera permanecen sin retardo artificial. Salida automática de escritorio y botón Entrar ahora verificados sin atributos inert pendientes.
+- Secuencias reales `.impeccable/review/signature-*.jpg`, `signature-mobile-*.jpg` y `signature-loading-preview.gif`. Servidor de simulación temporal cerrado al finalizar; preview normal en `0.0.0.0:4321`.

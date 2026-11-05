@@ -45,8 +45,9 @@ main:focus { outline: none; }
 .action:active { transform: scale(.98); }
 .action[aria-disabled='true'] { opacity: .55; pointer-events: none; }
 .site-header { height: 104px; display: flex; align-items: center; gap: var(--space-8); }
-.wordmark { font-size: 2.25rem; font-weight: 750; letter-spacing: -.075em; line-height: 1; min-width: 70px; }
+.wordmark { font-size: 2.25rem; font-weight: 750; letter-spacing: -.04em; line-height: 1; min-width: 70px; }
 .wordmark span { color: var(--accent); }
+.wordmark > [data-entry-logo] { display: inline-block; color: inherit; }
 .desktop-nav { display: flex; margin-left: auto; gap: var(--space-8); align-items: center; }
 .desktop-nav a { min-height: 44px; display: flex; align-items: center; gap: .65rem; font-size: 1rem; }
 .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { color: var(--accent); }

@@ -337,6 +337,16 @@
         "name": "initial-hero-sequence",
         "value": "650ms power3.out / 80ms stagger",
         "purpose": "Greeting, name, summary and contact enter together behind the aperture; portrait settles over 900ms."
+      },
+      {
+        "name": "entry-wordmark-handoff",
+        "value": "1050ms power3.inOut",
+        "purpose": "Center monogram moves and scales into measured header lettering; immediate restoration on skip, abort or resize."
+      },
+      {
+        "name": "entry-signature-wait",
+        "value": "2400ms cycle / 240ms settle",
+        "purpose": "The mint punctuation travels across its own letters while waiting, then smoothly settles from its current position before the header handoff; no artificial delay, hidden-document pause and reduced-motion bypass."
       }
     ],
     "breakpoints": [
