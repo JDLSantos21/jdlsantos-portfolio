@@ -294,6 +294,12 @@ Lenis smooths mouse-wheel inertia and synchronizes ScrollTrigger updates. Touch 
 
 Content and source precedence are recorded in `docs/journey-sources.md`. Do not infer bank responsibilities, impact statistics or a graduation ceremony date. The university event records academic completion in December 2024.
 
+### Initial home entrance
+
+A single full-screen entrance disguises the initial portrait load with the existing jds. monogram, canvas and a restrained accent light. An SVG aperture opens from the viewport center over 850ms, exposing the actual page. The portrait settles from 96% scale; greeting, name, summary and contact arrive in a compact 80ms stagger. Keep this as the focal sequence, coordinated with GSAP already in the project.
+
+Wait for the avatar's first rendered WebGL frame and the fonts, with a 3200ms maximum wait before revealing the still fallback. Entrar ahora skips immediately. A separate 6000ms inline escape releases the page even if the application bundle fails. Normal HTML is visible without JavaScript. Reduced motion bypasses the screen and spatial entrance. Internal navigation does not replay the full-screen sequence; route cleanup restores all styles and interaction. Reserve the scrollbar gutter while the page is locked to avoid a horizontal shift.
+
 ### Expressive portrait
 
 **Pinned character style:** Keep the soft, clearly illustrated 3D avatar language of the original portrait: expressive brown eyes, a small closed-mouth smile, smooth skin and modeled curly hair. The owner's photographs guide likeness and proportions. Do not turn this into a photographic face, scan aesthetic or skin-texture study. This preference was confirmed by the owner after reviewing the previous reconstruction.

@@ -4,6 +4,7 @@ import 'lenis/dist/lenis.css';
 import '@/styles/base.css';
 import SiteHeader from '@/components/system/SiteHeader.astro';
 import SiteFooter from '@/components/system/SiteFooter.astro';
+import Entry from '@/components/system/Entry.astro';
 import { ClientRouter } from 'astro:transitions';
 interface Props { title: string; description?: string; image?: string; type?: string; showHeader?: boolean; }
 const { title, description = 'Soy Jose Armando De Los Santos. Desarrollo productos web, aplicaciones móviles y sistemas backend con atención al detalle.', image = '/assets/profile.webp', type = 'website' } = Astro.props;
@@ -24,6 +25,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Jos
     <ClientRouter />
   </head>
   <body>
+    {Astro.url.pathname === '/' && <Entry />}
     <a href="#main" class="skip-link">Saltar al contenido</a><SiteHeader /><noscript><nav class="wrap noscript-nav" aria-label="Navegación sin JavaScript"><a href="/projects">Proyectos</a><a href="/about">Sobre mí</a><a href="/contact">Contacto</a></nav></noscript><slot /><SiteFooter />
     <script>import { setupSite } from '@/scripts/site'; document.addEventListener('astro:page-load', setupSite);</script>
   </body>

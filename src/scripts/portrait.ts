@@ -8,7 +8,7 @@ async function loadScene(stage: HTMLElement, signal: AbortSignal) {
 }
 
 /** Lazy progressive enhancement; a still portrait remains if WebGL is unavailable. */
-export function setupPortrait(signal: AbortSignal, createScene = loadScene) {
+export function setupPortrait(signal: AbortSignal, createScene = loadScene, onFallback = () => {}) {
   const stage = document.querySelector<HTMLElement>('[data-portrait-stage]');
   if (!stage) return () => {};
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,7 +34,7 @@ export function setupPortrait(signal: AbortSignal, createScene = loadScene) {
       scene.setReducedMotion(reduced.matches);
       scene.setInputMode(inputMode);
       if (pointer && inputMode === 'pointer') scene.point(pointer.x, pointer.y);
-    } catch { /* Keep the accessible smiling image if loading or WebGL fails. */ }
+    } catch { if (!signal.aborted) onFallback(); /* Keep the accessible smiling image if loading or WebGL fails. */ }
   }
   const preload = new IntersectionObserver(entries => {
     if (entries[0]?.isIntersecting) void start();

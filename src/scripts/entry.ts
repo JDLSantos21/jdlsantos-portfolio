@@ -1,0 +1,70 @@
+import gsap from 'gsap';
+
+let visited = false;
+
+/** One focal entrance per document; internal navigation keeps its own transitions. */
+export function setupEntry(signal: AbortSignal) {
+  const root = document.documentElement;
+  const screen = document.querySelector<HTMLElement>('[data-entry-screen]');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const stage = hero?.querySelector<HTMLElement>('[data-portrait-stage]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const active = !visited && !!screen && !!hero && root.dataset.entry === 'pending' && !reduced.matches;
+  visited = true;
+  let ended = false;
+  let fallback = false;
+  let fontsReady = document.fonts.status === 'loaded';
+  let animation: gsap.core.Timeline | undefined;
+  let timer = 0;
+  const observer = new MutationObserver(check);
+  const context = gsap.context(() => {});
+  const blocked: HTMLElement[] = [];
+
+  function release() {
+    delete root.dataset.entry;
+    blocked.forEach(element => { element.inert = false; element.removeAttribute('data-entry-inert'); });
+    if (screen) screen.hidden = true;
+    document.dispatchEvent(new Event('entry:complete'));
+  }
+  function finish(immediate = false) {
+    if (immediate) { ended = true; clearTimeout(timer); observer.disconnect(); animation?.kill(); context.revert(); release(); return; }
+    if (ended) return;
+    ended = true;
+    clearTimeout(timer);
+    observer.disconnect();
+    if (!active || immediate || reduced.matches || signal.aborted) { animation?.kill(); context.revert(); release(); return; }
+    const skipHadFocus = screen?.contains(document.activeElement);
+    root.dataset.entry = 'opening';
+    // A circular aperture reveals the real rendered page, not a snapshot of it.
+    context.add(() => {
+      animation = gsap.timeline({ onComplete: () => { release(); if (skipHadFocus) document.querySelector<HTMLElement>('.hero-contact')?.focus({ preventScroll: true }); } });
+      animation.to('[data-entry-signature]', { opacity: 0, scale: 1.08, y: -10, duration: .24, ease: 'power2.in' }, 0)
+        .to('[data-entry-skip]', { opacity: 0, duration: .15 }, 0)
+        .to('[data-entry-aperture]', { attr: { r: Math.hypot(innerWidth, innerHeight) }, duration: .85, ease: 'power3.inOut' }, .12)
+        .to('.hero .portrait-stage', { opacity: 1, scale: 1, y: 0, duration: .9, ease: 'power3.out', clearProps: 'opacity,transform' }, .2)
+        .to('.hero-greeting, .hero-name, .hero-intro, .hero-contact', { opacity: 1, y: 0, duration: .65, stagger: .08, ease: 'power3.out', clearProps: 'opacity,transform' }, .34);
+    });
+  }
+  function check() {
+    if (fontsReady && (stage?.dataset.renderer === 'webgl' || fallback)) finish();
+  }
+  if (active) {
+    document.querySelectorAll<HTMLElement>('.site-header, main, .site-footer').forEach(element => {
+      if (!element.inert) { element.inert = true; element.setAttribute('data-entry-inert', ''); blocked.push(element); }
+    });
+    context.add(() => {
+      gsap.set('.hero .portrait-stage', { opacity: 0, scale: .96, y: 12 });
+      gsap.set('.hero-greeting, .hero-name, .hero-intro, .hero-contact', { opacity: 0, y: 16 });
+    });
+    if (stage) observer.observe(stage, { attributes: true, attributeFilter: ['data-renderer'] });
+    // Cap the wait on slow devices; the existing portrait remains a useful fallback.
+    timer = window.setTimeout(() => finish(), 3200);
+    check();
+    void document.fonts.ready.then(() => { fontsReady = true; if (!signal.aborted) check(); });
+  } else release();
+  document.addEventListener('entry:escape', () => finish(true), { signal });
+  reduced.addEventListener('change', () => { if (reduced.matches) finish(true); }, { signal });
+  const cleanup = () => { clearTimeout(timer); observer.disconnect(); animation?.kill(); context.revert(); release(); };
+  signal.addEventListener('abort', cleanup, { once: true });
+  return { fallback: () => { fallback = true; check(); }, cleanup, active };
+}

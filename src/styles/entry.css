@@ -1,0 +1,12 @@
+.entry-screen { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; overflow: hidden; }
+.entry-surface { position: absolute; inset: 0; }
+.entry-signature { position: relative; font-size: clamp(4rem, 10vw, 6rem); font-weight: 750; line-height: 1; letter-spacing: -.04em; }
+.entry-signature span { color: var(--accent); }
+.entry-skip { position: absolute; bottom: max(2rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); padding: 0 .75rem; border: 0; background: transparent; color: var(--muted); font-size: var(--text-small); }
+.entry-skip:hover { color: var(--ink); }
+html[data-entry] { overflow: hidden; scrollbar-gutter: stable; }
+html[data-entry] .hero { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .entry-screen { display: none; }
+  html[data-entry] { overflow: auto; }
+}

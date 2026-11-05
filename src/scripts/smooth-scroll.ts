@@ -51,7 +51,7 @@ export function setupSmoothScroll(
       lerp: .1,
       stopInertiaOnNavigate: true,
       anchors: { onStart: requestFrame },
-      prevent: node => node.matches('dialog, textarea, pre, [data-lenis-prevent]'),
+      prevent: node => document.documentElement.hasAttribute('data-entry') || node.matches('dialog, textarea, pre, [data-lenis-prevent]'),
     });
     engine.on('virtual-scroll', requestFrame);
     engine.on('scroll', () => {

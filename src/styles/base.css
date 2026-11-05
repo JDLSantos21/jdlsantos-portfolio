@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './journey.css';
+@import './entry.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; scroll-padding-top: 2rem; scrollbar-color: var(--muted) var(--canvas); }

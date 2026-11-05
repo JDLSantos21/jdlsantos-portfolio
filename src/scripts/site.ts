@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { setupPortrait } from './portrait';
 import { setupJourney } from './journey';
 import { setupSmoothScroll } from './smooth-scroll';
+import { setupEntry } from './entry';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,7 +84,8 @@ export function setupSite() {
     window.addEventListener('popstate', () => filterProjects(), { signal });
   }
 
-  const cleanupPortrait = setupPortrait(signal);
+  const entry = setupEntry(signal);
+  const cleanupPortrait = setupPortrait(signal, undefined, entry.fallback);
   const cleanupJourney = setupJourney(signal);
   const reveals = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -94,7 +96,7 @@ export function setupSite() {
   }, { threshold: .12 });
   document.querySelectorAll('.project-visual, .approach-list > div, .about-image').forEach(element => reveals.observe(element));
   const context = gsap.context(() => {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || entry.active) return;
     const title = document.querySelector('.hero h1');
     if (title) gsap.fromTo(title, { y: 22 }, { y: 0, duration: .85, ease: 'power3.out' });
     const heroPortrait = document.querySelector('.hero .portrait-stage');
@@ -105,6 +107,7 @@ export function setupSite() {
     controller.abort();
     cleanupSmoothScroll();
     cleanupPortrait();
+    entry.cleanup();
     cleanupJourney();
     reveals.disconnect();
     document.querySelectorAll('.project-visual, .approach-list > div, .about-image').forEach(element => gsap.killTweensOf(element));

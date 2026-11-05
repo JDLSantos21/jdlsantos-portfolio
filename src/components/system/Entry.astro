@@ -1,0 +1,36 @@
+<div class="entry-screen" data-entry-screen aria-label="Entrada al portfolio" hidden>
+  <svg class="entry-surface" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <mask id="entry-aperture" maskUnits="userSpaceOnUse">
+        <rect width="100%" height="100%" fill="white" />
+        <circle data-entry-aperture cx="50%" cy="50%" r="0" fill="black" />
+      </mask>
+      <radialGradient id="entry-light"><stop stop-color="var(--accent)" stop-opacity=".12" /><stop offset="1" stop-color="var(--canvas)" stop-opacity="0" /></radialGradient>
+    </defs>
+    <g mask="url(#entry-aperture)">
+      <rect width="100%" height="100%" fill="var(--canvas)" />
+      <ellipse cx="50%" cy="50%" rx="65%" ry="75%" fill="url(#entry-light)" />
+    </g>
+  </svg>
+  <div class="entry-signature" data-entry-signature aria-hidden="true">jds<span>.</span></div>
+  <button class="entry-skip text-link" data-entry-skip type="button">Entrar ahora</button>
+  <span class="sr-only" role="status">Preparando el retrato de Jose.</span>
+</div>
+<script is:inline>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || scrollY > 0) return;
+    const root = document.documentElement;
+    root.dataset.entry = 'pending';
+    document.querySelector('[data-entry-screen]').hidden = false;
+    // An independent escape hatch also works if the application bundle fails.
+    const release = () => {
+      delete root.dataset.entry;
+      document.querySelector('[data-entry-screen]')?.setAttribute('hidden', '');
+      document.querySelectorAll('[data-entry-inert]').forEach(element => { element.inert = false; element.removeAttribute('data-entry-inert'); });
+      document.dispatchEvent(new Event('entry:escape'));
+    };
+    const timer = setTimeout(release, 6000);
+    document.querySelector('[data-entry-skip]').addEventListener('click', release, { once: true });
+    document.addEventListener('entry:complete', () => clearTimeout(timer), { once: true });
+  })();
+</script>

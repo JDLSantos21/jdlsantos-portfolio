@@ -327,6 +327,16 @@
         "name": "journey-reading-progress",
         "value": "0.45s scrub",
         "purpose": "Reversible neon timeline with a fixed-width segment growing vertically from 48px to 192px; static with reduced motion."
+      },
+      {
+        "name": "initial-entry-aperture",
+        "value": "850ms power3.inOut",
+        "purpose": "One initial home reveal after the first WebGL frame and fonts; capped wait, immediate skip and reduced-motion bypass."
+      },
+      {
+        "name": "initial-hero-sequence",
+        "value": "650ms power3.out / 80ms stagger",
+        "purpose": "Greeting, name, summary and contact enter together behind the aperture; portrait settles over 900ms."
       }
     ],
     "breakpoints": [
