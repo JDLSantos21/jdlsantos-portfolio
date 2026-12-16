@@ -1,0 +1,29 @@
+.technology-ribbon { margin-bottom: clamp(3.5rem, 6vw, 5rem); }
+.technology-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.technology-heading p { font-size: 1rem; color: var(--muted); }
+.technology-window { overflow-x: auto; padding-block: .5rem; mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); }
+.technology-ribbon[data-enhanced] .technology-window { overflow: hidden; }
+.technology-track { display: flex; width: 100%; }
+.technology-group { display: flex; flex: none; flex-wrap: wrap; width: 100%; gap: .875rem; list-style: none; padding: 0; margin: 0; }
+.technology-ribbon[data-enhanced] .technology-track { width: max-content; }
+.technology-ribbon[data-enhanced] .technology-group { flex-wrap: nowrap; width: auto; padding-right: .875rem; }
+.technology-tile { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .75rem; width: 142px; height: 100px; border-radius: .875rem; background: linear-gradient(135deg, color-mix(in srgb, var(--surface-raised) 72%, transparent), color-mix(in srgb, var(--accent-soft) 44%, transparent)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.technology-tile span { font-size: .875rem; font-weight: 500; }
+.technology-tile svg { width: 28px; height: 28px; }
+.technology-group[aria-hidden] { display: none; }
+.technology-ribbon[data-enhanced] .technology-group[aria-hidden] { display: flex; }
+@media (prefers-reduced-motion: no-preference) {
+  .technology-ribbon[data-enhanced] .technology-track { animation: technology-drift 48s linear infinite; animation-play-state: paused; }
+  .technology-ribbon[data-running='true'] .technology-track { animation-play-state: running; }
+  .technology-ribbon:hover .technology-track, .technology-ribbon:focus-within .technology-track { animation-play-state: paused; }
+}
+@keyframes technology-drift { to { transform: translateX(-50%); } }
+
+@media (max-width:700px) { .technology-tile { width:124px; height:92px; } .technology-heading p { max-width:23ch; } }
+@media (prefers-reduced-motion:reduce) {
+ .technology-window { mask-image:none; overflow:visible; }
+ .technology-ribbon[data-enhanced] .technology-track { width:100%; }
+ .technology-ribbon[data-enhanced] .technology-group { flex-wrap:wrap; padding:0; width:100%; }
+ .technology-tile { flex:1 0 124px; }
+ .technology-ribbon[data-enhanced] .technology-group[aria-hidden] { display:none; }
+}

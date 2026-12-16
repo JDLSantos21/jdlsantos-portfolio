@@ -1,0 +1,13 @@
+---
+import { Icon } from 'astro-icon/components';
+import { skillsData, type SkillName } from '@/data/skills';
+const technologies: SkillName[] = ['TypeScript', 'React', 'React Native', 'Expo', 'Node.js', 'PostgreSQL', 'Docker', 'Tauri', 'Astro', 'Git'];
+---
+<div class="technology-ribbon" data-technology-ribbon data-running="false">
+  <div class="technology-heading"><p>Tecnologías con las que construyo.</p></div>
+  <div class="technology-window">
+    <div class="technology-track">
+      {[false, true].map(duplicate => <ul class="technology-group" aria-label={duplicate ? undefined : 'Tecnologías'} aria-hidden={duplicate ? 'true' : undefined}>{technologies.map(name => <li class="technology-tile"><Icon name={name === 'Expo' ? 'simple-icons:expo' : skillsData[name].icon} width="28" height="28" aria-hidden="true" /><span>{name}</span></li>)}</ul>)}
+    </div>
+  </div>
+</div>

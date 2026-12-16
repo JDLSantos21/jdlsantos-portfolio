@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-04T02:45:57.266846+00:00",
+  "generatedAt": "2026-11-07T03:21:24.875Z",
   "title": "Design System: JDLSantos",
   "extensions": {
     "colorMeta": {
@@ -269,6 +269,18 @@
       "action": {
         "displayName": "Action",
         "purpose": "Medium-weight action link labels."
+      },
+      "project-heading": {
+        "displayName": "Project Display",
+        "purpose": "Bricolage Grotesque home project heading; Archivo remains the shared interface voice."
+      },
+      "project-heading-compact": {
+        "displayName": "Compact Project Display",
+        "purpose": "Home project heading at 900px and below."
+      },
+      "project-dialog-heading": {
+        "displayName": "Project Dialog Title",
+        "purpose": "Bricolage Grotesque names inside project detail dialogs; body and actions retain Archivo."
       }
     },
     "shadows": [],
@@ -362,6 +374,46 @@
         "name": "entry-minimum-visible",
         "value": "600ms concurrent minimum",
         "purpose": "Measured from the initial inline boot, overlapping fonts and avatar loading. Slow loads receive no extra wait; skip and reduced motion bypass it. Entry covers the dynamic mobile viewport; underlying content retains geometry but is visually hidden until the opening starts."
+      },
+      {
+        "name": "technology-ribbon-drift",
+        "value": "48s linear infinite",
+        "purpose": "CSS track pauses offscreen, hidden, hovered or focused. No manual playback control. No JavaScript and reduced motion retain a static wrapping list; duplicate logos are hidden from assistive technology."
+      },
+      {
+        "name": "project-layer-passage",
+        "value": "1s scrub / top bottom to bottom top",
+        "purpose": "Orbit rotationY -16 to 16 and y34 to -24; spread .65 to 1.3 to .85. No pinning; reduced motion skips and route cleanup reverts the context."
+      },
+      {
+        "name": "project-heading-reveal",
+        "value": ".8s scrub / top 85% to top 28%",
+        "purpose": "Two Bricolage heading lines rise from yPercent45 and .2 opacity with .12s stagger. Base HTML is visible; reduced motion skips."
+      },
+      {
+        "name": "project-layer-selection",
+        "value": ".65s hover lift / .8s promotion / .45s summary",
+        "purpose": "Fine-pointer hover and focus update the summary without reordering. Hover adds 12px local depth and restores it on leave. Category buttons or opening a project promote it to the front with 86px depth steps, 70px at 500px and below. Reduced motion updates immediately."
+      },
+      {
+        "name": "project-pointer-tilt",
+        "value": "1.2s power3.out",
+        "purpose": "Fine-pointer rotation responds across the project section and resets on leave; ignored while a dialog is active and skipped with reduced motion."
+      },
+      {
+        "name": "project-ambient-loops",
+        "value": "9s linear signal / 9s alternate aura",
+        "purpose": "Stroke signal and aura layer pause offscreen or in a hidden document; absent with reduced motion."
+      },
+      {
+        "name": "project-dialog-open",
+        "value": ".8s power3.out card / .65s backdrop",
+        "purpose": "Measured source plane supplies opening position and scale; X/Z rotation settles to zero. Dialog temporarily owns the shared project transition name. Reduced motion opens immediately."
+      },
+      {
+        "name": "project-dialog-close",
+        "value": ".5s power2.inOut card / .4s backdrop",
+        "purpose": "Escape, backdrop or close button animate toward the source, then close the native dialog and restore invoking focus. Reduced motion and route abort close immediately; abort skips focus restoration."
       }
     ],
     "breakpoints": [
@@ -376,6 +428,14 @@
       {
         "name": "mobile-max",
         "value": "700px"
+      },
+      {
+        "name": "project-explorer-stack-max",
+        "value": "900px"
+      },
+      {
+        "name": "project-plane-compact-max",
+        "value": "500px"
       }
     ]
   },
@@ -455,14 +515,37 @@
       "description": "Single hero action with text styling, a mint underline and a 44px touch target.",
       "html": "<a class=\"ds-hero-contact\" href=\"mailto:JDLSantos21@hotmail.com\">Contáctame</a>",
       "css": ".ds-hero-contact{display:inline-flex;align-items:center;min-height:44px;font:500 1rem var(--font-body);color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.45em}.ds-hero-contact:hover{color:var(--accent)}.ds-hero-contact:focus-visible{outline:2px solid var(--focus);outline-offset:5px}"
+    },
+    {
+      "name": "Technology Glass Tiles",
+      "kind": "custom",
+      "description": "Static specimen of the owner-requested glass ribbon. The live ten-logo track loops for 48s with visibility, hover, focus and reduced-motion guards; no manual playback control.",
+      "html": "<div class=\"ds-technologies\"><p>Tecnologías con las que construyo.</p><ul class=\"ds-technology-list\" aria-label=\"Tecnologías\"><li class=\"ds-technology-tile\"><svg viewBox=\"0 0 32 32\" width=\"28\" height=\"28\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 0h32v32H0z\"/><text x=\"6\" y=\"25\" fill=\"var(--canvas)\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\">TS</text></svg><span>TypeScript</span></li><li class=\"ds-technology-tile\"><svg viewBox=\"-16 -16 32 32\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><ellipse rx=\"14\" ry=\"5.5\"/><ellipse rx=\"14\" ry=\"5.5\" transform=\"rotate(60)\"/><ellipse rx=\"14\" ry=\"5.5\" transform=\"rotate(120)\"/><circle r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/></svg><span>React</span></li></ul></div>",
+      "css": ".ds-technologies{font-family:var(--font-body);color:var(--ink)}.ds-technologies>p{color:var(--muted);font-size:1rem;margin:0 0 1rem}.ds-technology-list{display:flex;flex-wrap:wrap;gap:.875rem;list-style:none;padding:.5rem 0;margin:0;mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent)}.ds-technology-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;width:142px;height:100px;border-radius:.875rem;background:linear-gradient(135deg,color-mix(in srgb,var(--surface-raised) 72%,transparent),color-mix(in srgb,var(--accent-soft) 44%,transparent));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.ds-technology-tile span{font-size:.875rem;font-weight:500}@media(max-width:700px){.ds-technology-tile{width:124px;height:92px}}@media(prefers-reduced-motion:reduce){.ds-technology-list{mask-image:none}.ds-technology-tile{flex:1 0 124px}}"
+    },
+    {
+      "name": "Home Project Layers",
+      "kind": "custom",
+      "refersTo": "project-layer",
+      "description": "Static structural specimen with inline schematic media; the live Astro explorer uses existing Campus/Agua Lily screenshots, summary selection on hover/focus without reordering, a 12px hover lift, category/open promotion and native project dialogs. Primary mouse pointerdown opens a plane immediately; keyboard/touch use click. Anchors retain direct case destinations without JavaScript.",
+      "html": "<section class=\"ds-projects\" aria-labelledby=\"ds-project-title\"><h2 id=\"ds-project-title\">Mi historia,<br>en c&#243;digo.</h2><div class=\"ds-stage\"><div class=\"ds-object\"><a class=\"ds-plane ds-plane-back\" href=\"/projects/erp-clean-architecture-api\" aria-label=\"Ver proyecto ERP API\"><svg viewBox=\"0 0 260 260\" fill=\"none\" aria-hidden=\"true\"><ellipse cx=\"130\" cy=\"95\" rx=\"66\" ry=\"25\"/><path d=\"M64 95v64c0 14 30 26 66 26s66-12 66-26V95M64 126c0 14 30 26 66 26s66-12 66-26\"/><ellipse cx=\"130\" cy=\"95\" rx=\"38\" ry=\"14\"/></svg><span>ERP API</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a><a class=\"ds-plane ds-plane-middle\" href=\"/projects/agualily-app\" aria-label=\"Ver proyecto Agua Lily\"><svg viewBox=\"0 0 260 260\" fill=\"none\" aria-hidden=\"true\"><rect x=\"30\" y=\"50\" width=\"200\" height=\"138\" rx=\"9\"/><path d=\"M30 78h200M80 78v110M95 102h50M95 120h110M95 138h110M95 156h90\"/></svg><span>Agua Lily</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a><a class=\"ds-plane ds-plane-front\" href=\"/projects/campus-unapec\" aria-label=\"Ver proyecto Campus UNAPEC\"><svg viewBox=\"0 0 260 260\" fill=\"none\" aria-hidden=\"true\"><rect x=\"67\" y=\"28\" width=\"54\" height=\"168\" rx=\"9\"/><rect x=\"134\" y=\"40\" width=\"54\" height=\"168\" rx=\"9\"/><path d=\"M76 66h36M76 86h30M76 106h36M143 78h36M143 98h30M143 118h36\"/></svg><span>Campus UNAPEC</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></div></div><p class=\"ds-project-summary\"><strong>Campus UNAPEC</strong><br>Reun&#237; horarios, calificaciones y servicios de mi universidad en una experiencia m&#243;vil.</p><a class=\"ds-case-link\" href=\"/projects/campus-unapec\">Explorar proyecto<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></section>",
+      "css": ".ds-projects{font-family:var(--font-body);color:var(--ink);text-align:center}.ds-projects h2{font-family:var(--font-project);font-size:clamp(3rem,5.5vw,5.5rem);font-weight:650;line-height:1.03;letter-spacing:-.035em;margin:0}.ds-stage{height:400px;position:relative;perspective:1100px}.ds-object{position:absolute;top:50%;left:50%;width:260px;height:260px;margin:-130px;transform-style:preserve-3d;transform:rotateX(54deg) rotateZ(-36deg)}.ds-plane{position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:24px;background:color-mix(in srgb,var(--canvas) 88%,transparent);backface-visibility:hidden;transform:translateZ(var(--ds-plane-depth,0px));color:var(--accent);text-decoration:none;transition:transform .8s var(--ease-out),background-color .9s var(--ease-out),border-color .9s var(--ease-out)}.ds-plane>svg:first-child{width:100%;height:100%;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.ds-plane>span{position:absolute;bottom:12px;left:18px;font-size:12px;font-weight:550}.ds-plane>svg:last-child{position:absolute;bottom:12px;right:14px;width:16px;height:16px}.ds-plane-back{--ds-plane-depth:-86px}.ds-plane-middle{--ds-plane-depth:0px}.ds-plane-front{--ds-plane-depth:86px;border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 50%,var(--canvas))}.ds-plane:hover{transform:translateZ(calc(var(--ds-plane-depth,0px) + 12px));transition-duration:.65s}.ds-plane:hover,.ds-plane:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 50%,var(--canvas))}.ds-plane:focus-visible,.ds-case-link:focus-visible{outline:2px solid var(--focus);outline-offset:5px}.ds-project-summary{max-width:43ch;margin:1.25rem auto 0;color:var(--muted);font-size:.9375rem;line-height:1.55}.ds-project-summary strong{color:var(--ink);font-size:1.125rem;font-weight:550}.ds-case-link{display:inline-flex;align-items:center;gap:.75rem;min-height:44px;margin-top:.5rem;color:var(--accent);font-size:.9375rem;text-decoration:none}.ds-case-link:hover{color:var(--ink)}.ds-case-link:active{transform:scale(.98)}@media(max-width:900px){.ds-projects h2{font-size:clamp(3rem,8vw,4.5rem)}}@media(max-width:500px){.ds-object{width:220px;height:220px;margin:-110px}.ds-plane{border-radius:20px}.ds-stage{height:330px}}@media(prefers-reduced-motion:reduce){.ds-plane,.ds-case-link{transition:none}}"
+    },
+    {
+      "name": "Project Detail Dialog",
+      "kind": "custom",
+      "refersTo": "project-dialog",
+      "description": "Static card specimen with schematic media and one stack icon. Live dialogs contain actual project media and full stack icons; native modal containment, source-origin animation, Escape/backdrop/close dismissal, focus return and route cleanup are implemented by system-bridge.ts.",
+      "html": "<section class=\"ds-dialog-specimen\" role=\"dialog\" aria-labelledby=\"ds-dialog-title\"><button class=\"ds-dialog-close\" type=\"button\" aria-label=\"Cerrar ficha\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\"/></svg></button><div class=\"ds-dialog-media\"><svg viewBox=\"0 0 260 260\" fill=\"none\" aria-hidden=\"true\"><rect x=\"67\" y=\"28\" width=\"54\" height=\"168\" rx=\"9\"/><rect x=\"134\" y=\"40\" width=\"54\" height=\"168\" rx=\"9\"/><path d=\"M76 66h36M76 86h30M76 106h36M143 78h36M143 98h30M143 118h36\"/></svg></div><div class=\"ds-dialog-copy\"><h2 id=\"ds-dialog-title\">Campus UNAPEC</h2><p>Reun&#237; horarios, calificaciones y servicios de mi universidad en una experiencia m&#243;vil.</p><ul class=\"ds-dialog-stack\" aria-label=\"Tecnolog&#237;as del proyecto\"><li title=\"TypeScript\"><svg viewBox=\"0 0 32 32\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M0 0h32v32H0z\"/><text x=\"6\" y=\"25\" fill=\"var(--surface-raised)\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\">TS</text></svg><span class=\"ds-sr-only\">TypeScript</span></li></ul><a class=\"ds-dialog-link\" href=\"/projects/campus-unapec\">Conocer el proyecto<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></div></section>",
+      "css": ".ds-dialog-specimen{position:relative;display:grid;grid-template-columns:1.1fr 1fr;max-width:960px;min-height:460px;border-radius:var(--radius-media);overflow:hidden;background:var(--surface-raised);color:var(--ink);font-family:var(--font-body)}.ds-dialog-close{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface-raised);color:var(--ink);cursor:pointer}.ds-dialog-close:hover{background:var(--surface)}.ds-dialog-close:focus-visible,.ds-dialog-link:focus-visible{outline:2px solid var(--focus);outline-offset:5px}.ds-dialog-close:active{transform:scale(.98)}.ds-dialog-media{display:grid;place-items:center;background:var(--media-campus);padding:2rem;min-width:0}.ds-dialog-media svg{width:100%;max-height:360px;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-dialog-copy{padding:4rem 2.5rem 2.5rem;align-self:center}.ds-dialog-copy h2{font-family:var(--font-project);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:550;line-height:1.1;letter-spacing:-.025em;margin:0}.ds-dialog-copy p{font-size:1rem;line-height:1.55;color:var(--muted);margin:1.25rem 0 0}.ds-dialog-stack{display:flex;gap:1rem;align-items:center;list-style:none;margin:1.5rem 0 .5rem;padding:0}.ds-dialog-stack li{display:grid;place-items:center;min-width:24px;height:28px}.ds-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ds-dialog-link{display:inline-flex;align-items:center;gap:.75rem;min-height:44px;margin-top:1rem;font-size:.9375rem;color:var(--accent);text-decoration:none;transition:color var(--motion-fast),transform var(--motion-fast) var(--ease-out)}.ds-dialog-link:hover{color:var(--ink)}.ds-dialog-link:active{transform:scale(.98)}@media(max-width:700px){.ds-dialog-specimen{grid-template-columns:1fr}.ds-dialog-media{height:250px;padding:1.25rem}.ds-dialog-media svg{max-height:220px}.ds-dialog-copy{padding:1.5rem}}@media(prefers-reduced-motion:reduce){.ds-dialog-link{transition:none}}"
     }
   ],
   "narrative": {
     "northStar": "The Personal Product Studio",
-    "overview": "The studio combines the approved illustrated portrait with confident Archivo typography and clear presentations of real software. A near-black blue-green canvas, mint actions and restrained teal/blue light at the page edges give the dark theme its atmosphere. The light theme carries the same palette through pale mineral neutrals and deep teal actions.\n\nPersonality lives in the portrait's expressions and small directional movements. Work remains readable and actionable before any animation runs. Both themes preserve the same hierarchy and semantic roles; case studies use a quieter reading density than the introductory surfaces.",
+    "overview": "The studio combines the approved illustrated portrait with confident Archivo typography and clear presentations of real software. Bricolage Grotesque adds a distinct voice to the home project heading and project-dialog titles. A near-black blue-green canvas, mint actions and restrained teal/blue light at the page edges give the dark theme its atmosphere. The light theme carries the same palette through pale mineral neutrals and deep teal actions.\n\nPersonality lives in the portrait's expressions and small directional movements. Work remains readable and actionable before any animation runs. Both themes preserve the same hierarchy and semantic roles; case studies use a quieter reading density than the introductory surfaces.",
     "keyCharacteristics": [
       "Expressive illustrated identity alongside real product imagery.",
-      "One variable type family with generous scale contrast.",
+      "Archivo for the shared interface, with Bricolage Grotesque reserved for the home project heading and project-dialog titles.",
       "Flat tonal surfaces and restrained rounded geometry.",
       "Clear actions, visible focus, and motion that respects user preferences."
     ],
@@ -473,8 +556,8 @@
         "section": "colors"
       },
       {
-        "name": "The One Voice Rule",
-        "body": "Keep Archivo as the interface and display family. Use monospace only for code within case-study content.",
+        "name": "The Project Voice Rule",
+        "body": "Keep Archivo as the shared interface and default display family. Reserve Bricolage Grotesque for the home project heading and project-dialog titles. Use monospace only for code within case-study content.",
         "section": "typography"
       },
       {

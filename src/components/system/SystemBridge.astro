@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import Arrow from './Arrow.astro';
+import { Icon } from 'astro-icon/components';
+import { skillsData, type SkillName } from '@/data/skills';
+const facets = [
+  { key: 'interface', label: 'Universidad', name: 'Campus UNAPEC', id: 'campus-unapec', detail: 'Reuní horarios, calificaciones y servicios de mi universidad en una experiencia móvil.', skills: ['React Native', 'Expo', 'TypeScript'] as SkillName[] },
+  { key: 'logic', label: 'Empresa', name: 'Agua Lily', id: 'agualily-app', detail: 'Llevé el inventario, el combustible, los activos y la caja de la empresa a una aplicación de escritorio.', skills: ['React', 'Tauri', 'TypeScript', 'MySQL'] as SkillName[] },
+  { key: 'data', label: 'Arquitectura', name: 'ERP API', id: 'erp-clean-architecture-api', detail: 'Separé las reglas de negocio de la infraestructura con Clean Architecture y Domain-Driven Design.', skills: ['Node.js', 'TypeScript', 'PostgreSQL', 'Prisma ORM', 'Docker'] as SkillName[] },
+];
+const icon = (skill: SkillName) => skill === 'Expo' ? 'simple-icons:expo' : skill === 'Prisma ORM' ? 'simple-icons:prisma' : skillsData[skill].icon;
+---
+<section class="system-bridge" id="trabajo" aria-labelledby="bridge-title" data-system-bridge data-layer="interface" data-running="false">
+  <span id="ideas" class="bridge-anchor" aria-hidden="true"></span>
+  <div class="bridge-layout wrap">
+    <div class="bridge-copy">
+      <h2 id="bridge-title"><span class="bridge-title-line"><span>Mi historia,</span></span><span class="bridge-title-line"><span>en código.</span></span></h2>
+      <p>En UNAPEC fui estudiante. En Agua Lily, parte del equipo. Convertí necesidades de esos entornos en aplicaciones que puedes explorar aquí.</p>
+      <a class="text-link" href="/projects">Todos mis proyectos<Arrow direction="right" /></a>
+    </div>
+    <div class="bridge-explorer">
+      <div class="bridge-stage">
+        <div class="bridge-aura" aria-hidden="true"></div>
+        <div class="bridge-orbit"><div class="bridge-pointer"><div class="bridge-object">
+          {facets.toReversed().map((facet, index) => <a class:list={['bridge-plane', 'bridge-plane--' + facet.key]} href={'/projects/' + facet.id} data-project-trigger={facet.key} style={'--plane-depth:' + (index - 1) * 86 + 'px'} aria-label={'Abrir ficha de ' + facet.name}>
+            <div class="bridge-preview" transition:name={'project-' + facet.id}>
+              {facet.key === 'interface' ? <div class="bridge-campus-images"><img src="/images/projects/campus-unapec/screens/horario.webp" width="400" height="860" alt="" loading="lazy" /><img src="/images/projects/campus-unapec/screens/calificaciones.webp" width="400" height="860" alt="" loading="lazy" /></div> : facet.key === 'logic' ? <img class="bridge-project-image" src="/assets/projects/agualily-app.webp" width="1250" height="850" alt="" loading="lazy" decoding="async" /> : <svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><ellipse cx="130" cy="95" rx="66" ry="25"/><path d="M64 95v64c0 14 30 26 66 26s66-12 66-26V95M64 126c0 14 30 26 66 26s66-12 66-26"/><ellipse cx="130" cy="95" rx="38" ry="14"/><path class="bridge-signal" d="M26 26H234V234H26Z"/></svg>}
+            </div>
+            <span class="bridge-project-name">{facet.name}</span><Arrow />
+          </a>)}
+        </div></div></div>
+      </div>
+      <div class="bridge-controls" role="group" aria-label="Explorar mis proyectos" data-bridge-controls hidden>
+        {facets.map((facet, index) => <button type="button" data-bridge-layer={facet.key} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={'bridge-summary-' + facet.key}>{facet.label}</button>)}
+      </div>
+      <div class="bridge-detail" aria-live="polite">
+        {facets.map((facet,index) => <article data-bridge-summary={facet.key} id={'bridge-summary-' + facet.key} hidden={index !== 0}>
+          <h3>{facet.name}</h3><p>{facet.detail}</p>
+          <ul class="bridge-stack" aria-label="Tecnologías">{facet.skills.map(skill => <li title={skill}><Icon name={icon(skill)} width="20" height="20" aria-hidden="true" /><span class="sr-only">{skill}</span></li>)}</ul>
+          <a class="text-link" data-project-trigger={facet.key} href={'/projects/' + facet.id}>Explorar proyecto<Arrow direction="right" /></a>
+        </article>)}
+      </div>
+    </div>
+  </div>
+  {facets.map(facet => <dialog class="project-dialog" data-project-dialog={facet.key} data-project-id={facet.id} aria-labelledby={'dialog-title-' + facet.key} data-lenis-prevent>
+    <div class="project-dialog-card">
+      <button class="project-dialog-close icon-control" type="button" data-project-close aria-label="Cerrar ficha"><Icon name="mdi:close" width="22" height="22" /></button>
+      <div class:list={['project-dialog-media', 'project-dialog-media--' + facet.key]} data-dialog-media>
+        {facet.key === 'interface' ? <div class="dialog-phones"><img src="/images/projects/campus-unapec/screens/horario.webp" width="400" height="860" alt="Horario de Campus UNAPEC" loading="lazy" /><img src="/images/projects/campus-unapec/screens/calificaciones.webp" width="400" height="860" alt="Calificaciones de Campus UNAPEC" loading="lazy" /></div> : <img src={facet.key === 'logic' ? '/assets/projects/agualily-app.webp' : '/assets/projects/erp-clean-architecture-api.webp'} width="1250" height="850" alt={facet.key === 'logic' ? 'Panel de gestión de Agua Lily' : 'Arquitectura del proyecto ERP API'} loading="lazy" />}
+      </div>
+      <div class="project-dialog-copy"><h2 id={'dialog-title-' + facet.key}>{facet.name}</h2><p>{facet.detail}</p>
+        <ul class="bridge-stack" aria-label="Tecnologías del proyecto">{facet.skills.map(skill => <li title={skill}><Icon name={icon(skill)} width="24" height="24" aria-hidden="true" /><span class="sr-only">{skill}</span></li>)}</ul>
+        <a class="text-link" href={'/projects/' + facet.id}>Conocer el proyecto<Arrow direction="right" /></a>
+      </div>
+    </div>
+  </dialog>)}
+</section>
+

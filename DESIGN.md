@@ -121,10 +121,30 @@ typography:
     fontWeight: 550
     lineHeight: 1.06
     letterSpacing: "-.035em"
+  project-heading:
+    fontFamily: "'Bricolage Grotesque Variable', 'Archivo Variable', sans-serif"
+    fontSize: "clamp(3rem, 5.5vw, 5.5rem)"
+    fontWeight: 650
+    lineHeight: 1.03
+    letterSpacing: "-.035em"
+  project-heading-compact:
+    fontFamily: "'Bricolage Grotesque Variable', 'Archivo Variable', sans-serif"
+    fontSize: "clamp(3rem, 8vw, 4.5rem)"
+    fontWeight: 650
+    lineHeight: 1.03
+    letterSpacing: "-.035em"
+  project-dialog-heading:
+    fontFamily: "'Bricolage Grotesque Variable', 'Archivo Variable', sans-serif"
+    fontSize: "clamp(1.75rem, 3vw, 2.5rem)"
+    fontWeight: 550
+    lineHeight: 1.1
+    letterSpacing: "-.025em"
 rounded:
   control: ".5rem"
   media: "1rem"
   circle: "50%"
+  project-plane: "24px"
+  project-plane-mobile: "20px"
 spacing:
   "1": ".25rem"
   "2": ".5rem"
@@ -183,6 +203,16 @@ components:
     rounded: "{rounded.circle}"
     height: "44px"
     width: "44px"
+  project-layer:
+    textColor: "{colors.accent}"
+    rounded: "{rounded.project-plane}"
+    height: "260px"
+    width: "260px"
+  project-dialog:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.media}"
+    width: "min(960px, calc(100% - 40px))"
 ---
 
 # Design System: JDLSantos
@@ -191,13 +221,13 @@ components:
 
 **Creative North Star: "The Personal Product Studio"**
 
-The studio combines the approved illustrated portrait with confident Archivo typography and clear presentations of real software. A near-black blue-green canvas, mint actions and restrained teal/blue light at the page edges give the dark theme its atmosphere. The light theme carries the same palette through pale mineral neutrals and deep teal actions.
+The studio combines the approved illustrated portrait with confident Archivo typography and clear presentations of real software. Bricolage Grotesque adds a distinct voice to the home project heading and project-dialog titles. A near-black blue-green canvas, mint actions and restrained teal/blue light at the page edges give the dark theme its atmosphere. The light theme carries the same palette through pale mineral neutrals and deep teal actions.
 
 Personality lives in the portrait's expressions and small directional movements. Work remains readable and actionable before any animation runs. Both themes preserve the same hierarchy and semantic roles; case studies use a quieter reading density than the introductory surfaces.
 
 **Key Characteristics:**
 - Expressive illustrated identity alongside real product imagery.
-- One variable type family with generous scale contrast.
+- Archivo for the shared interface, with Bricolage Grotesque reserved for the home project heading and project-dialog titles.
 - Flat tonal surfaces and restrained rounded geometry.
 - Clear actions, visible focus, and motion that respects user preferences.
 
@@ -227,8 +257,9 @@ Mineral neutrals and deep teal form the light theme; near-black blue-green and p
 
 **Display Font:** Archivo Variable, with sans-serif fallback.
 **Body Font:** Archivo Variable, with sans-serif fallback. The family is self-hosted through `@fontsource-variable/archivo`.
+**Project Display Font:** Bricolage Grotesque Variable, with Archivo and sans-serif fallbacks; self-hosted through `@fontsource-variable/bricolage-grotesque`.
 
-**Character:** A single, direct sans-serif voice spans expressive introductions and technical reading. Variable medium headings, tight negative tracking, and balanced wrapping provide contrast without a second display face.
+**Character:** Archivo supplies the direct voice for introductions, navigation, captions and technical reading. Bricolage Grotesque gives the main project heading and project-dialog titles a more expressive silhouette. Variable weights, tight negative tracking and balanced wrapping connect the two families.
 
 ### Hierarchy
 
@@ -239,16 +270,24 @@ Mineral neutrals and deep teal form the light theme; near-black blue-green and p
 - **Body:** The `body` role is the default reading text. Long about-page prose is bounded to 65ch; case content uses a roomier line height (1.7).
 - **Label:** The `label` role supports compact metadata, specialties, and form status. Field labels and navigation retain sentence case.
 - **Action:** The `action` role is the medium-weight action label. The wordmark is a separate compact signature (750 weight), not a general heading style.
+- **Project Heading:** The `project-heading` role introduces the home project explorer; `project-heading-compact` replaces it at 900px and below. The two clipped line wrappers support the scroll reveal without hiding the default HTML.
+- **Project Dialog Heading:** The `project-dialog-heading` role names the open project. Captions and stack labels retain Archivo.
 
-**The One Voice Rule.** Keep Archivo as the interface and display family. Use monospace only for code within case-study content.
+**The Project Voice Rule.** Keep Archivo as the shared interface and default display family. Reserve Bricolage Grotesque for the home project heading and project-dialog titles. Use monospace only for code within case-study content.
 
 ## Layout
 
 The shared container is centered and capped at 1280px, with the fluid `gutter` applied on both sides. The quarter-rem spacing vocabulary in the frontmatter supplies local gaps through large editorial intervals; sections generally use the `32` step. At 700px and below that step becomes 5rem.
 
-The desktop introduction places copy and portrait in an asymmetric two-column composition. Projects use two columns, with selected featured work spanning the grid; captions stay outside the image field. Longer stories use paired heading/content columns, and case reading uses a sticky side index beside the article. These are surface patterns, not requirements for every new page.
+The desktop introduction places copy and portrait in an asymmetric two-column composition. After the timeline and technology ribbon, home presents three projects as a single interactive stack of perspective planes. The desktop project section pairs personal context and an all-projects link with the explorer in a .8fr/1.2fr grid. Its public anchor is `#trabajo`; `#ideas` remains an alias. The separate `/projects` gallery retains its two-column ProjectPreview grid and captions outside the image field. Longer stories use paired heading/content columns, and case reading uses a sticky side index beside the article. These are surface patterns, not requirements for every new page.
 
 At 1000px and below, major gaps tighten and the case index narrows. At 700px and below, the hero, project grid, contact layout, and story pairs become single-column; navigation becomes a full-screen dialog. The case index becomes a wrapping set of links above the article. Phone compositions and media aspect ratios adapt to preserve useful image size. A 1500px minimum-width adjustment adds top space to the introduction. On phones, the portrait comes first, followed by centered greeting/name text, the professional summary and a compact contact action. Header social links remain directly accessible. The desktop/tablet hero composition is preserved.
+
+At 900px and below, the project section becomes a centered single column and its stage height changes from 480px to 430px. At 500px and below, the stage is 330px tall and the square planes shrink from 260px to 220px. Open project dialogs use media/copy columns above 700px and stack them below that breakpoint, with a 250px media field. Dialog width is capped by `project-dialog`; on phones it leaves 14px at each side. Height stays bounded by the dynamic viewport and content can scroll. Technology tiles measure 142 × 100px on desktop and 124 × 92px on phones. Without JavaScript or with reduced motion, the technology list wraps into a static set of tiles.
+
+Global browser scrollbars use the active theme's canvas for the track and accent-soft for the thumb. The WebKit thumb is inset by a canvas-colored border and rounds to a pill; hover uses the theme accent. Firefox uses a thin scrollbar with the same semantic roles.
+
+The project section stays in normal document flow without pinning. Its fluid padding and margins give the layered scene room between the timeline and approach sections. The technology ribbon sits in its own shared-width container before the project section. Reserve the browser scrollbar gutter; opening a project dialog locks page overflow while the dialog retains native scrolling.
 
 ## Elevation & Depth
 
@@ -256,11 +295,17 @@ The system uses no box-shadow vocabulary. Depth comes from contrasting tonal fie
 
 **The Flat Studio Rule.** Separate surfaces by tone, scale, and spacing. Do not introduce ornamental shadows to manufacture hierarchy.
 
+The owner-requested technology cards are a localized gradient-glass treatment: a 135-degree blend of translucent `surface-raised` and `accent-soft`, with 12px backdrop blur and no shadow. An alpha mask fades the track at its left and right edges rather than painting a solid-color overlay. This treatment extends the existing theme roles; it does not introduce a new palette or a general glass surface style.
+
+The home project stack adds literal perspective depth through transforms, not shadows. Planes mix canvas with transparency, an accent border and a selected accent-soft/canvas fill. A quiet `portrait-glow` radial field sits behind them. A modal dialog uses the raised surface, product-specific media grounds and a canvas-tinted backdrop with 12px blur; it does not introduce a new elevation color or shadow token.
+
 ## Shapes
 
 Controls use the `control` radius; image stages and larger containers use `media`. Circular icon targets and invitation links form the third shape family. The portrait is unframed: its existing transparent silhouette stands directly on the page, with a feathered lower edge. Do not restore the former arched blue capsule. Project screenshots may sit at a slight resting angle within a clipped rectangular field.
 
 Borders are sparse. Inputs reserve a transparent one-pixel border and rely on surface contrast plus focus treatment; content tables use quiet surface-colored dividers. Keep SVG arrows and line icons consistent with the thin current-color treatment.
+
+Project planes use their dedicated `project-plane` radius, replaced by `project-plane-mobile` at 500px and below. These square scene elements remain a local project-explorer shape. Project dialogs use the existing media radius.
 
 ## Components
 
@@ -274,7 +319,33 @@ Project filters are flat action chips with the control radius and a minimum heig
 
 ### Cards / Containers
 
-Project previews are large media fields with separate text captions, rather than a nested box around image and copy. Product-specific backgrounds support the real screenshots. The project-open affordance is a small circle in the raised-surface role. Hover straightens and slightly enlarges cover imagery; keyboard focus receives the same cover response. Contact and case-note containers use quiet surface fills and the media radius, with spacing from the shared scale.
+The `/projects` gallery previews are large media fields with separate text captions, rather than a nested box around image and copy. Product-specific backgrounds support the real screenshots. The gallery's project-open affordance is a small circle in the raised-surface role. Hover straightens and slightly enlarges cover imagery; keyboard focus receives the same cover response. Contact and case-note containers use quiet surface fills and the media radius, with spacing from the shared scale.
+
+### Home project explorer
+
+The layered explorer is the main home project presentation. Campus UNAPEC, Agua Lily desktop and ERP API connect the owner's university, company and architecture experience with existing case studies. Campus uses two actual screen images, Agua Lily its existing desktop cover, and ERP a schematic database mark. Project names and SVG arrows identify each anchor plane. The active summary supplies the factual first-person description, technology icons and an explore link. An all-projects link sits beside the personal heading.
+
+The scene rests at 54 degrees on X and -36 degrees on Z. JavaScript maintains 86px depth steps, or 70px at 500px and below, multiplied by the scroll-driven spread. Fine-pointer hover and keyboard focus select the summary and accent treatment without changing plane order. Hover adds a local 12px depth lift over .65s with power3.out; leaving restores the ranked depth. Universidad, Empresa and Arquitectura buttons, or opening a project, promote that plane to the front over .8s with power3.out. Each selection updates `aria-pressed` and the visible summary, whose text settles over .45s. Keep the project links and base scene usable without JavaScript: enhanced controls start hidden, the initial Campus summary is visible, and ordinary anchors lead directly to the cases.
+
+Technology SVGs have screen-reader-only names and native title hints, with no individual chips. The current selections are React Native/Expo/TypeScript for Campus; React/Tauri/TypeScript/MySQL for Agua Lily; and Node.js/TypeScript/PostgreSQL/Prisma ORM/Docker for ERP. Expo and Prisma use monochrome Simple Icons variants. Preserve `project-{id}` shared transition names between the active preview or open dialog media and the gallery/case imagery, with only one owner of each name in the rendered scene.
+
+With motion allowed, scroll from `top bottom` to `bottom top` rotates the orbit from -16 to 16 degrees on Y and moves it from 34px below to 24px above its base position, with 1s scrub smoothing. Plane spread moves .65 to 1.3 to .85 through the same passage. The two heading lines reveal from 45% below and .2 opacity, with .12s stagger and .8s scrub smoothing from `top 85%` to `top 28%`. Fine-pointer tilt uses 1.2s power3.out smoothing. A 9s signal loop and alternate aura breath run only while the section is visible, the document is visible and motion is allowed.
+
+Reduced motion retains a static scene and immediate selection/dialog changes, skipping scroll movement, pointer tilt, reordering animation, summary entrance and decorative loops. Route cleanup disconnects the observer, kills dialog/plane/summary tweens, reverts the GSAP media context, closes the dialog and restores page overflow and transition-name ownership.
+
+### Project detail dialog
+
+Ordinary project-plane and active-summary activation opens the matching native modal dialog when enhanced; modified clicks retain normal link behavior. An unmodified primary mouse press on a plane opens immediately on pointerdown so the local lift cannot cancel a click; keyboard and touch retain normal click activation. Each dialog presents existing project imagery, its name and factual summary, accessible stack icons and a case-study link. The dialog heading uses Bricolage Grotesque; body and actions retain Archivo. Preserve the existing gallery and case-study destinations rather than inventing new project claims.
+
+Opening measures the selected plane and animates the dialog card from that screen position: scale up from the source-relative size with X/Z rotation settling to zero over .8s power3.out; the backdrop fades over .65s. Closing returns toward the source with a .5s power2.inOut card animation and .4s backdrop fade. Reduced motion opens and closes immediately. Dialog media temporarily owns the project's shared transition name while open, avoiding a duplicate on its source preview.
+
+Use native modal focus containment, accessible dialog titles and a 44px close control. Escape, backdrop clicks and the close button dismiss the dialog, then restore focus to the invoking control. Keep modal content scrollable through the native scroll container and its smooth-scroll exclusion. Route abort closes without returning focus into the departing page.
+
+### Technology ribbon
+
+Ten existing skill logos identify TypeScript, React, React Native, Expo, Node.js, PostgreSQL, Docker, Tauri, Astro and Git. Each glass tile pairs a decorative 28px logo with a visible name; a duplicate list is hidden from assistive technology. The enhanced track loops linearly over 48s and pauses offscreen, in a hidden document, on hover or on keyboard focus within the ribbon. The ribbon has no manual playback control.
+
+Keep the edge fade transparent to the actual page. Reduced motion removes the mask and repeated list and shows a static wrapping list. Without JavaScript the original list also wraps and the duplicate stays hidden. The ribbon supports the work presentation without replacing the project evidence.
 
 ### Inputs / Fields
 

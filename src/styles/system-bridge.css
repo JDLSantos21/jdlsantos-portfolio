@@ -1,0 +1,90 @@
+.system-bridge { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(4rem, 9vw, 9rem); margin-block: clamp(4rem, 8vw, 8rem); }
+.bridge-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.bridge-copy { position: relative; z-index: 1; }
+.bridge-copy h2 { font-family: var(--font-project); font-size: clamp(3rem, 5.5vw, 5.5rem); font-weight: 650; line-height: 1.03; letter-spacing: -.035em; }
+.bridge-title-line { display: block; overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
+.bridge-title-line > span { display: block; }
+.bridge-copy > .text-link { margin-top: 1.5rem; font-size: .9375rem; color: var(--accent); }
+.bridge-anchor { position: absolute; top: 0; }
+.bridge-technologies { margin-top: 5rem; }
+.bridge-technologies .technology-ribbon { margin-bottom: 0; }
+.bridge-copy > p { max-width: 31ch; margin-top: 1.75rem; color: var(--muted); font-size: 1.0625rem; }
+.bridge-explorer { min-width: 0; }
+.bridge-stage { position: relative; height: 480px; perspective: 1100px; }
+.bridge-aura { position: absolute; inset: 0 -15%; background: radial-gradient(ellipse at center, var(--portrait-glow), transparent 65%); pointer-events: none; }
+.bridge-orbit, .bridge-pointer { position: absolute; inset: 0; transform-style: preserve-3d; }
+.bridge-object { position: absolute; top: 50%; left: 50%; width: 260px; height: 260px; margin: -130px; transform-style: preserve-3d; transform: rotateX(54deg) rotateZ(-36deg); --bridge-spread: 1; }
+.bridge-plane { position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 24px; background: color-mix(in srgb, var(--canvas) 88%, transparent); backface-visibility: hidden; transform: translateZ(calc(var(--plane-depth) * var(--bridge-spread))); transition: background-color 900ms var(--ease-out), border-color 900ms var(--ease-out); }
+.bridge-preview { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.bridge-preview > svg { width: 100%; height: 100%; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .65; transition: opacity 900ms var(--ease-out); }
+.bridge-plane > .arrow { position: absolute; right: 14px; bottom: 12px; width: 16px; height: 16px; color: var(--accent); }
+.bridge-project-name { position: absolute; bottom: 12px; left: 18px; color: var(--accent); font-size: 12px; font-weight: 550; }
+.bridge-project-image { position: absolute; inset: 24px 18px 38px; width: calc(100% - 36px); height: calc(100% - 62px); object-fit: contain; opacity: .5; transition: opacity 900ms var(--ease-out); }
+.bridge-campus-images { position: absolute; inset: 20px 28px 38px; display: flex; gap: 12px; justify-content: center; opacity: .5; transition: opacity 900ms var(--ease-out); }
+.bridge-campus-images img { width: 42%; height: 100%; object-fit: cover; object-position: top; border-radius: 4px; }
+.system-bridge[data-layer='interface'] .bridge-campus-images, .system-bridge[data-layer='logic'] .bridge-project-image { opacity: 1; }
+.bridge-signal { stroke-width: 2; stroke-dasharray: 40 792; opacity: 0; }
+.system-bridge[data-layer='interface'] .bridge-plane--interface, .system-bridge[data-layer='logic'] .bridge-plane--logic, .system-bridge[data-layer='data'] .bridge-plane--data { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 50%, var(--canvas)); }
+.system-bridge[data-layer='interface'] .bridge-plane--interface svg, .system-bridge[data-layer='logic'] .bridge-plane--logic svg, .system-bridge[data-layer='data'] .bridge-plane--data svg { opacity: 1; }
+.system-bridge[data-layer='interface'] .bridge-plane--interface .bridge-signal, .system-bridge[data-layer='logic'] .bridge-plane--logic .bridge-signal, .system-bridge[data-layer='data'] .bridge-plane--data .bridge-signal { opacity: .65; }
+.bridge-controls { display: flex; justify-content: center; gap: 1.75rem; }
+.bridge-controls button { position: relative; min-height: 44px; padding: .5rem 0; color: var(--muted); border: 0; background: transparent; font-size: 1rem; }
+.bridge-controls button::after { content: ''; position: absolute; bottom: 1px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 600ms var(--ease-out); }
+.bridge-controls button[aria-pressed='true'], .bridge-controls button:hover { color: var(--ink); }
+.bridge-controls button[aria-pressed='true']::after { transform: scaleX(1); }
+.bridge-detail { min-height: 220px; margin: 1.25rem auto 0; max-width: 43ch; text-align: center; font-size: .9375rem; color: var(--muted); }
+.bridge-detail h3 { font-size: 1.125rem; color: var(--ink); margin-bottom: .5rem; }
+.bridge-detail article > p { min-height: 4.65em; }
+.bridge-detail article > a { gap: .75rem; margin-top: .5rem; font-size: .9375rem; color: var(--accent); }
+.bridge-stack { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; padding: 0; margin: 1rem 0 .5rem; list-style: none; color: var(--ink); }
+.bridge-stack li { display: grid; place-items: center; min-width: 24px; height: 28px; }
+.bridge-stack svg { width: 22px; height: 22px; }
+.project-dialog { width: min(960px, calc(100% - 40px)); max-width: none; max-height: calc(100dvh - 40px); padding: 0; border: 0; border-radius: var(--radius-media); background: var(--surface-raised); color: var(--ink); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.project-dialog[data-animating] { overflow: hidden; }
+.project-dialog::backdrop { background: color-mix(in srgb, var(--canvas) 72%, transparent); backdrop-filter: blur(12px); opacity: var(--dialog-opacity, 0); }
+.project-dialog-card { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; min-height: 460px; transform-origin: center; }
+.project-dialog-close { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--surface-raised); }
+.project-dialog-media { min-width: 0; display: grid; place-items: center; background: var(--media-campus); padding: 2rem; overflow: hidden; }
+.project-dialog-media--logic { background: var(--media-lily); }
+.project-dialog-media--data { background: var(--media-api); padding: 0; }
+.project-dialog-media > img { width: 100%; height: 100%; object-fit: contain; }
+.project-dialog-media--data > img { object-fit: cover; }
+.dialog-phones { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; height: 100%; }
+.dialog-phones img { width: 43%; height: 360px; object-fit: contain; }
+.project-dialog-copy { padding: 4rem 2.5rem 2.5rem; align-self: center; }
+.project-dialog-copy h2 { font-family: var(--font-project); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -.025em; }
+.project-dialog-copy > p { margin-top: 1.25rem; font-size: 1rem; color: var(--muted); }
+.project-dialog-copy .bridge-stack { justify-content: flex-start; margin-top: 1.5rem; }
+.project-dialog-copy > .text-link { margin-top: 1rem; color: var(--accent); }
+html { scrollbar-gutter: stable; }
+html[data-project-dialog] { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .bridge-signal { animation: bridge-flow 9s linear infinite; animation-play-state: paused; }
+  .bridge-aura { animation: bridge-breathe 9s ease-in-out infinite alternate; animation-play-state: paused; }
+  .system-bridge[data-running='true'] .bridge-signal, .system-bridge[data-running='true'] .bridge-aura { animation-play-state: running; }
+}
+@keyframes bridge-flow { to { stroke-dashoffset: -832; } }
+@keyframes bridge-breathe { to { transform: scale(1.12, .92); opacity: .6; } }
+@media (max-width: 900px) {
+  .bridge-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .bridge-copy { text-align: center; }
+  .bridge-copy h2 { font-size: clamp(3rem, 8vw, 4.5rem); }
+  .bridge-copy > p { margin-inline: auto; max-width: 36ch; }
+  .bridge-stage { height: 430px; }
+}
+@media (max-width: 500px) {
+  .system-bridge { padding-block: 3rem; margin-block: 4rem; }
+  .bridge-stage { height: 330px; perspective: 900px; }
+  .bridge-object { width: 220px; height: 220px; margin: -110px; }
+  .bridge-plane { border-radius: 20px; }
+  .bridge-controls { gap: 1.5rem; }
+}
+@media (max-width:700px) {
+  .project-dialog { width: calc(100% - 28px); max-height: calc(100dvh - 28px); }
+  .project-dialog-card { grid-template-columns: 1fr; }
+  .project-dialog-media { height: 250px; padding: 1.25rem; }
+  .project-dialog-media--data { padding: 0; }
+  .dialog-phones img { height: 220px; width: 38%; }
+  .project-dialog-copy { padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bridge-signal { stroke-dasharray: none; opacity: .15; } }

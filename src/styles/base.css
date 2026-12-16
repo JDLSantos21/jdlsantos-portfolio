@@ -1,9 +1,15 @@
 @import './tokens.css';
 @import './journey.css';
 @import './entry.css';
+@import './work.css';
+@import './system-bridge.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; scroll-padding-top: 2rem; scrollbar-color: var(--muted) var(--canvas); }
+html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; scroll-padding-top: 2rem; scrollbar-color: var(--accent-soft) var(--canvas); scrollbar-width: thin; }
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track { background: var(--canvas); }
+html::-webkit-scrollbar-thumb { border: 3px solid var(--canvas); border-radius: 999px; background: var(--accent-soft); }
+html::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 html.lenis { scroll-behavior: auto; }
 body { position: relative; isolation: isolate; margin: 0; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 body::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: min(1100px, 110svh); pointer-events: none; background: radial-gradient(ellipse 48% 62% at -12% 16%, var(--ambient-left), transparent), radial-gradient(ellipse 48% 64% at 112% 38%, var(--ambient-right), transparent); }

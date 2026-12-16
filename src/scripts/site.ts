@@ -4,6 +4,8 @@ import { setupPortrait } from './portrait';
 import { setupJourney } from './journey';
 import { setupSmoothScroll } from './smooth-scroll';
 import { setupEntry } from './entry';
+import { setupWork } from './work';
+import { setupSystemBridge } from './system-bridge';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,6 +98,8 @@ export function setupSite() {
   const entry = setupEntry(signal);
   const cleanupPortrait = setupPortrait(signal, undefined, entry.fallback);
   const cleanupJourney = setupJourney(signal);
+  const cleanupWork = setupWork(signal);
+  const cleanupSystemBridge = setupSystemBridge(signal);
   const reveals = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -118,6 +122,8 @@ export function setupSite() {
     cleanupPortrait();
     entry.cleanup();
     cleanupJourney();
+    cleanupWork();
+    cleanupSystemBridge();
     reveals.disconnect();
     document.querySelectorAll('.project-visual, .approach-list > div, .about-image').forEach(element => gsap.killTweensOf(element));
     context.revert();
